@@ -140,6 +140,21 @@
       "evidenceSha256": "95556ed0c60202915095c173b4f556065e84e7bf8576e4f9e35e4e9a34ca68a0",
       "publishedAt": "2026-12-27",
       "version": "v1.2.0"
+    },
+    "macarena": {
+      "title": "Four computer-use harnesses on 49 MacArena tasks",
+      "summary": "Compare native macOS task completion across four agent harnesses under deepseek-v4.1-flash-1214.",
+      "benchmarkIds": [
+        "macarena"
+      ],
+      "originalLanguage": "en",
+      "urls": {
+        "en": "/studies/macarena/en/index.html",
+        "zh": "/studies/macarena/zh/index.html"
+      },
+      "evidenceSha256": "bab00f7a9350160275b9b9ac172547dc5bb3f88d54cd9aa4747ee8daf476df42",
+      "publishedAt": "2026-12-28",
+      "version": "v1.0.0"
     }
   },
   "evaluations": {

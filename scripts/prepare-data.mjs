@@ -229,6 +229,9 @@ export async function loadStudies(directory, catalog, metadata) {
     assert(studies.some(item=>item.id===id), `No study importer for ${id}`);
   }
   const selected = studies.filter(s => metadata.reports[s.source] || catalog.benchmarks.some(b => b.id === s.id));
+  const comparisonStudies = metadata.comparisonSha256
+    ? new Set(Object.keys(JSON.parse(await readFile(path.join(directory, "freefall-031.json"), "utf8")).studies))
+    : null;
   const python = process.env.LIVESTAGE_PYTHON ?? path.resolve(root, "../livestage/.venv/controller/bin/python");
   const snapshots = JSON.parse(execFileSync(python, ["-I", "-m", "livestage.cli", "snapshot",
     ...(metadata.comparisonSha256 ? ["--comparison",path.resolve(directory,"freefall-031.json")] : []),
@@ -249,11 +252,15 @@ export async function loadStudies(directory, catalog, metadata) {
     const {samples, sha256, benchmark, points, performance, observation} = snapshots[index];
     assert.equal(createHash("sha256").update(raw).digest("hex"), study.evidenceSha256);
     assert.equal(sha256, study.evidenceSha256, "Renderer read different evidence");
-    assert.equal(snapshots[index].comparisonSha256,metadata.comparisonSha256,"Wrong Freefall release");
+    if (comparisonStudies?.has(path.parse(file).name)) {
+      assert.equal(snapshots[index].comparisonSha256, metadata.comparisonSha256, "Wrong Freefall release");
+    } else {
+      assert.equal(snapshots[index].comparisonSha256, undefined);
+    }
     assert.equal(benchmark, id);
     if (id === "game-bench") assert(points && !performance);
     else assert(performance);
-    if (performance?.freefall.times.silence) assert.equal(info.definitions[0].rankable, false);
+    if (performance?.freefall?.times.silence) assert.equal(info.definitions[0].rankable, false);
     assert.equal(samples.length,config.count);
     const [definition] = info.definitions;
     const metrics = definition.metrics.map(metric => metric.id);
@@ -287,14 +294,14 @@ export async function loadStudies(directory, catalog, metadata) {
         counts[metric] = { count, total: group.length };
         scores[metric] = count * 100 / group.length;
       }
-      if (performance?.[id].times.silence) {
+      if (performance?.[id]?.times.silence) {
         assert.equal(performance[id].clips, counts.overall.total);
         performance[id].detected = counts.overall.count;
       }
       return { id, name, mode: "Agent", description: name, scores, counts, passed: definition.rankable === false ? null : counts.overall.count };
     });
     outputs.push({ file: id + "/" + id + "-" + version + "-report.json", report: {
-      id: source, version, comparisonSha256: metadata.comparisonSha256, performance, observation, datasetDifference: info.description,
+      id: source, version, ...(snapshots[index].comparisonSha256 ? { comparisonSha256: snapshots[index].comparisonSha256 } : {}), performance, observation, datasetDifference: info.description,
       source: { url: study.urls.en, title: study.title, sha256: study.evidenceSha256,
         importedAt: study.publishedAt, method: study.summary, scope: info.description, dateNote: "Published" },
       benchmarks: [{ id, definitionId: definition.id, taskCount: samples.length, providers,
@@ -372,7 +379,7 @@ export async function prepareData({ write = true } = {}) {
     info.observation = report.observation;
     info.overview=bench.providers.map(({id,name,counts,scores})=>{
       if (counts["full-credit"]) return {id,name,mean:scores.overall/100,...counts["full-credit"]};
-      if (!report.performance?.[id].times.silence) return {id,name,...counts.overall};
+      if (!report.performance?.[id]?.times.silence) return {id,name,...counts.overall};
       const data=report.performance[id];
       return {id,name,count:data.overlap && data.within1s !== null ? data.times.silence.n : null,total:data.clips,detected:counts.overall.count};
     });

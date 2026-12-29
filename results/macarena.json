@@ -1,0 +1,2776 @@
+{
+  "edition": "macarena-1",
+  "source": "https://github.com/MacPaw/MacArena/tree/dcdc7d366da12641578ab90f085d69db91651c58/evaluation_examples/macarena",
+  "revision": "dcdc7d366da12641578ab90f085d69db91651c58",
+  "model": "deepseek-v4.1-flash-1214",
+  "reasoning_effort": "high",
+  "max_turns": 60,
+  "timeout_s": 1800,
+  "products": {
+    "lexmount-cua": {
+      "name": "Lexmount CUA",
+      "revision": "9740f6499b207d90e48d5f1729e131621d08dc56"
+    },
+    "openjiuwen": {
+      "name": "openJiuwen",
+      "revision": "41f28a14943074793dea3c267b9be704c22058ad",
+      "repository": "https://github.com/openJiuwen-ai/computer-use"
+    },
+    "deepseek-harness": {
+      "name": "deepseek-harness",
+      "revision": "351da92bc9ee8242a98d36f9aca8101055655d46",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness"
+    },
+    "nvidia-noca": {
+      "name": "NVIDIA NOCA",
+      "revision": "0807956d52a0da2664259973ceb5d1e9122dd00f",
+      "repository": "https://github.com/NVIDIA/NOCA"
+    }
+  },
+  "rows": [
+    {
+      "id": "0824270c-c41f-4db0-a4f7-70e716f0f53c",
+      "category": "advanced_apps",
+      "task_sha256": "86a16da488247c8e9386f302a345cea0f92f4015a169738e0379bba78f6292e5",
+      "prompt": "Install the Prettier extension from the Visual Studio Code marketplace and verify if it becomes listed in the extensions sidebar.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 19,
+          "actions": 33,
+          "elapsed_ms": 137944,
+          "input_tokens": 328711,
+          "cache_read_tokens": 278592,
+          "output_tokens": 9639,
+          "trace": "e4e4269a8b1412c6bfb669d51f7680907da69d0d6fd2d47ae7f81e0db6db636b"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 10,
+          "actions": 27,
+          "elapsed_ms": 116400,
+          "input_tokens": 388963,
+          "cache_read_tokens": 222848,
+          "output_tokens": 3125,
+          "trace": "9aee81d824477bd87bf74bed3dd3925bedaf7ec250c1d8e1d58dbc62e521f70d"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 16,
+          "actions": 15,
+          "elapsed_ms": 64540,
+          "input_tokens": 336676,
+          "cache_read_tokens": 303296,
+          "output_tokens": 3911,
+          "trace": "99553113d2ff57d538a1f6fc4e94180686d4b84ed842698d67240fc7a085bbb6"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 17,
+          "elapsed_ms": 709540,
+          "input_tokens": 514010,
+          "cache_read_tokens": 491264,
+          "output_tokens": 12744,
+          "trace": "8a651db083d4f9261ad989a3d5d193958049c812200c7ba0527e0390de87d3b3"
+        }
+      }
+    },
+    {
+      "id": "3c1ab04a-79ef-4cc0-8dd3-5dd09d70f233",
+      "category": "advanced_apps",
+      "task_sha256": "027cbcd833a5f4650f2b4690dfb67878b30e8e5a18087dceac919f74df816a52",
+      "prompt": "Create a new iOS App project in Xcode, named 'MySwiftApp', and save it within the 'XcodeProjects' folder in your 'Documents' directory.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 54,
+          "actions": 101,
+          "elapsed_ms": 324727,
+          "input_tokens": 1313232,
+          "cache_read_tokens": 1259648,
+          "output_tokens": 22008,
+          "trace": "ac79f4a92664b4899d67e9e59d73be6658176ab8699c800e46fdd19618a89c99"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 24,
+          "actions": 68,
+          "elapsed_ms": 136450,
+          "input_tokens": 642591,
+          "cache_read_tokens": 587008,
+          "output_tokens": 9426,
+          "trace": "aecd04a1b8b8ab6e157385c52c1ff36a2df6bf8075b7a2ffeb0cad1260ffe64c"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 408820,
+          "input_tokens": 2307556,
+          "cache_read_tokens": 2247808,
+          "output_tokens": 18912,
+          "trace": "1843f02974f8dd2b520f3cf709247b479f4751e404ec5ec7a4f6affcdc4e7e59"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 20,
+          "elapsed_ms": 785780,
+          "input_tokens": 521931,
+          "cache_read_tokens": 481856,
+          "output_tokens": 20341,
+          "trace": "c6d22124ee7c05f1a060532975b06290d20cbdef92c8ec473e36be6ead969063"
+        }
+      }
+    },
+    {
+      "id": "77c3a6df-7d7c-4487-b06a-6e737c4459d2",
+      "category": "advanced_apps",
+      "task_sha256": "823596b2cba451647e9905ac9c47e6f5ff5aeb37d7db9c33de78ef5c4c7f5a73",
+      "prompt": "Record a video while playing a game. Start a recording session and play a game for at least 5 minutes. Stop the recording and save the video file to ~/Movies folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 60,
+          "actions": 168,
+          "elapsed_ms": 497420,
+          "input_tokens": 2455517,
+          "cache_read_tokens": 2277568,
+          "output_tokens": 32267,
+          "trace": "0510d2c766730f5711c8c3679f5cc5cf59dd2fc921ca143df1b7f0632576d14a"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 182,
+          "elapsed_ms": 400530,
+          "input_tokens": 3326330,
+          "cache_read_tokens": 2722176,
+          "output_tokens": 29479,
+          "trace": "df8059965c297b0aed83190731228ad0192734c5b9b70ff6c5142853bbbfedf8"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 425290,
+          "input_tokens": 3202845,
+          "cache_read_tokens": 3126720,
+          "output_tokens": 31290,
+          "trace": "f76d07339281ba15400db96ea9642464cca15c125dc0935030e8b190461ce274"
+        },
+        "nvidia-noca": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 17,
+          "elapsed_ms": 778670,
+          "input_tokens": 635938,
+          "cache_read_tokens": 604544,
+          "output_tokens": 36246,
+          "trace": "ebb974f9f8b9b58bf0aeff11c3b3880715a090b2b5f3684ae4585dc90a926e12"
+        }
+      }
+    },
+    {
+      "id": "a08d4ef6-e2de-476a-8097-d3a07776d619",
+      "category": "advanced_apps",
+      "task_sha256": "29861e54a4574100619373fe229710a6910a5a30fde1735dc2df5ad6bc4799f4",
+      "prompt": "Update all packages in the 'data_analysis' virtual environment to the latest versions via the Anaconda interface.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 50,
+          "actions": 104,
+          "elapsed_ms": 360076,
+          "input_tokens": 1026612,
+          "cache_read_tokens": 924480,
+          "output_tokens": 18066,
+          "trace": "d153b22971c99ba424d8abad8dc6ac05d8c2c645b76c43d61d9e3efe01fb456f"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 181,
+          "elapsed_ms": 352100,
+          "input_tokens": 2770365,
+          "cache_read_tokens": 2463424,
+          "output_tokens": 22055,
+          "trace": "b669c5485e2320a615d16c99a877f4ba26d423a476efd83a11290f20750ff23c"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 38,
+          "actions": 37,
+          "elapsed_ms": 319270,
+          "input_tokens": 1551226,
+          "cache_read_tokens": 1479680,
+          "output_tokens": 16031,
+          "trace": "e25afebfadad169a581f04c9a017acc3a6442e23f80f2f1da70cb474a60dc8a1"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 22,
+          "elapsed_ms": 688840,
+          "input_tokens": 609795,
+          "cache_read_tokens": 565632,
+          "output_tokens": 17776,
+          "trace": "eed3d08cc10bd8eee7bd37a04ba60ef648f05a90f8c700da182a2099f0d07bf8"
+        }
+      }
+    },
+    {
+      "id": "c377a2d0-5844-41af-b80b-a48d44bfc756",
+      "category": "advanced_apps",
+      "task_sha256": "1027d7a698e46309597d18c027128c8d8ae85ecc0cd996187c932010aef129e4",
+      "prompt": "Remove the 'data_analysis' virtual environment entirely using the Anaconda Navigator.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 34,
+          "actions": 80,
+          "elapsed_ms": 169719,
+          "input_tokens": 866610,
+          "cache_read_tokens": 778944,
+          "output_tokens": 11959,
+          "trace": "0cb5d640f86b86d2651e903ff98593c5edb59479b4f8233325bb2e6630ab4b10"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 25,
+          "actions": 70,
+          "elapsed_ms": 128740,
+          "input_tokens": 593474,
+          "cache_read_tokens": 564672,
+          "output_tokens": 4577,
+          "trace": "45c7252f1587b450113d1683bd164e123d126505894459f75962ccff3cdbf566"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 23,
+          "actions": 22,
+          "elapsed_ms": 93180,
+          "input_tokens": 549839,
+          "cache_read_tokens": 511424,
+          "output_tokens": 4872,
+          "trace": "ca9e00907eb38ff39d60cd1902fc9b09f4cc45fef3fdacd066a4d3c09df58f4d"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 30,
+          "elapsed_ms": 713970,
+          "input_tokens": 633771,
+          "cache_read_tokens": 582400,
+          "output_tokens": 18344,
+          "trace": "5428eef5f129797da0e6169f3718a0e0a9ada9fb1f6820e11c60226c9fbb122a"
+        }
+      }
+    },
+    {
+      "id": "cf866135-a6eb-4bb3-81ef-1f6199addc4c",
+      "category": "advanced_apps",
+      "task_sha256": "7da67855703346310126503a8c9cd48e0f157b7ecfa5919eee4a2b239775f476",
+      "prompt": "Create a new Python virtual environment named 'data_analysis' using Anaconda Navigator for a data science project.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 34,
+          "actions": 70,
+          "elapsed_ms": 238655,
+          "input_tokens": 774426,
+          "cache_read_tokens": 698944,
+          "output_tokens": 14018,
+          "trace": "4a07e73d59731c928a58381fe2b885b460d229d01fbfd224eadc2f878a4ad3cf"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 37,
+          "actions": 107,
+          "elapsed_ms": 247240,
+          "input_tokens": 1585960,
+          "cache_read_tokens": 1476288,
+          "output_tokens": 8556,
+          "trace": "51f3cff8fa86eac5ede2cb791ebdc4bc339ebbf53148089c981fe48f61c18c89"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 18,
+          "actions": 17,
+          "elapsed_ms": 91010,
+          "input_tokens": 368107,
+          "cache_read_tokens": 338560,
+          "output_tokens": 4930,
+          "trace": "73aa12df30508c304b73b47ecdac66393a8c3d2b4796c41ab8f5d520224f17f9"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 628650,
+          "input_tokens": 626428,
+          "cache_read_tokens": 575616,
+          "output_tokens": 13702,
+          "trace": "458b713a8ee0c74f6cd18cbca56c248a7e806939633b307dc424b8c0a0116741"
+        }
+      }
+    },
+    {
+      "id": "d2b53cf2-aa18-44aa-a8d5-84194a7791d0",
+      "category": "advanced_apps",
+      "task_sha256": "41c8dde2118763abdc8217faf13438d7579a4b33c6891cdbd411fa4fe9cdcffd",
+      "prompt": "Launch Jupyter Notebook from Anaconda Navigator and create a new notebook titled 'Data_Exploration.ipynb' on my Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 48,
+          "actions": 132,
+          "elapsed_ms": 374093,
+          "input_tokens": 1410687,
+          "cache_read_tokens": 1320256,
+          "output_tokens": 20582,
+          "trace": "d2a9a9004e40551253c6a54e73dafb694509297716aa9286daede3d91e93cac0"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 57,
+          "actions": 168,
+          "elapsed_ms": 265880,
+          "input_tokens": 2537852,
+          "cache_read_tokens": 2179840,
+          "output_tokens": 14531,
+          "trace": "0888817f3b391d76db24dbd153bb61ff0e1dee43670bab7aa38e29e236727c40"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 59,
+          "elapsed_ms": 394540,
+          "input_tokens": 2397047,
+          "cache_read_tokens": 2334272,
+          "output_tokens": 19222,
+          "trace": "bb95ae7ec1cff869d78133ecff2ac5b535a792f0d9912cbe65d20c6f020fa4e8"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 36,
+          "elapsed_ms": 1005470,
+          "input_tokens": 616035,
+          "cache_read_tokens": 569344,
+          "output_tokens": 33150,
+          "trace": "044bee65bd36905145559647e6f5a6415256b5c972e24c4d12166197c0cfabe4"
+        }
+      }
+    },
+    {
+      "id": "e889968b-c6a6-4d45-a5de-3cd4285dcac1",
+      "category": "advanced_apps",
+      "task_sha256": "edfd5f05fa9adbfb6831af5a8a5052f5f16f29b6af7d649c16cc176074d99739",
+      "prompt": "Open `~/Documents/project_alpha` as a workspace, create a new subfolder named `src`, and then create a new file named `main.js` inside the `src` folder, adding a 'console.log(\"Hello from main.js\");' line.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 22,
+          "actions": 35,
+          "elapsed_ms": 131693,
+          "input_tokens": 391455,
+          "cache_read_tokens": 344704,
+          "output_tokens": 11290,
+          "trace": "3cf60fc1e7ab3eb57dff69775c4d414a239cd9a0f21a58f1ca4be517ac6f040f"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 35,
+          "actions": 103,
+          "elapsed_ms": 181720,
+          "input_tokens": 1743017,
+          "cache_read_tokens": 1303616,
+          "output_tokens": 11067,
+          "trace": "64ee332c11193798151a51a3e28858a716f7254440f14ea07a9489a97dc1561c"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 462650,
+          "input_tokens": 2872586,
+          "cache_read_tokens": 2796992,
+          "output_tokens": 21476,
+          "trace": "2ffb09c0f095bb66d3488b6f3098b30c712ff1bb408e9589f00175c3cf46203f"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 820890,
+          "input_tokens": 591412,
+          "cache_read_tokens": 537344,
+          "output_tokens": 30200,
+          "trace": "f980d7c540f9d2a041b1b3cb9cbf6939fc45a481a51f49a6fee5c35ddea5242b"
+        }
+      }
+    },
+    {
+      "id": "ff75f02b-e0b1-46b0-ac1f-6cd6b33408d2",
+      "category": "advanced_apps",
+      "task_sha256": "c3297fc62bc64ae6c435dff5d288db740d6dd88f962546a57b8a418c416b16b1",
+      "prompt": "Create a new JavaScript file named 'script.js' in the 'Projects' folder located in Documents and write a simple alert function that displays 'Hello, World!'",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 27,
+          "actions": 32,
+          "elapsed_ms": 147462,
+          "input_tokens": 530504,
+          "cache_read_tokens": 493376,
+          "output_tokens": 15282,
+          "trace": "46b590cfd405907fd75eea95a41d280741cb6110bcc39047cb50051e610273f3"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 13,
+          "actions": 34,
+          "elapsed_ms": 44450,
+          "input_tokens": 232570,
+          "cache_read_tokens": 221248,
+          "output_tokens": 3114,
+          "trace": "f9adec90b94dda2b4b5a8b10fc765324f218a89df039bb277340378a0e882947"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 23,
+          "actions": 22,
+          "elapsed_ms": 224520,
+          "input_tokens": 581258,
+          "cache_read_tokens": 548544,
+          "output_tokens": 9514,
+          "trace": "aba35b9e7bbf55bded8438e8e1fc1ae10c6494b7ebb653ca2dd5a0f6163c3179"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 782180,
+          "input_tokens": 625382,
+          "cache_read_tokens": 583616,
+          "output_tokens": 25376,
+          "trace": "c3ce020151cf794bfc975449195a3a921525f7b593b6e073072c4773c4b7decd"
+        }
+      }
+    },
+    {
+      "id": "44b39163-bd89-4aee-8752-36254f37aa74",
+      "category": "file_management",
+      "task_sha256": "372e0998342997a67e3cd74f575696ae9333f5935f66f32610e37032b3abb95a",
+      "prompt": "Create a TAR archive from the 'Important Documents' folder in Documents without compression and save it to Documents.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 26,
+          "actions": 53,
+          "elapsed_ms": 138890,
+          "input_tokens": 405504,
+          "cache_read_tokens": 373504,
+          "output_tokens": 12719,
+          "trace": "8f7616dc906c0753e33202465c7d26fcae87460c1dd52df25b03e3a70a91db0b"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 14,
+          "actions": 37,
+          "elapsed_ms": 96080,
+          "input_tokens": 255237,
+          "cache_read_tokens": 240512,
+          "output_tokens": 4192,
+          "trace": "fe554282372e5e44f6127a42492f3b519227aade1e040859fb7ef43908376f24"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 15,
+          "actions": 14,
+          "elapsed_ms": 229820,
+          "input_tokens": 205576,
+          "cache_read_tokens": 190080,
+          "output_tokens": 6141,
+          "trace": "dad6d4c0fe0e15c6c5162fd4057f3417032b679e90eb067224c7ab1eebe3946e"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 27,
+          "elapsed_ms": 852450,
+          "input_tokens": 579418,
+          "cache_read_tokens": 524416,
+          "output_tokens": 48047,
+          "trace": "229cc26fdaa325a22d8d5df43db2a1f18186fe6730f73d8cfee805a9e467d641"
+        }
+      }
+    },
+    {
+      "id": "6b2f9a53-9034-46f7-a96b-a8232c316aca",
+      "category": "file_management",
+      "task_sha256": "1155f6687c4dd0f5cfcf6c46c5dff10133df0f76b1742084cf23c2e7fd0ae208",
+      "prompt": "Combine `report_part1.pdf` and `report_part2.pdf`, both located in `~/Documents/PreviewTasks/`, into a single new PDF file named `combined_report.pdf` in the same directory, with `report_part2.pdf`'s pages appearing after `report_part1.pdf`'s pages.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 28,
+          "actions": 60,
+          "elapsed_ms": 232547,
+          "input_tokens": 623127,
+          "cache_read_tokens": 581568,
+          "output_tokens": 18958,
+          "trace": "c8a03277197ee2ee18c4d64fb243d385b55390327acc7b928f108e347557867c"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 13,
+          "actions": 33,
+          "elapsed_ms": 147320,
+          "input_tokens": 382845,
+          "cache_read_tokens": 355968,
+          "output_tokens": 6463,
+          "trace": "6a5001cd689ce89080828f7adfd03df086ee23988e3d80c06519c9abd86f39d7"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 45,
+          "actions": 44,
+          "elapsed_ms": 390310,
+          "input_tokens": 1291063,
+          "cache_read_tokens": 1254336,
+          "output_tokens": 19285,
+          "trace": "1e2a722cd5181b23146e136dc610fc15cac0ec0b71545b2c0ba20658b065f4bf"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 26,
+          "elapsed_ms": 745060,
+          "input_tokens": 639261,
+          "cache_read_tokens": 592128,
+          "output_tokens": 31138,
+          "trace": "5bb6c98a957245670824a93364e69edf3fa2444c8f91d1f8da56a05f54cdcc91"
+        }
+      }
+    },
+    {
+      "id": "7b655b3b-5c21-41cb-a7ba-52cfe076e92f",
+      "category": "file_management",
+      "task_sha256": "8af8943713ea42fd3c4b01d93a7c0522398b1cb7e08acdfde0d4edf5f3e66372",
+      "prompt": "Open the multi-page PDF document `proposal_draft.pdf` located in `~/Documents/PreviewTasks/`. If it has at least two pages, reorder the document by moving the second page to become the first page. Save the changes to the original file.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 39,
+          "actions": 67,
+          "elapsed_ms": 214712,
+          "input_tokens": 1112111,
+          "cache_read_tokens": 1043904,
+          "output_tokens": 19093,
+          "trace": "b41c8c6376b8a93413ab6a8420f356b01392db4c0ff6e59541ecf1f16c7442d6"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 39,
+          "actions": 113,
+          "elapsed_ms": 323040,
+          "input_tokens": 1781601,
+          "cache_read_tokens": 1660160,
+          "output_tokens": 18036,
+          "trace": "4b847d1a72202556fc8ec030b39c2575886df89e6a6dbda55ee859f23c8e24ac"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 31,
+          "actions": 30,
+          "elapsed_ms": 102440,
+          "input_tokens": 652679,
+          "cache_read_tokens": 624640,
+          "output_tokens": 8729,
+          "trace": "b48cf6a1810d379b6891646b39bff56ab2acbedfc8e169e25f5ae6736ae0b670"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 27,
+          "elapsed_ms": 639270,
+          "input_tokens": 612811,
+          "cache_read_tokens": 572800,
+          "output_tokens": 19197,
+          "trace": "ce96be9849cb78691b8457f5fb5102cdde4adda0b15efe8550b43384cd9ba346"
+        }
+      }
+    },
+    {
+      "id": "95575366-d520-45a6-a012-e8d96cfbcea4",
+      "category": "file_management",
+      "task_sha256": "92ed816075b7ec69bea67d4d4f51d31fe523c3c2f8b6f796c3b7f2e79c1b2f9a",
+      "prompt": "Open the `product_shot.png` file located in `~/Documents/PreviewTasks/`, use the 'Adjust Color' feature to increase the exposure slightly, and save the modified image as `enhanced_product_shot.png` in the same directory.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 59,
+          "actions": 140,
+          "elapsed_ms": 446678,
+          "input_tokens": 2133332,
+          "cache_read_tokens": 2043904,
+          "output_tokens": 40737,
+          "trace": "16bca94f51f71e9f0b872a5eab2bd1e89dcb10dc6c9ea72d01b2ccfc3246e5a5"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 52,
+          "actions": 155,
+          "elapsed_ms": 348270,
+          "input_tokens": 2531670,
+          "cache_read_tokens": 2034560,
+          "output_tokens": 29016,
+          "trace": "1b1a1f14b8ed2117fd5837e61c8597da5a96041c883fda4e527212b851ec0018"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 49,
+          "actions": 48,
+          "elapsed_ms": 315240,
+          "input_tokens": 1607674,
+          "cache_read_tokens": 1559104,
+          "output_tokens": 15401,
+          "trace": "d3744566c29c6b4e6855e817ad4b53c0317b7e9f10bb8dafade04d0a6c4e83d9"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 20,
+          "elapsed_ms": 698340,
+          "input_tokens": 619035,
+          "cache_read_tokens": 581376,
+          "output_tokens": 29834,
+          "trace": "13abdfa12f690163acc2fe0ecc08a7593df05f63322bced21c2b0fdb42d02457"
+        }
+      }
+    },
+    {
+      "id": "d012561d-e446-47bc-965a-1717abba9eff",
+      "category": "file_management",
+      "task_sha256": "9144592342c28fb242f46dbebe147fe6fe9ce744f5fd9f725d321f81faadd11d",
+      "prompt": "Open the image file 'photo.jpg' from the Pictures folder, crop the image to remove the left side, and then save the edited image as 'photo_cropped.jpg' in the Pictures folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 33,
+          "actions": 57,
+          "elapsed_ms": 216516,
+          "input_tokens": 794004,
+          "cache_read_tokens": 726272,
+          "output_tokens": 21447,
+          "trace": "6c38cfac795ab683697d465abc58f1abc56151a18bebef3f4d73b687ad902ee5"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 179,
+          "elapsed_ms": 265250,
+          "input_tokens": 3239192,
+          "cache_read_tokens": 2840704,
+          "output_tokens": 21211,
+          "trace": "322c42115515f86f0a52087d98bd6c3113d8bf046a55ea969b47561718513848"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 507030,
+          "input_tokens": 2699995,
+          "cache_read_tokens": 2634240,
+          "output_tokens": 27731,
+          "trace": "20bc68fcbc72875c0e4581b2cf5afcfd6f92f5c02cbf7bc393e8b257bb2783ec"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 23,
+          "elapsed_ms": 797230,
+          "input_tokens": 605385,
+          "cache_read_tokens": 548480,
+          "output_tokens": 28742,
+          "trace": "a140863dabe9e3d41ef4d94ab0896e4672e431c234bf9415ec0c8ffaa8d6c6ba"
+        }
+      }
+    },
+    {
+      "id": "dcd13aac-8c9a-4bff-b182-b5e2045b4d39",
+      "category": "file_management",
+      "task_sha256": "5c947ccc56013010ad457ad1ecb5bd1cbb9d954d46e0d44e3b9c63ba8cb2e663",
+      "prompt": "Extract the contents of the 'example.zip' file found in the Downloads folder and save the extracted files to the Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 31,
+          "actions": 59,
+          "elapsed_ms": 321603,
+          "input_tokens": 676860,
+          "cache_read_tokens": 628544,
+          "output_tokens": 18155,
+          "trace": "1781e37d8129bf181178ce220406534a60464a70fbdf5efb400ca9c6aaea9fa4"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 25,
+          "actions": 70,
+          "elapsed_ms": 210020,
+          "input_tokens": 736305,
+          "cache_read_tokens": 687936,
+          "output_tokens": 17590,
+          "trace": "ac0624b9bfa165edd4d376cd9b86e7d8367aa786dc4b2b20874315654720df11"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 27,
+          "actions": 26,
+          "elapsed_ms": 286900,
+          "input_tokens": 796523,
+          "cache_read_tokens": 761344,
+          "output_tokens": 13688,
+          "trace": "dc6f91fe7873cb2c56d258202a0e4efbac418df7d09076d88f54e0b97f45e873"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 19,
+          "elapsed_ms": 874100,
+          "input_tokens": 555253,
+          "cache_read_tokens": 522752,
+          "output_tokens": 27368,
+          "trace": "bd2642234a1e7501a86382409c50c3728ae35155537ff3cf5e3c72bfe5ba8c07"
+        }
+      }
+    },
+    {
+      "id": "3a7c8361-5b0d-4f4c-b6a8-8cf006e91dce",
+      "category": "productivity",
+      "task_sha256": "150f9729d30df93e12ab37b9d239ea8e83dfb55a8c44b3a9b98a968b4f8d8ddd",
+      "prompt": "Import a photo named 'Vacation.jpg' from the Desktop into a new note titled 'Summer Vacation Memories'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 32,
+          "actions": 82,
+          "elapsed_ms": 192527,
+          "input_tokens": 941518,
+          "cache_read_tokens": 878976,
+          "output_tokens": 15432,
+          "trace": "ca1b2578648c2bb2dbb0843c722c8808593431bdc534bacb488f19b96b1350f7"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 20,
+          "actions": 57,
+          "elapsed_ms": 58790,
+          "input_tokens": 478276,
+          "cache_read_tokens": 450304,
+          "output_tokens": 4520,
+          "trace": "5282afa1a9e1888376906da26af5a548316beb1f5334671a0be10e694e9c0954"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 33,
+          "actions": 32,
+          "elapsed_ms": 228260,
+          "input_tokens": 766066,
+          "cache_read_tokens": 734976,
+          "output_tokens": 9646,
+          "trace": "285aad13b0b313b1e4a47b5840e0c0bb438631d626c96f6af14acc29a781281f"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 790290,
+          "input_tokens": 614581,
+          "cache_read_tokens": 575232,
+          "output_tokens": 19150,
+          "trace": "18e6f75bb4b2abdb8b462df535fcb4fcd56119f78bfe4be7506a09dd53e417d1"
+        }
+      }
+    },
+    {
+      "id": "46649835-9e26-4f1e-aab7-0e57900a4730",
+      "category": "productivity",
+      "task_sha256": "9215c50f61356cca89d41e9160d724fbbb0e0c43a8a479355340213fe42bfaef",
+      "prompt": "Organize existing notes by creating a new folder called 'Work Projects' and move notes titled 'Project A Plan' and 'Budget Review' into this folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 26,
+          "actions": 42,
+          "elapsed_ms": 149847,
+          "input_tokens": 810990,
+          "cache_read_tokens": 745344,
+          "output_tokens": 15997,
+          "trace": "6060912eae73a0576680cb708546497e71e43e407d96c850e34ad89e1719bd36"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 19,
+          "actions": 52,
+          "elapsed_ms": 57810,
+          "input_tokens": 444842,
+          "cache_read_tokens": 396864,
+          "output_tokens": 3824,
+          "trace": "9032d30f2e90552c78615864d88e920d3500530b7c48a186851a42ef252c3a18"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 35,
+          "actions": 34,
+          "elapsed_ms": 239700,
+          "input_tokens": 1142912,
+          "cache_read_tokens": 1089792,
+          "output_tokens": 10063,
+          "trace": "882c7d3edfa062d53ca430b91a875eb5325a82bc487fd6fba53756d825318d89"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 21,
+          "elapsed_ms": 537870,
+          "input_tokens": 645235,
+          "cache_read_tokens": 612672,
+          "output_tokens": 13365,
+          "trace": "5d752552173381062d7f3bda0c2ed3f87c9098bdeb954b85efadc7440e5428ed"
+        }
+      }
+    },
+    {
+      "id": "4f0d1950-473a-4aa8-b2e1-8bfe4a944e5c",
+      "category": "productivity",
+      "task_sha256": "d662eb866bd4995cec617e5b7a15d8539aa4be29b21589884e086cd09c95c58b",
+      "prompt": "Create a new note titled 'Meeting Notes' and include a checklist with three items: 'Review agenda', 'Take notes', and 'Set follow-up tasks'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 20,
+          "actions": 35,
+          "elapsed_ms": 78903,
+          "input_tokens": 308560,
+          "cache_read_tokens": 280128,
+          "output_tokens": 7430,
+          "trace": "469de222ab92a021a6c66595f778a9ccda407232eae98401864c2e1a36cd514c"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 17,
+          "actions": 45,
+          "elapsed_ms": 57330,
+          "input_tokens": 378989,
+          "cache_read_tokens": 356608,
+          "output_tokens": 3884,
+          "trace": "34a539ae391778e1e5d1fe5296cb97ca51bb6f28184552e0171374ed879f9794"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 16,
+          "actions": 15,
+          "elapsed_ms": 39240,
+          "input_tokens": 286218,
+          "cache_read_tokens": 263488,
+          "output_tokens": 3216,
+          "trace": "4c560e46b9f23642f0b5f38eeefd698f5da96d95294cdf56d5de1e2844dfef55"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 26,
+          "elapsed_ms": 673850,
+          "input_tokens": 615992,
+          "cache_read_tokens": 579200,
+          "output_tokens": 15657,
+          "trace": "4716e58c828d584a9a25f5e5f64e635f1eb68df389e591d5852838010cb7fb86"
+        }
+      }
+    },
+    {
+      "id": "4f7b220f-9041-4a82-bf6c-abd84093099c",
+      "category": "productivity",
+      "task_sha256": "8fff8807ca0e07d328dc4e853f4c6889f511ac8fd01af0f87c4d01dc1c9a3b44",
+      "prompt": "Merge two existing documents in Numbers: 'finance_overview.csv' and 'expenses_detail.csv', combine their tables into a master overview table, and save it as 'complete_financial_report.xlsx' in the Documents folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 55,
+          "actions": 183,
+          "elapsed_ms": 447332,
+          "input_tokens": 1951805,
+          "cache_read_tokens": 1856064,
+          "output_tokens": 36958,
+          "trace": "c2b0cdfb767a2c69dcd952a93e0d236a58f4a26914b62828c291e2cf21eb084a"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 182,
+          "elapsed_ms": 310270,
+          "input_tokens": 4616695,
+          "cache_read_tokens": 3447808,
+          "output_tokens": 22831,
+          "trace": "663aac6187a160b280f227fd33e73c2e3a9a5cb3c84cf4aed29a604252b01025"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 461820,
+          "input_tokens": 2985122,
+          "cache_read_tokens": 2910208,
+          "output_tokens": 23551,
+          "trace": "42e333b4b54ed9353e23fbfa11a7cc4344e7094f3995e28e3f9864c25417268d"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 19,
+          "elapsed_ms": 572000,
+          "input_tokens": 597889,
+          "cache_read_tokens": 568704,
+          "output_tokens": 18150,
+          "trace": "0ff3d815269abf85d48f7183d3c900a0c596fdbaae1619b46eac7b41fe0a1155"
+        }
+      }
+    },
+    {
+      "id": "5457a409-9818-4a37-8075-fd4001ed5a22",
+      "category": "productivity",
+      "task_sha256": "858b66e554dcd5217a18e7cbf06d470db3a5f9bc22f52c61104444745d796b55",
+      "prompt": "Create a new presentation in Keynote using the 'Exhibition' template, and save it as 'Quarterly_Report.key' in the Documents folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 35,
+          "actions": 79,
+          "elapsed_ms": 218496,
+          "input_tokens": 1004690,
+          "cache_read_tokens": 920768,
+          "output_tokens": 17151,
+          "trace": "c7864e0840f9ab74229e31f952150c36b8cd6f901dd19d07afe2105188e50115"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 18,
+          "actions": 51,
+          "elapsed_ms": 78550,
+          "input_tokens": 457004,
+          "cache_read_tokens": 431168,
+          "output_tokens": 5184,
+          "trace": "57008412c81d62d8687df7095df4b401e00b50adf767c12946f0aea47232669b"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 49,
+          "actions": 48,
+          "elapsed_ms": 363910,
+          "input_tokens": 1632133,
+          "cache_read_tokens": 1581376,
+          "output_tokens": 16660,
+          "trace": "79c42d909fc33d6f837631f279f95fe6743682fe6e8de1e30739a3dfd55dbb1f"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 26,
+          "elapsed_ms": 633210,
+          "input_tokens": 615024,
+          "cache_read_tokens": 576256,
+          "output_tokens": 13730,
+          "trace": "b3fd6f0f99a8a16ca61fe8613a429d7c711b13b8df00482675bf9c4569fe9042"
+        }
+      }
+    },
+    {
+      "id": "5649b5ef-5592-4c35-bed0-631809292b61",
+      "category": "productivity",
+      "task_sha256": "44492d2e7e275bc19fb752dc5987b8dccd01f33c329c1fb8e0e3908ac21062e8",
+      "prompt": "Install the “Excalidraw” community plugin and enable it in the \"ResearchVault\" vault.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 53,
+          "actions": 106,
+          "elapsed_ms": 321499,
+          "input_tokens": 1217094,
+          "cache_read_tokens": 1149120,
+          "output_tokens": 13728,
+          "trace": "6de3faf6038f065df271505fa710d332bdc72202c651251e672eaf2fd2b83a00"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 43,
+          "actions": 123,
+          "elapsed_ms": 408480,
+          "input_tokens": 2165748,
+          "cache_read_tokens": 1470848,
+          "output_tokens": 10946,
+          "trace": "962ceadd67ab76b5068e214d5c4167af134265249825d02ad8197bc15576b88f"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 508520,
+          "input_tokens": 2490203,
+          "cache_read_tokens": 2420224,
+          "output_tokens": 20966,
+          "trace": "4db665d82b2491fa6d7142dd85519ec241c206e14c740e2a52bb4f097fd91b83"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 624130,
+          "input_tokens": 608120,
+          "cache_read_tokens": 567680,
+          "output_tokens": 16682,
+          "trace": "d880283f214452733c980bdb5218add8860b6933691ed2f9a19eb0b2cd969be3"
+        }
+      }
+    },
+    {
+      "id": "57d79cb5-ea19-4079-af27-200bf53421cd",
+      "category": "productivity",
+      "task_sha256": "b22f535e57d81fa458b08e9f4c6527925580ad4df23758ce307fe4f0c5d9cd76",
+      "prompt": "Switch the ResearchVault's theme to light.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 48,
+          "actions": 117,
+          "elapsed_ms": 286568,
+          "input_tokens": 1383934,
+          "cache_read_tokens": 1305728,
+          "output_tokens": 16176,
+          "trace": "471bd6597b83f5b6c6deba932d3a37db45b2022b0f45a1501b3e550c77516f9d"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 36,
+          "actions": 102,
+          "elapsed_ms": 212490,
+          "input_tokens": 1614031,
+          "cache_read_tokens": 1503424,
+          "output_tokens": 14598,
+          "trace": "07d76b1afcac689c2df33077328fbebd3b7daf168ef5cafef481ebc380b88df7"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 329820,
+          "input_tokens": 2778244,
+          "cache_read_tokens": 2703552,
+          "output_tokens": 21784,
+          "trace": "a58087a6a4d6e48a6e7514686b92a3beb107bce501519d536f1efc4407c8be70"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 641700,
+          "input_tokens": 548275,
+          "cache_read_tokens": 516992,
+          "output_tokens": 13486,
+          "trace": "7211c95afd76bf57605e1fd231ff8b890f26e1b47924aae36ae6675078291491"
+        }
+      }
+    },
+    {
+      "id": "71479950-75a4-436c-a8f3-83adb0bed241",
+      "category": "productivity",
+      "task_sha256": "5cc7170f0260c9a2d713c7d487f0086e5494cb28e02c759a69fb0bb7dcb9ab48",
+      "prompt": "Create a new '~/Documents/Business_Review.key'. On the 4th slide, add a pie chart that represents market share with three slices labeled 'Product A', 'Product B', and 'Product C' with values 40%, 35%, and 25% respectively. Save the presentation as a pdf.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 60,
+          "actions": 147,
+          "elapsed_ms": 285706,
+          "input_tokens": 1895053,
+          "cache_read_tokens": 1791040,
+          "output_tokens": 21551,
+          "trace": "e4ef744c50500b201b0de680704bc681ccaf14f0fe48ea581c8c734e5aba65ed"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 182,
+          "elapsed_ms": 424850,
+          "input_tokens": 3804702,
+          "cache_read_tokens": 2803456,
+          "output_tokens": 27333,
+          "trace": "0b6047054c5ac7600572cce75d136222224cf3b00553620ea7a1b936b5274fd5"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 458930,
+          "input_tokens": 3533236,
+          "cache_read_tokens": 3433664,
+          "output_tokens": 25737,
+          "trace": "3e339a1922d83e6dac96c2e1d51c51f8e7227e157b82f9eb61c43c80810e9e04"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 713400,
+          "input_tokens": 677482,
+          "cache_read_tokens": 633792,
+          "output_tokens": 35482,
+          "trace": "e76beaab45241190c1be2c4b9abe45d9791bf1e5bbc5accaa1c59c7fe524ba60"
+        }
+      }
+    },
+    {
+      "id": "9530fcb9-4665-4fd9-a411-0fa3e8653dd7",
+      "category": "productivity",
+      "task_sha256": "6050ec9d437fa3f969e4640b0a865990e48ecae8755999e1c4b1e4de8cdc6b60",
+      "prompt": "Create a new document using the 'Resume' template, fill in the name Jane Riley, then save it as 'My_Resume.pages' in the Documents folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 48,
+          "actions": 102,
+          "elapsed_ms": 242474,
+          "input_tokens": 1185498,
+          "cache_read_tokens": 1104640,
+          "output_tokens": 18743,
+          "trace": "b7a7dc725b813612d8d877942615973f04563b5c81666739f1282a5d2cf3db39"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 40,
+          "actions": 118,
+          "elapsed_ms": 318400,
+          "input_tokens": 1498984,
+          "cache_read_tokens": 1429888,
+          "output_tokens": 9523,
+          "trace": "11f1c84d7fa6a15cd9ee067e6be99ca3d7f4d72e1e72ed204387a9800704af65"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 554930,
+          "input_tokens": 2405418,
+          "cache_read_tokens": 2346176,
+          "output_tokens": 18024,
+          "trace": "36f2d753d56abeef96682d8e7cd6f5f4315c9e29d54c8f220b6c198bbbee4e33"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "failed",
+          "turns": 59,
+          "actions": 21,
+          "elapsed_ms": 689830,
+          "input_tokens": 620289,
+          "cache_read_tokens": 587456,
+          "output_tokens": 24577,
+          "trace": "e52ce4b2b7e9869af1315163afaff35c30a759f3103c910036ff5e67df7bbc10"
+        }
+      }
+    },
+    {
+      "id": "99ab4414-4d61-4952-abb8-b750158bb8ac",
+      "category": "productivity",
+      "task_sha256": "b36640a30b6fcc7f3f29ba78d9a2fdec4b654fb92dbc3c89793b66c2d6dcca51",
+      "prompt": "Within Notes, create a new folder called 'Recipes'. Then, inside this folder, create a note titled 'Chocolate Cake Recipe' and add the following content: list the ingredients 'Flour, Sugar, Cocoa, Eggs, Butter' and include the instruction 'Mix all together and bake for 30 minutes'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 19,
+          "actions": 25,
+          "elapsed_ms": 66464,
+          "input_tokens": 277732,
+          "cache_read_tokens": 248128,
+          "output_tokens": 4544,
+          "trace": "02197ee363c148cfb3ff0dc02a274d09d42368c03fc6ea7514fc7b5bf5a0f308"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 17,
+          "actions": 47,
+          "elapsed_ms": 58750,
+          "input_tokens": 367544,
+          "cache_read_tokens": 335616,
+          "output_tokens": 3964,
+          "trace": "96eb09dbdd1214829ee783c2d171d072b22fb991a77cd285880f7e97abf98360"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 16,
+          "actions": 15,
+          "elapsed_ms": 43250,
+          "input_tokens": 272339,
+          "cache_read_tokens": 252672,
+          "output_tokens": 3510,
+          "trace": "789f889b99ac854429fcea93458b17f12cef6ce6624c094673daf19fad7be964"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "failed",
+          "turns": 59,
+          "actions": 23,
+          "elapsed_ms": 575970,
+          "input_tokens": 696152,
+          "cache_read_tokens": 659072,
+          "output_tokens": 16194,
+          "trace": "58b17261d9c554665668a111fb87200ae6d424971b18dbfebca9b0c5209a2640"
+        }
+      }
+    },
+    {
+      "id": "a13331ed-680f-4ec6-85f1-172ed6ca8ec5",
+      "category": "productivity",
+      "task_sha256": "04eeb1945a91bb8e19fbdba6e188474490f9860802204ccbe9a0c2d2303d995e",
+      "prompt": "Open 'Recipe.txt' located in Downloads, copy the entire content, and paste it into a new document, then save it as 'Copied_Recipe.txt' on the Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 53,
+          "actions": 97,
+          "elapsed_ms": 239666,
+          "input_tokens": 1841624,
+          "cache_read_tokens": 1765760,
+          "output_tokens": 23196,
+          "trace": "c06c125ca9a9300c2f3fde616f0512b821403fa8e06ac853fdce7e9ae13743d6"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 23,
+          "actions": 65,
+          "elapsed_ms": 69130,
+          "input_tokens": 601999,
+          "cache_read_tokens": 577408,
+          "output_tokens": 4192,
+          "trace": "a8e7f3bc544de83f8671e42de8595e1a71afaf2e451c0b0c333a9e78b1ef9408"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 57,
+          "actions": 56,
+          "elapsed_ms": 412820,
+          "input_tokens": 1987584,
+          "cache_read_tokens": 1935424,
+          "output_tokens": 19646,
+          "trace": "6cb6b8406ad548fc90b0f5351d817dfc1dbde8f121dad3e7d921992e78279f06"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 23,
+          "elapsed_ms": 666820,
+          "input_tokens": 653860,
+          "cache_read_tokens": 611840,
+          "output_tokens": 23791,
+          "trace": "8b4e49574c6af5bbd4ef54fb85e2671a4f24dd17957238460cfaeb85c44c0656"
+        }
+      }
+    },
+    {
+      "id": "a1d3b22f-4d2f-431f-95a4-43a5fc67230a",
+      "category": "productivity",
+      "task_sha256": "b9b0fc93ea45048448ee0481b7974c83c5bd831bb128a56b46bb57c1489f4a3d",
+      "prompt": "Import the CSV file 'employee_list.csv' from the Downloads folder into Calc, sort the data by last names, and save it as 'Sorted_Employee_List.csv' in the Documents folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 58,
+          "actions": 102,
+          "elapsed_ms": 268627,
+          "input_tokens": 1619848,
+          "cache_read_tokens": 1539584,
+          "output_tokens": 20240,
+          "trace": "2c87fa15a02cb9f2e20996a71acc8c9fbee284df212d1849b94138a0c658ea46"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 181,
+          "elapsed_ms": 267910,
+          "input_tokens": 3269120,
+          "cache_read_tokens": 2813952,
+          "output_tokens": 13622,
+          "trace": "6853c8060f1ff6e7f5ec59cce74e97a0dd40f931fb9caa67fecb3217b6073fbf"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 415860,
+          "input_tokens": 2156500,
+          "cache_read_tokens": 2100928,
+          "output_tokens": 18278,
+          "trace": "ee85ecbccbb202d5ab885fbe689a357f03fee720183fa0b91608df4f4e84e9b4"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 30,
+          "elapsed_ms": 792710,
+          "input_tokens": 640812,
+          "cache_read_tokens": 589888,
+          "output_tokens": 29366,
+          "trace": "ec95ac3c4685cf0660f5ac55a28d6103911bdb1cb0766e7c10f249252cc1e399"
+        }
+      }
+    },
+    {
+      "id": "ace64a35-bae6-49ba-ad4c-d91637bb2200",
+      "category": "productivity",
+      "task_sha256": "4f6a26ba1e6579dc62d7bb24ece302c5ed0588e07e56231dd54303c4c9353eab",
+      "prompt": "Create a new Obsidian vault named \"ResearchVault\" in ~/Documents directory, and add a new note named “Ideas.md” with the text \"# My Ideas\".",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 29,
+          "actions": 61,
+          "elapsed_ms": 182510,
+          "input_tokens": 718688,
+          "cache_read_tokens": 648896,
+          "output_tokens": 18983,
+          "trace": "6bd62c21a493dfb307cbff700c4a05342533e940511206294afbcfd0417372b0"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 23,
+          "actions": 63,
+          "elapsed_ms": 106660,
+          "input_tokens": 713022,
+          "cache_read_tokens": 667264,
+          "output_tokens": 6648,
+          "trace": "368025ae4e3a5e7ccf736cf8a71bcbc62710ceffb4c3f9af29300af982912ad8"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 25,
+          "actions": 24,
+          "elapsed_ms": 208930,
+          "input_tokens": 790012,
+          "cache_read_tokens": 743552,
+          "output_tokens": 7401,
+          "trace": "f75168cd37e9885cd14e5b6bf339428e2a52cf779575586ee37b9d25d872b7f5"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 589940,
+          "input_tokens": 664566,
+          "cache_read_tokens": 620736,
+          "output_tokens": 15685,
+          "trace": "0f5c9c568b851d0c2180df1553cc507167b0e22c72e36044eddb0db76b6221b0"
+        }
+      }
+    },
+    {
+      "id": "dc6870aa-2ce4-4447-99d7-6af5b6638ee3",
+      "category": "productivity",
+      "task_sha256": "b5e60e530e59908a296b679a2f59520543a5df7dff4aa1f3918944fd41b2db74",
+      "prompt": "Inside ResearchVault, create a new note called \"Links.md\" that contains a wiki-link to \"Ideas.md\".",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 32,
+          "actions": 80,
+          "elapsed_ms": 244189,
+          "input_tokens": 886721,
+          "cache_read_tokens": 792512,
+          "output_tokens": 19082,
+          "trace": "9be53b04be9517fa663f48a1664537177bec7f6e128242343985f5962d2d7544"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 22,
+          "actions": 60,
+          "elapsed_ms": 139550,
+          "input_tokens": 495031,
+          "cache_read_tokens": 456640,
+          "output_tokens": 5466,
+          "trace": "7aa394eb95abacdcaabe5358cb57fba6ee3bd4fa16978d1a818335c05e481258"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 553590,
+          "input_tokens": 3311063,
+          "cache_read_tokens": 3221312,
+          "output_tokens": 19170,
+          "trace": "56fc1bc10627376d7e308823efe68a1a0fb8fa91e4732f08d955c4fa22f4b0ec"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 30,
+          "elapsed_ms": 613060,
+          "input_tokens": 619376,
+          "cache_read_tokens": 573824,
+          "output_tokens": 16143,
+          "trace": "cdc67367b8b14eb9562d6ab274dfdd64b3040c180cf14b5b6ccb06ced71f0c81"
+        }
+      }
+    },
+    {
+      "id": "2131d094-4eef-4bc7-8754-8888d5231781",
+      "category": "system_and_interface",
+      "task_sha256": "960b3ea2d3860bbc7783553be189df73ebc9032f8a6cf74507f7c4132a51110e",
+      "prompt": "Create a shortcut that archives all files from the 'Projects' folder in Documents into a single ZIP file and saves it to the Desktop and run it.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 59,
+          "actions": 157,
+          "elapsed_ms": 351429,
+          "input_tokens": 2314756,
+          "cache_read_tokens": 2182016,
+          "output_tokens": 24564,
+          "trace": "da4ca451c842cbd61ab78ce5abe76db7ab5701f14e50cca64870b5240e3cdb93"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 181,
+          "elapsed_ms": 275370,
+          "input_tokens": 3228931,
+          "cache_read_tokens": 2916224,
+          "output_tokens": 18560,
+          "trace": "a975e0ba58af37c4e1e14d9b55fccaf871a942e853129d971afda549d53e414e"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 444580,
+          "input_tokens": 3451043,
+          "cache_read_tokens": 3356032,
+          "output_tokens": 24976,
+          "trace": "70421b426f5c2a9f4a44b8daf5c230f5d8c48ac3dd2d45a4d811bd09aabf8da2"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 22,
+          "elapsed_ms": 744510,
+          "input_tokens": 605212,
+          "cache_read_tokens": 569536,
+          "output_tokens": 22083,
+          "trace": "98a8e1a5e471f20d0edc354e627474ed3b835aa772e984207502e24f519fb408"
+        }
+      }
+    },
+    {
+      "id": "258922d0-23a3-4070-97c6-efa577da0dc4",
+      "category": "system_and_interface",
+      "task_sha256": "0983487f7388295842514f62553468b3ad56e1aecef0590fa9fb4ccbb433b420",
+      "prompt": "Create a workflow that collects all files from the 'Downloads' folder older than 30 days and moves them to an 'Archived' folder in 'Documents'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 58,
+          "actions": 142,
+          "elapsed_ms": 422387,
+          "input_tokens": 2290862,
+          "cache_read_tokens": 2146624,
+          "output_tokens": 30792,
+          "trace": "6accbce3b9cff8dd9665a0011f42e6ca925470f705c14c90efa8a945f6ff9d41"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 181,
+          "elapsed_ms": 378400,
+          "input_tokens": 3789924,
+          "cache_read_tokens": 2669888,
+          "output_tokens": 18698,
+          "trace": "31db57a9c2ede5e5a7e99c767ed12e5adc7c47faefd19143c078c1f117e81fe9"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 508350,
+          "input_tokens": 2562838,
+          "cache_read_tokens": 2501632,
+          "output_tokens": 18622,
+          "trace": "e2237bedf386c5f9c1658d1c4321474fdf33f2f53e84473396818967a44f489e"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 21,
+          "elapsed_ms": 778650,
+          "input_tokens": 737549,
+          "cache_read_tokens": 695040,
+          "output_tokens": 30636,
+          "trace": "c0beafb82b2bfc9877ba3a02d30ad88dd4b8103f0e524c34f5ed7ba78360d4ce"
+        }
+      }
+    },
+    {
+      "id": "2a7bdd6e-e903-440b-bcbe-5186d2f0d938",
+      "category": "system_and_interface",
+      "task_sha256": "11d27a2e97bff7e9e361bd74f3a9e1f8c02acb7828a2403d61a6680c8713908a",
+      "prompt": "Create a workflow to compile a PDF from all text files located in 'Documents/Reports' and save the final document as 'Compiled_Report.pdf' on the Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 60,
+          "actions": 161,
+          "elapsed_ms": 424850,
+          "input_tokens": 2997034,
+          "cache_read_tokens": 2839808,
+          "output_tokens": 33685,
+          "trace": "1fc2b2c5124560775994d463bdd1acaf76a40eb713c682285b34cc8f526cd360"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 47,
+          "actions": 139,
+          "elapsed_ms": 315350,
+          "input_tokens": 2797009,
+          "cache_read_tokens": 2060416,
+          "output_tokens": 21055,
+          "trace": "947802cf94917b623a9d4d7728e693fc45a849b88f04bbd36de4161f2a4fb5e1"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 58,
+          "actions": 58,
+          "elapsed_ms": 535610,
+          "input_tokens": 2260766,
+          "cache_read_tokens": 2211520,
+          "output_tokens": 37419,
+          "trace": "9be6d58240d2ede561d971974092daff620a50b9b285cb36b48a0175856961d0"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 739050,
+          "input_tokens": 637761,
+          "cache_read_tokens": 599680,
+          "output_tokens": 29913,
+          "trace": "b62c61f345aeca81030e173383b948305dc3518ed3eb1b28e21e5b92ac30ef56"
+        }
+      }
+    },
+    {
+      "id": "2c38b942-edac-4eee-8f9d-5a60413b3a75",
+      "category": "system_and_interface",
+      "task_sha256": "33ba4a30415e7c6f614665d73d435821f2db3aba3efc6e8282ae4e9e10762e28",
+      "prompt": "Create an Automator workflow that scans all files in the '~/Desktop/Projects' folder and writes a list of their filenames into a new text file called 'Project_File_List.txt' saved on the Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 50,
+          "actions": 139,
+          "elapsed_ms": 364741,
+          "input_tokens": 2044924,
+          "cache_read_tokens": 1895360,
+          "output_tokens": 29867,
+          "trace": "6a77a138004246fcf4a43c3f31eba879679d17406aca8f921a1bdcfeb3e3d613"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 35,
+          "actions": 102,
+          "elapsed_ms": 271860,
+          "input_tokens": 1392487,
+          "cache_read_tokens": 1089536,
+          "output_tokens": 16361,
+          "trace": "cfed39a794da518637968fc10b7ccccb16bc93adad75556a2f03cd67b4bed67d"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 456630,
+          "input_tokens": 3384538,
+          "cache_read_tokens": 3299392,
+          "output_tokens": 28544,
+          "trace": "2549fdb33e5cde10d9b0fcc288c94874625b71be2dc5786dbaf2618822fb042b"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "failed",
+          "turns": 59,
+          "actions": 22,
+          "elapsed_ms": 774670,
+          "input_tokens": 610042,
+          "cache_read_tokens": 575104,
+          "output_tokens": 36999,
+          "trace": "437423bc5f6417d8b094de1a74002a724b75e3e67eedf621bd86fcbf3636e976"
+        }
+      }
+    },
+    {
+      "id": "385645e8-b520-4611-ad07-9a6173af2bfc",
+      "category": "system_and_interface",
+      "task_sha256": "66c99e7fcf9e397b0ea8577e79b0f38c4716351a6969a0542a4740b8133986ad",
+      "prompt": "Set the desktop background of the primary display to the default macOS 'Ventura' wallpaper from the system's default pictures library.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 28,
+          "actions": 62,
+          "elapsed_ms": 247168,
+          "input_tokens": 863771,
+          "cache_read_tokens": 763520,
+          "output_tokens": 25197,
+          "trace": "6b25080fbb20b7401507525047d91f59a905336cb6ce57279f113c5e31074b4d"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 19,
+          "actions": 55,
+          "elapsed_ms": 92450,
+          "input_tokens": 494657,
+          "cache_read_tokens": 457728,
+          "output_tokens": 7123,
+          "trace": "f8f498e39379d0646e1d3caedff9ac9d5f3d28a98d9b8f9991661c5d66d96694"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 519390,
+          "input_tokens": 4291638,
+          "cache_read_tokens": 4195456,
+          "output_tokens": 31000,
+          "trace": "e0cc5ab30a6f428a5fc73cac1a398bb91da821015f27988b0db9c3f31dac05e4"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 25,
+          "elapsed_ms": 785110,
+          "input_tokens": 573081,
+          "cache_read_tokens": 527936,
+          "output_tokens": 26524,
+          "trace": "3111e2cc153868912f4f0059614b19ea39df75213a48d59f7a173be0e2c748f6"
+        }
+      }
+    },
+    {
+      "id": "881123b1-c858-4eef-96bf-0fa6c2394b83",
+      "category": "system_and_interface",
+      "task_sha256": "648ef3de37ac4d05dbdd4d37a2e1d28a3fd36b44a3a5f0f415e0736c8f54d59b",
+      "prompt": "Set up a workflow to resize all images in the 'Desktop/Images' folder to a width of 600 pixels while maintaining the aspect ratio and saves them back in the same folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 37,
+          "actions": 72,
+          "elapsed_ms": 324148,
+          "input_tokens": 1305540,
+          "cache_read_tokens": 1269952,
+          "output_tokens": 33351,
+          "trace": "38a4d98829cde6c55ee7fde4c933190be0299afa2c54e97f5fba8dd633e31dbe"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 42,
+          "actions": 124,
+          "elapsed_ms": 374900,
+          "input_tokens": 2253980,
+          "cache_read_tokens": 1691328,
+          "output_tokens": 23131,
+          "trace": "e0c0444a400037ece85ee8ddcc132fd747586d3eb8d582500be033305e6bc5c8"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 58,
+          "actions": 57,
+          "elapsed_ms": 498600,
+          "input_tokens": 2926382,
+          "cache_read_tokens": 2847552,
+          "output_tokens": 32588,
+          "trace": "16ea533b5c9952a0c229bbef4a5a3d9dc7daffdbe36d752ae3bf13c0450faa10"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 740620,
+          "input_tokens": 735960,
+          "cache_read_tokens": 697280,
+          "output_tokens": 41687,
+          "trace": "1ee6a8918a46c3b02f95e2b501aecec62352d2f7922983116c2d28de9a25792f"
+        }
+      }
+    },
+    {
+      "id": "89d5a9b2-0100-424c-b6d2-94de56385199",
+      "category": "system_and_interface",
+      "task_sha256": "2755eea29f121d7baa6ed72065db9a54bc5750aa332018300f28415dfa9f229e",
+      "prompt": "Create a workflow that converts all PNG images in the 'Pictures/To Convert' folder to JPG format and saves them in the 'Pictures/Converted' folder.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 57,
+          "actions": 132,
+          "elapsed_ms": 402241,
+          "input_tokens": 1895918,
+          "cache_read_tokens": 1807168,
+          "output_tokens": 33086,
+          "trace": "c748f239d00cdc740ab97f85caf894c68d61003ff898a3ae10b28183bb14b695"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 180,
+          "elapsed_ms": 359480,
+          "input_tokens": 3666605,
+          "cache_read_tokens": 2484608,
+          "output_tokens": 24182,
+          "trace": "3ca2a3f63966a55d88f1a5594a5ca4156cce6f04db2460050c032025a36a9d95"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 61,
+          "elapsed_ms": 637780,
+          "input_tokens": 3176639,
+          "cache_read_tokens": 3103552,
+          "output_tokens": 22527,
+          "trace": "8b1d13ac4555989a7898e5c0300a45d414acc294dcc57c5f67365d53ddb06761"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 19,
+          "elapsed_ms": 708950,
+          "input_tokens": 690506,
+          "cache_read_tokens": 652928,
+          "output_tokens": 41117,
+          "trace": "6e2c6a8a94edbe9edaa8edd0eb7f0f5b5c3bf6f0ce1e547379b6b08cd8563126"
+        }
+      }
+    },
+    {
+      "id": "92ee67c9-550e-4548-9943-63fbee8aabd5",
+      "category": "system_and_interface",
+      "task_sha256": "94ae2a0b5fa8800eab936c54a372511c44cd7c4a75e5cd9ac925d7f8a56d321b",
+      "prompt": "Add the 'Calculator' application to the list of items that automatically open when the user logs in.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 24,
+          "actions": 34,
+          "elapsed_ms": 103641,
+          "input_tokens": 497261,
+          "cache_read_tokens": 458688,
+          "output_tokens": 7021,
+          "trace": "87afbf12ab2523b029a4e9cb7b596c3e3f0031d0d1bd08216bf132e0e4342a7f"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 9,
+          "actions": 21,
+          "elapsed_ms": 48480,
+          "input_tokens": 226135,
+          "cache_read_tokens": 197312,
+          "output_tokens": 1473,
+          "trace": "12e9b51780acb51e16468a1de704762fb6b1889cf277915cc8108f4a2eccb261"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 25,
+          "actions": 24,
+          "elapsed_ms": 211800,
+          "input_tokens": 746301,
+          "cache_read_tokens": 708864,
+          "output_tokens": 7532,
+          "trace": "ce1fcc90cba2444738c79280d9c98eaca5ea4a8e876c8007f84b1c7aaec34b1e"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 22,
+          "elapsed_ms": 602610,
+          "input_tokens": 531185,
+          "cache_read_tokens": 501504,
+          "output_tokens": 16999,
+          "trace": "015d09e22723bf3a74b896aa5d33e617a58ba8312ce13509fecb496fa31b2c57"
+        }
+      }
+    },
+    {
+      "id": "1de17bab-6774-4a80-ae2b-683f543c9ee0",
+      "category": "system_apps",
+      "task_sha256": "b3a569512561d0700b06f93020d28ace8e26033cd4f72031e3795b063e9a4d56",
+      "prompt": "Create a recurring event titled 'Yoga Class' every Friday at 5 PM for the next three months.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 28,
+          "actions": 60,
+          "elapsed_ms": 236490,
+          "input_tokens": 794625,
+          "cache_read_tokens": 709568,
+          "output_tokens": 23080,
+          "trace": "8e51fb3baf08cd0e11acae2f356d654fa57d43d62b721d334a937bb98341bf0a"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 42,
+          "actions": 121,
+          "elapsed_ms": 237570,
+          "input_tokens": 2126670,
+          "cache_read_tokens": 1420352,
+          "output_tokens": 17577,
+          "trace": "d574af153d58197acd1cf5ae7b37baedf0971d6ef49ff9ec845ab61aae251fc8"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 47,
+          "actions": 46,
+          "elapsed_ms": 224600,
+          "input_tokens": 2521181,
+          "cache_read_tokens": 2444800,
+          "output_tokens": 18598,
+          "trace": "af86c79b315e7e8737cc5c0c48e08f51ec30e7677cf3c2b7793efe92e6991cc1"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 674360,
+          "input_tokens": 624638,
+          "cache_read_tokens": 580096,
+          "output_tokens": 21330,
+          "trace": "e0e9bc968df2673b3fd24ff8931933337e25bf686882324059fc109444f737cb"
+        }
+      }
+    },
+    {
+      "id": "24f5dc8b-5238-4757-a023-83d5d8b28a19",
+      "category": "system_apps",
+      "task_sha256": "77962f26e472658ec37d10f3ba700718fa9132fc9a4518d7043252b91c2c1550",
+      "prompt": "Create a new event titled 'Project Deadline Review' for October 29, 2025, from 2:00 PM to 3:00 PM, and set a reminder to alert 15 minutes before the event.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 28,
+          "actions": 61,
+          "elapsed_ms": 132527,
+          "input_tokens": 548218,
+          "cache_read_tokens": 487936,
+          "output_tokens": 11683,
+          "trace": "dd7799a3ad5cbb43d577a06313f8b456e96002601b1e44e606ccb685d5ce1bfe"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 42,
+          "actions": 120,
+          "elapsed_ms": 144780,
+          "input_tokens": 1573456,
+          "cache_read_tokens": 1509120,
+          "output_tokens": 9111,
+          "trace": "cf7938dabaead8fbb605cc30d4059a39c963463cc5446f3783ba94b44bdd367f"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 32,
+          "actions": 31,
+          "elapsed_ms": 102290,
+          "input_tokens": 1002648,
+          "cache_read_tokens": 957824,
+          "output_tokens": 7950,
+          "trace": "a37598a17c9e01aa8287927500ae62acf5ad7a0ac1f9863b70203e1664a5611c"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 28,
+          "elapsed_ms": 649310,
+          "input_tokens": 606618,
+          "cache_read_tokens": 564352,
+          "output_tokens": 15941,
+          "trace": "143e089049816bf4afb4fa5ee23df22932250f92d5a38dcef4070a2244b0c336"
+        }
+      }
+    },
+    {
+      "id": "305d182d-9d9d-4687-81b8-052f33e8a5df",
+      "category": "system_apps",
+      "task_sha256": "8168e6ebb1ae0afe6942a5218b90c40284eb916462d91fb2c69142a272f807d3",
+      "prompt": "Modify the event titled 'Project Kickoff' (which was initially set for October 31, 2025, at 9:00 AM for 1 hour) by changing its title to 'Final Project Kickoff' and moving its start time to 10:00 AM on the same date, but make it 1 hour longer.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 47,
+          "actions": 113,
+          "elapsed_ms": 287469,
+          "input_tokens": 1525704,
+          "cache_read_tokens": 1433664,
+          "output_tokens": 24931,
+          "trace": "8179ad08811084be4c4f1199b3e90e9bd8028b84dfc291341c24e8c60eae2429"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 27,
+          "actions": 75,
+          "elapsed_ms": 143090,
+          "input_tokens": 1222361,
+          "cache_read_tokens": 814016,
+          "output_tokens": 11000,
+          "trace": "e584113b28e5345f9428f333ca37b5204fcb401121bb9c5b8dfa301775c7e428"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 45,
+          "actions": 44,
+          "elapsed_ms": 170630,
+          "input_tokens": 1788352,
+          "cache_read_tokens": 1729792,
+          "output_tokens": 12109,
+          "trace": "f381acf4ab93b8314ae84f451ebbc859a2ed2355e3335cc77fb6d9be2f2fe1dc"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 23,
+          "elapsed_ms": 698930,
+          "input_tokens": 617352,
+          "cache_read_tokens": 565184,
+          "output_tokens": 20603,
+          "trace": "735936e5b31fcdeca28f806c575b93a25e4fef5cf870733a0b132c7a286b85d3"
+        }
+      }
+    },
+    {
+      "id": "450f6f33-bf2c-43bf-a349-4363e9b75740",
+      "category": "system_apps",
+      "task_sha256": "9bc7d09e29deb8ac9b28c037a11c1a47fbb0e914df4825fe1d45b1aa9c8f96fb",
+      "prompt": "Merge duplicate contacts for 'Sarah Connor' to ensure there is only one entry with combined information.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": null,
+          "status": "completed",
+          "turns": 49,
+          "actions": 132,
+          "elapsed_ms": 261161,
+          "input_tokens": 1524779,
+          "cache_read_tokens": 1479680,
+          "output_tokens": 22356,
+          "trace": "b6cf2184886da6503b1060677691ea8b53be3e6d80e08b12e563cea939c8dd30"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": null,
+          "status": "completed",
+          "turns": 12,
+          "actions": 31,
+          "elapsed_ms": 39380,
+          "input_tokens": 235615,
+          "cache_read_tokens": 220288,
+          "output_tokens": 2763,
+          "trace": "39587c1555730cc2e095f3df69964ede0ea19776a2a775c2b65bb093665e775d"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": null,
+          "status": "completed",
+          "turns": 15,
+          "actions": 14,
+          "elapsed_ms": 37080,
+          "input_tokens": 287206,
+          "cache_read_tokens": 262464,
+          "output_tokens": 2852,
+          "trace": "c64cf28c063da8c11c22eab53d43b31367b7c4c66784c5b548e96149a0464287"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": null,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 32,
+          "elapsed_ms": 749620,
+          "input_tokens": 635334,
+          "cache_read_tokens": 580032,
+          "output_tokens": 19879,
+          "trace": "5937e0cf5cb01c02699b89d6b7c81858c8a1462d52be199004948a31efe39c4f"
+        }
+      }
+    },
+    {
+      "id": "4ff150c8-a9b9-46f1-97bc-6521d2e3ada7",
+      "category": "system_apps",
+      "task_sha256": "75f8f502bd1a7de1bf53d40e651b15e6ce7e10e156399dda5ef3c583de3a10a5",
+      "prompt": "Create a new list called 'Project Alpha' and add the following tasks to it: 'Draft proposal by Friday', 'Schedule team meeting for Monday', and 'Review budget report'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 22,
+          "actions": 35,
+          "elapsed_ms": 87540,
+          "input_tokens": 406056,
+          "cache_read_tokens": 369152,
+          "output_tokens": 6011,
+          "trace": "ce470147f17a030e6ccbf773b37c2d827e2978997b89db78fa4d796c588c5cfc"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 22,
+          "actions": 61,
+          "elapsed_ms": 66200,
+          "input_tokens": 594936,
+          "cache_read_tokens": 542336,
+          "output_tokens": 4008,
+          "trace": "f0a5ebb42c28199efa1d36962d2dfcc012127510a695f8197363e30fb4683b99"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 18,
+          "actions": 17,
+          "elapsed_ms": 41920,
+          "input_tokens": 409250,
+          "cache_read_tokens": 374080,
+          "output_tokens": 3805,
+          "trace": "358238c648bb042edaccf89a7f363f10e46588097286f2c5c26a4924d1ee3562"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 27,
+          "elapsed_ms": 642250,
+          "input_tokens": 662514,
+          "cache_read_tokens": 626624,
+          "output_tokens": 17076,
+          "trace": "e7def50e0526f8c84791058cde5df3bb2f267c2407c3171f9f547da72fb800a0"
+        }
+      }
+    },
+    {
+      "id": "554ef923-aa9d-41c3-a18f-0c059c5a5aed",
+      "category": "system_apps",
+      "task_sha256": "6985cb43eb2803303a1a2df3245a1b62b9e54bfa0899a26cec29853bdc2686b5",
+      "prompt": "Export all contacts to a vCard file named 'ContactsBackup.vcf' and save it to the Desktop.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 34,
+          "actions": 90,
+          "elapsed_ms": 384856,
+          "input_tokens": 1065859,
+          "cache_read_tokens": 980544,
+          "output_tokens": 34933,
+          "trace": "5224b6f326454b96f445bd70c3bc2df6b20b480137299f218b08d3acf32b201c"
+        },
+        "openjiuwen": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 54,
+          "actions": 159,
+          "elapsed_ms": 279050,
+          "input_tokens": 2284514,
+          "cache_read_tokens": 2166784,
+          "output_tokens": 19939,
+          "trace": "f50d2d9675e5db3e24cdc44fd6b9ec23e70d8fed6756dc11f73a07f296f53553"
+        },
+        "deepseek-harness": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "completed",
+          "turns": 60,
+          "actions": 60,
+          "elapsed_ms": 667840,
+          "input_tokens": 2235247,
+          "cache_read_tokens": 2187904,
+          "output_tokens": 24345,
+          "trace": "14982e40668e909406fc23a8eda3c43122ba901b6297aba649bcc4f78634bbff"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 27,
+          "elapsed_ms": 636750,
+          "input_tokens": 594080,
+          "cache_read_tokens": 566144,
+          "output_tokens": 18573,
+          "trace": "7b1e2be5f89f939959db63d7f123235c55485359b1f8a396f65e0b4911bc0d24"
+        }
+      }
+    },
+    {
+      "id": "7bcb0652-377b-4f59-af75-d4dc61f54bd5",
+      "category": "system_apps",
+      "task_sha256": "ee395b06c4689b412f0104499b4874c8ad353ea27f2f7254d89014abba4bf0d4",
+      "prompt": "Move the reminder 'Buy milk' from the 'Groceries' list to the 'Errands' list.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 11,
+          "actions": 18,
+          "elapsed_ms": 47036,
+          "input_tokens": 226068,
+          "cache_read_tokens": 192448,
+          "output_tokens": 4449,
+          "trace": "7cb47d0453b5344094ec5699339b1f05ce1e8b24d6602c9a988a0476040fc09b"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 12,
+          "actions": 30,
+          "elapsed_ms": 37250,
+          "input_tokens": 251460,
+          "cache_read_tokens": 226880,
+          "output_tokens": 2159,
+          "trace": "cfe79e25af6bcc77c15fa9bedacf6b845738616237cac327a0a0cd60894e4d12"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 21,
+          "actions": 20,
+          "elapsed_ms": 63520,
+          "input_tokens": 499488,
+          "cache_read_tokens": 465152,
+          "output_tokens": 4611,
+          "trace": "ba1015e69453415b72f5da2147e9c348770e61f841cdff7b280d37381de40f97"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 24,
+          "elapsed_ms": 640760,
+          "input_tokens": 573353,
+          "cache_read_tokens": 539328,
+          "output_tokens": 12376,
+          "trace": "60fec5d00ba9dd6aab6c1ac6cf6d167b0a4f58c22cfa31eaf854f042068a7f08"
+        }
+      }
+    },
+    {
+      "id": "9e632e2e-aebc-44f7-a2da-0168a73822f5",
+      "category": "system_apps",
+      "task_sha256": "895fdbbd8cf2af4f20adef36e905952b052df8c077e62b2d6e09071f510b8062",
+      "prompt": "Perform a complex edit on the existing contact 'Robert Green': change their home phone number to '555-789-0123', add a new job title 'Senior Developer', and remove any existing mobile phone number.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 35,
+          "actions": 72,
+          "elapsed_ms": 180860,
+          "input_tokens": 845781,
+          "cache_read_tokens": 774464,
+          "output_tokens": 15045,
+          "trace": "62f1408a57fb65f4629c1d7116c19a751803c5853d4d795e3544e5826b5948ae"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 17,
+          "actions": 46,
+          "elapsed_ms": 69150,
+          "input_tokens": 451486,
+          "cache_read_tokens": 418752,
+          "output_tokens": 5069,
+          "trace": "319e114a1d4c0ad6826bf6449a4fe2c3cd1be3fae63c61c3c6831a0d77cb0461"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 23,
+          "actions": 22,
+          "elapsed_ms": 53300,
+          "input_tokens": 576198,
+          "cache_read_tokens": 542912,
+          "output_tokens": 4569,
+          "trace": "aaa44eaf8872d1d75fa6f7051fab1179c903af80f450cc2b728871efe08f3704"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "failed",
+          "turns": 59,
+          "actions": 22,
+          "elapsed_ms": 584040,
+          "input_tokens": 670922,
+          "cache_read_tokens": 637760,
+          "output_tokens": 16388,
+          "trace": "5fc2338fbb510942e1d5a0dc65c0d3f2e0a051de452fdf53a12c3716983fb058"
+        }
+      }
+    },
+    {
+      "id": "bf14258a-59b8-4cbb-9827-37cb9b672cb2",
+      "category": "system_apps",
+      "task_sha256": "f8f1e51e17cfd2f9414ec20141c83cd238318ec1905e6e1683d1a960edf05da2",
+      "prompt": "Add a new list 'Project Team' and include the contacts 'Jane Smith', 'Alex Johnson', and 'Emily Davis'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 44,
+          "actions": 117,
+          "elapsed_ms": 236770,
+          "input_tokens": 1573545,
+          "cache_read_tokens": 1459840,
+          "output_tokens": 17555,
+          "trace": "f4cdaa908f2b6e70057af3f543acecc2e9c19ff56e79df7efcc1c14c90481ef2"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 48,
+          "actions": 140,
+          "elapsed_ms": 207570,
+          "input_tokens": 2065323,
+          "cache_read_tokens": 1924032,
+          "output_tokens": 15190,
+          "trace": "0d6c9de4b5260bb332594ce52dd63742b0a248158a3425ff5f288a244359eae8"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 27,
+          "actions": 26,
+          "elapsed_ms": 86090,
+          "input_tokens": 809154,
+          "cache_read_tokens": 761856,
+          "output_tokens": 7145,
+          "trace": "65dcfa0701082baaddcfa7751e7e8b0348e8baf95a02369992a34095305a5a1c"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 22,
+          "elapsed_ms": 640270,
+          "input_tokens": 582958,
+          "cache_read_tokens": 549760,
+          "output_tokens": 22897,
+          "trace": "b02d654c4e2f852a06c6b10199574b293eb5115bff8ff19cd3dee03c9664680c"
+        }
+      }
+    },
+    {
+      "id": "ddba99e4-015a-4155-8a5f-fce8f4ee9c88",
+      "category": "system_apps",
+      "task_sha256": "6151263fa615ee7e64c26712a581cf765909de6bb4077ee7e3a60b7892a8e05f",
+      "prompt": "Export the 'Family Events' calendar to family_events.ics on Desktop for sharing with family members.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 36,
+          "actions": 83,
+          "elapsed_ms": 186283,
+          "input_tokens": 874941,
+          "cache_read_tokens": 810880,
+          "output_tokens": 14506,
+          "trace": "fe77f65c019d3fd0178461450988e2d4e2c916a95284957a622b347a35226729"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 31,
+          "actions": 89,
+          "elapsed_ms": 121640,
+          "input_tokens": 837379,
+          "cache_read_tokens": 809280,
+          "output_tokens": 8583,
+          "trace": "9893add0875ef92638df795c1c6d14b8d839ea334390f5b2bce28c1e86eaa6f8"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 58,
+          "actions": 57,
+          "elapsed_ms": 394260,
+          "input_tokens": 2836893,
+          "cache_read_tokens": 2766848,
+          "output_tokens": 22432,
+          "trace": "fba5cbbcf59f8cab44bdfd0632aa1969a4255cb18a12cb317b46e9b52ee423b4"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 32,
+          "elapsed_ms": 754670,
+          "input_tokens": 810404,
+          "cache_read_tokens": 746752,
+          "output_tokens": 26579,
+          "trace": "b2513bc156dc0e2faa6705b80eb2d253d7832a0f1058bd77151c6bfad882c7cf"
+        }
+      }
+    },
+    {
+      "id": "e7480f08-f2f3-486d-a507-63749992b401",
+      "category": "system_apps",
+      "task_sha256": "8d5bb23b4016e442b2916bc709459cf8d8ca7eb5eda3f539fc2e8c89eb4f0e4c",
+      "prompt": "Create a new contact for a business colleague named 'John Doe', including his phone number '555-1234', email 'john.doe@example.com', and company 'Example Corp'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 24,
+          "actions": 45,
+          "elapsed_ms": 109856,
+          "input_tokens": 467271,
+          "cache_read_tokens": 410688,
+          "output_tokens": 9014,
+          "trace": "f672639911e80353a67776fd15a8996aec09d7dc477ce46ccd6558b9cf26186c"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 17,
+          "actions": 47,
+          "elapsed_ms": 50870,
+          "input_tokens": 402189,
+          "cache_read_tokens": 377600,
+          "output_tokens": 3305,
+          "trace": "46f930b0bc36be6a6b0dc01e5155fb2b0443ae8de35f2c576682cf8df2c06f97"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 32,
+          "actions": 31,
+          "elapsed_ms": 118280,
+          "input_tokens": 928873,
+          "cache_read_tokens": 889728,
+          "output_tokens": 10509,
+          "trace": "b4c6e5f41dcc7ee7d4e90073e91eefc31f9be215621ebc99f9cc2abc7dcfdf63"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 22,
+          "elapsed_ms": 575530,
+          "input_tokens": 584801,
+          "cache_read_tokens": 551232,
+          "output_tokens": 16160,
+          "trace": "6567712a313e4e98a3c1248dd18dfbf3a6206066af332440bbf5c5d1645910a9"
+        }
+      }
+    },
+    {
+      "id": "f2031b4e-3098-4eae-8b57-9153189b81ba",
+      "category": "system_apps",
+      "task_sha256": "cccc1fd37439fe3004e8a310bbc3a86f8ba24b8a02169724933f4547bfb3e772",
+      "prompt": "Save a web page example.com as a PDF to the Documents under 'webpage.pdf'.",
+      "runs": {
+        "lexmount-cua": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 24,
+          "actions": 44,
+          "elapsed_ms": 129736,
+          "input_tokens": 477306,
+          "cache_read_tokens": 431488,
+          "output_tokens": 10640,
+          "trace": "cbf5667957ff516220a6a8ff6b3ab0d1cb4c0cd81fc508aad08185dd7e53e639"
+        },
+        "openjiuwen": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 17,
+          "actions": 45,
+          "elapsed_ms": 70750,
+          "input_tokens": 379826,
+          "cache_read_tokens": 357504,
+          "output_tokens": 4275,
+          "trace": "8ac06231e324a13e688446c448c95bbfe21852746b30bde55e656fc05fc06ef3"
+        },
+        "deepseek-harness": {
+          "score": 1,
+          "upstream_score": 1,
+          "status": "completed",
+          "turns": 38,
+          "actions": 37,
+          "elapsed_ms": 237390,
+          "input_tokens": 1145474,
+          "cache_read_tokens": 1107648,
+          "output_tokens": 11577,
+          "trace": "5e7fee923831413a0b91212f7042501215084ff1dcdfde6607d57aa859a7cd64"
+        },
+        "nvidia-noca": {
+          "score": 0,
+          "upstream_score": 0,
+          "status": "max_turns",
+          "turns": 60,
+          "actions": 23,
+          "elapsed_ms": 676880,
+          "input_tokens": 1089510,
+          "cache_read_tokens": 996928,
+          "output_tokens": 19948,
+          "trace": "33a66368efa8470a6b3721875d28527fc5226d6a2eec355fd563abe4f0946a64"
+        }
+      }
+    }
+  ]
+}

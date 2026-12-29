@@ -9,10 +9,17 @@ test('Every leaderboard entry retains its measured products and denominators',as
   const metadata=JSON.parse(await readFile('reports/metadata.json'));
   validateCatalog(catalog);
   const studies=await loadStudies('results',catalog,metadata);
-  assert.deepEqual(studies.map(x=>x.report.id),['miniwob-standalone','cekura-action','fdb-action','mac-desktop','fdb-acoustic','game-bench','osworld-v21']);
-  const counts=studies.map(x=>x.report.benchmarks[0].providers.map(p=>
+  assert.deepEqual(studies.map(x=>x.report.id),['miniwob-standalone','cekura-action','fdb-action','mac-desktop','fdb-acoustic','game-bench','osworld-v21','macarena']);
+  const counts=studies.slice(0,expected.length).map(x=>x.report.benchmarks[0].providers.map(p=>
     Object.values(p.counts).map(c=>[c.count,c.total])));
   assert.deepEqual(counts,expected);
+  const macarena = studies.find(s=>s.report.id==="macarena").report;
+  assert.equal(macarena.comparisonSha256, undefined);
+  assert.deepEqual(
+    macarena.benchmarks[0].providers.map(p=>[p.id,p.passed,p.counts.overall.total]),
+    [["lexmount-cua",46,49],["openjiuwen",42,49],["deepseek-harness",33,49],["nvidia-noca",1,49]],
+  );
+  assert.equal(macarena.performance["lexmount-cua"].times.session.n, 49);
   const games = studies.find(s=>s.report.id==="game-bench").report.benchmarks[0].providers;
   assert.deepEqual(games.map(p=>[p.id,p.scores.overall,p.scores.points]),[["skydive",72,73.4],["freefall",16,22.3],["glide",28,37.2]]);
   assert.equal(catalog.benchmarks.find(item=>item.id==='cekura').pending,undefined);

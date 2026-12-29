@@ -6,4 +6,5 @@ export const studies = [
   {id:"full-duplex-audio", source:"fdb-acoustic", file:"fdb-acoustic.json", count:400},
   {id:"game-bench", source:"game-bench", file:"game-bench.json", count:50},
   {id:"osworld", source:"osworld-v21", file:"osworld-v21.json", count:108, partialCredit:true},
+  {id:"macarena", source:"macarena", file:"macarena.json", count:49},
 ];

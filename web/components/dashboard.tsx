@@ -535,6 +535,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
               <a href={taskSet ? `${details.datasetUrl}/tree/${taskSet}` : details.datasetUrl} target="_blank" rel="noreferrer" aria-label={taskSet ? `${t("Task set")} ${taskSet} · ${details.datasetName}` : `${resourceLabel}: ${resourceName}`}>{repository ? <Github /> : !dataset ? <Database /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}{taskSet ? `${t("Task set")} ${taskSet}` : resourceLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>
               {details.id === "game-bench" && <a href={WEBSTONE_REPOSITORY_URL + "#run-game-bench"} target="_blank" rel="noreferrer">{t("Run Game Bench")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
               {details.id === "osworld" && <a href={WEBSTONE_REPOSITORY_URL + "/blob/main/docs/osworld.md"} target="_blank" rel="noreferrer">{t("Run OSWorld")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
+              {details.id === "macarena" && <a href={WEBSTONE_REPOSITORY_URL + "/blob/main/scripts/macarena/README.md"} target="_blank" rel="noreferrer">{t("Run MacArena")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
               {benchmark && snapshot && <DatasetStats key={snapshot.id} benchmark={benchmark} edition={snapshot.id} version={selection.version} t={t} />}
               {details.recordings && <a href={details.recordings.url} download>{details.recordings.count} {language === "zh" ? "条录音明细（CSV）" : "recordings (CSV)"}</a>}
               {details.sample ? <SampleButtons key={details.id} bench={details} language={language} t={t}/> : details.example && <button type="button" className="example-open" aria-haspopup="dialog" onClick={() => setShowExample(true)}>{t("See an example")}</button>}
@@ -557,7 +558,8 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}
         {benchmark && !overviewTrack && snapshot?.performance &&
-          <Timing observation={snapshot.observation} data={snapshot.performance} language={language}/>}
+          <Timing observation={snapshot.observation} data={snapshot.performance} language={language}
+            names={Object.fromEntries(benchmark.providers.map(p => [p.id, p.name]))}/>}
         {catalog && articles.length>0 && <EvaluationReports key={`reports:${overviewTrack || selection.benchmark}`} reports={articles} t={t} language={language} />}
         {showExample && details && <ExampleDialog key={`example:${details.id}`} title={details.name} description={details.description} benchmarks={[details]} onClose={() => setShowExample(false)} t={t} />}
       </main>

@@ -3,7 +3,11 @@
   "productNames": {
     "skydive": "Skydive",
     "freefall": "Freefall",
-    "glide": "Glide"
+    "glide": "Glide",
+    "lexmount-cua": "Lexmount CUA",
+    "openjiuwen": "openJiuwen",
+    "deepseek-harness": "deepseek-harness",
+    "nvidia-noca": "NVIDIA NOCA"
   },
   "methods": [
     {
@@ -38,12 +42,60 @@
       "tags": [
         "agent"
       ]
+    },
+    {
+      "id": "lexmount-cua",
+      "productId": "lexmount-cua",
+      "name": "Lexmount CUA",
+      "providerIds": [
+        "lexmount-cua"
+      ],
+      "tags": [
+        "agent"
+      ]
+    },
+    {
+      "id": "openjiuwen",
+      "productId": "openjiuwen",
+      "name": "openJiuwen",
+      "providerIds": [
+        "openjiuwen"
+      ],
+      "tags": [
+        "agent"
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "productId": "deepseek-harness",
+      "name": "deepseek-harness",
+      "providerIds": [
+        "deepseek-harness"
+      ],
+      "tags": [
+        "agent"
+      ]
+    },
+    {
+      "id": "nvidia-noca",
+      "productId": "nvidia-noca",
+      "name": "NVIDIA NOCA",
+      "providerIds": [
+        "nvidia-noca"
+      ],
+      "tags": [
+        "agent"
+      ]
     }
   ],
   "providerUrls": {
     "skydive": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
     "freefall": "https://github.com/walidboulanouar/freefall",
-    "glide": null
+    "glide": null,
+    "lexmount-cua": null,
+    "openjiuwen": "https://github.com/openJiuwen-ai/computer-use",
+    "deepseek-harness": "https://github.com/deepseek-ai/deepseek-harness",
+    "nvidia-noca": "https://github.com/NVIDIA/NOCA"
   },
   "navigationGroups": [
     {
@@ -429,6 +481,103 @@
       }
     },
     {
+      "id": "macarena",
+      "overviewLabel": "Pass rate on 49 Mac tasks",
+      "name": "MacArena",
+      "trackId": "browser",
+      "description": "Complete 49 native macOS tasks across productivity, system apps, developer tools, system settings and file management under a controlled model and turn budget.",
+      "datasetName": "MacArena",
+      "datasetUrl": "https://github.com/MacPaw/MacArena",
+      "reportUrl": "/studies/macarena/en/index.html",
+      "providerLabel": "Agent",
+      "definitions": [
+        {
+          "id": "paired",
+          "primaryMetric": "overall",
+          "keyMetricIds": [
+            "overall",
+            "productivity",
+            "system_apps",
+            "advanced_apps",
+            "system_and_interface",
+            "file_management"
+          ],
+          "metrics": [
+            {
+              "id": "overall",
+              "label": "Full credit",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            },
+            {
+              "id": "productivity",
+              "label": "Productivity",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            },
+            {
+              "id": "system_apps",
+              "label": "Apps",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            },
+            {
+              "id": "advanced_apps",
+              "label": "Advanced",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            },
+            {
+              "id": "system_and_interface",
+              "label": "System",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            },
+            {
+              "id": "file_management",
+              "label": "Files",
+              "unit": "percent",
+              "direction": "desc",
+              "decimals": 1,
+              "chartRange": [
+                0,
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "criterion": {
+        "en": "Complete native macOS tasks under a matched model and turn budget",
+        "zh": "同一底座模型与回合上限下完成原生 Mac 应用任务"
+      }
+    },
+    {
       "id": "full-duplex-audio",
       "overviewLabel": "Verified stops",
       "name": "Full-Duplex-Bench · Audio",
@@ -729,7 +878,11 @@
       "Browser, Mac and Ubuntu": "浏览器、Mac 与 Ubuntu",
       "Mean score": "平均得分",
       "Complete Ubuntu tasks using desktop apps and websites. Partial credit counts toward the mean.": "在 Ubuntu 上操作应用和网站。每题按完成程度评分，均分计入部分得分。",
-      "Mean score · 108 Ubuntu tasks": "108 道 Ubuntu 任务的平均得分"
+      "Mean score · 108 Ubuntu tasks": "108 道 Ubuntu 任务的平均得分",
+      "Pass rate on 49 Mac tasks": "49 项原生 Mac 任务通过率",
+      "Complete 49 native macOS tasks across productivity, system apps, developer tools, system settings and file management under a controlled model and turn budget.": "在同一底座模型与回合预算下，完成涵盖办公、系统应用、开发工具、系统设置与文件管理的 49 道原生 macOS 任务。",
+      "Four computer-use harnesses on 49 MacArena tasks": "四套桌面智能体框架的 MacArena 49 题实测对比",
+      "Compare native macOS task completion across four agent harnesses under deepseek-v4.1-flash-1214.": "统一使用 deepseek-v4.1-flash-1214 底座模型，对比四套桌面智能体框架在 49 道原生 Mac 任务上的完成率。"
     }
   }
 }

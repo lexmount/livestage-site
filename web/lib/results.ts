@@ -73,9 +73,9 @@ export type Entry = {
 export type ProductTiming = {
   times: Record<string, {n:number; medianMs:number|null; p95Ms:number|null}>;
   detected?:number; clips?:number; overlap?:number; within1s?:number|null; costUsd:number|null; inputAudioReferenceUsd?:number;
-  usage:{audio_s?:number; frames?:number; tools?:number};
+  usage:{audio_s?:number; frames?:number; tools?:number; turns?:number; input_tokens?:number; cache_read_tokens?:number; output_tokens?:number};
 };
-export type Performance = Record<"skydive" | "freefall", ProductTiming> & {glide?: ProductTiming};
+export type Performance = Record<string, ProductTiming>;
 export type Snapshot = {
   performance?: Performance;
   observation?: Observation;

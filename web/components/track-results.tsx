@@ -71,7 +71,7 @@ export default function TrackResults({language,catalog,snapshots,trackId,layer,t
       method={row=><MethodCell id={row.id} name={row.name} tags={byId.get(row.id)?.tags} t={t} onOpen={()=>setSelected(row.id)}>
       </MethodCell>}
     />
-    {columns.some(c => c.snapshot?.performance?.freefall.times.silence) && <details className="speech-check audio-context">
+    {columns.some(c => c.snapshot?.performance?.freefall?.times.silence) && <details className="speech-check audio-context">
       <summary>{language === "zh" ? "操作和语音分别测什么？" : "What do the action and audio tests measure?"}</summary>
       <p>{language === "zh"
         ? "操作测试看点击是否随指令改变。语音列显示检测到语音的录音占比。没有语音时，无法测量停声时间。"

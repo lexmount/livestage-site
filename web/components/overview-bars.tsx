@@ -13,6 +13,7 @@ import type {ReportReference} from "../lib/overview";
 import ExampleDialog from "./example-dialog";
 
 type Local = { language: Language; t: (text: string) => string };
+const OVERVIEW_PRODUCTS = ["skydive", "freefall", "glide", "lexmount-cua"];
 
 export function SampleButtons({ bench, language, t }: Local & { bench: BenchmarkInfo }) {
   const [open, setOpen] = useState(false);
@@ -21,6 +22,8 @@ export function SampleButtons({ bench, language, t }: Local & { bench: Benchmark
   const zh = language === "zh";
   if (bench.id==="osworld" && !bench.sample) return <span className="sample-buttons"><a className="case-link" href={`/studies/osworld-v21/${language}/ubuntu-044.html`}
     title={zh?"第 044 题":"Task 044"} aria-label={zh?"看例题 · OSWorld 第 044 题":"View task · OSWorld 044"}><FileText size={13} aria-hidden="true"/><span>{zh?"看例题":"View task"}</span></a></span>;
+  if (bench.id==="macarena" && !bench.sample) return <span className="sample-buttons"><a className="case-link" href={`/studies/macarena/${language}/tasks.html`}
+    title={zh?"逐题对比":"Task explorer"} aria-label={zh?"看例题 · MacArena":"View tasks · MacArena"}><FileText size={13} aria-hidden="true"/><span>{zh?"看例题":"View tasks"}</span></a></span>;
   if (!bench.sample) return null;
   const label = zh ? "视频示例" : "Video example";
   return (
@@ -62,9 +65,12 @@ export function OverviewBars({
   const times = new Map(snapshots.flatMap(s=>s.benchmarks.map(b=>[b.id,s.performance] as const)));
   const groups = trackOverview(catalog);
   const benchmarks = groups.flatMap(group => group.benchmarks);
-  const products = new Map(benchmarks.flatMap(bench =>
+  const allProducts = new Map(benchmarks.flatMap(bench =>
     (bench.overview ?? []).map(({ id, name }) => [id, name] as const)
   ));
+  const products = new Map(
+    OVERVIEW_PRODUCTS.flatMap(id => allProducts.has(id) ? [[id, allProducts.get(id)!] as const] : [])
+  );
   const audioStudy = benchmarks.find(b => b.overview?.some(row => row.detected !== undefined));
   const playback = audioStudy?.overview;
   const freefall = playback?.find(row => row.id === "freefall");

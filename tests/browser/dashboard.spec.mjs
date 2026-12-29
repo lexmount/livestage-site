@@ -34,7 +34,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   // It stays a card, never a full-width banner.
   if (!info.project.name.startsWith('phone')) expect((await cards.boundingBox()).width).toBeLessThan(500);
   const benchmarks = await cards.locator('.article-tags a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-  for (const href of benchmarks) {
+  for (const href of [...benchmarks, '?benchmark=macarena']) {
     await page.goto(new URL(href,page.url()).href);
     const link = page.locator('.detailed-results');
     await expect(link).toBeVisible();
@@ -51,13 +51,20 @@ test('Open every study in the selected language', async ({page}, info)=>{
     expect(url).toBe(`/studies/${source}/${language}/index.html`);
     await expect(page).toHaveURL(new RegExp(`/studies/${source}/${language}/(?:index(?:\\.html)?)?$`));
     await expect(page.locator('html')).toHaveAttribute('lang',language);
-    await expect(page.locator('body')).toContainText('Skydive');
     await expect(page).toHaveTitle(language==='zh' ? /^概览 · / : /^Overview · /);
-    if (source === 'game-bench') {
-      await expect(page.locator('body')).toContainText('36/50 (72.0%)');
-      await expect(page.locator('body')).toContainText('73.4/100');
-      for (const score of ['8/50 (16.0%)','22.3/100','14/50 (28.0%)','37.2/100']) await expect(page.locator('body')).toContainText(score);
-    } else await expect(page.locator('body')).toContainText('Freefall');
+    if (source === 'macarena') {
+      await expect(page.locator('body')).toContainText('Lexmount CUA');
+      await expect(page.locator('body')).toContainText('46/49 (93.9%)');
+      await expect(page.locator('body')).toContainText('openJiuwen');
+      await expect(page.locator('body')).toContainText('42/49 (85.7%)');
+    } else {
+      await expect(page.locator('body')).toContainText('Skydive');
+      if (source === 'game-bench') {
+        await expect(page.locator('body')).toContainText('36/50 (72.0%)');
+        await expect(page.locator('body')).toContainText('73.4/100');
+        for (const score of ['8/50 (16.0%)','22.3/100','14/50 (28.0%)','37.2/100']) await expect(page.locator('body')).toContainText(score);
+      } else await expect(page.locator('body')).toContainText('Freefall');
+    }
     await page.locator('a[href="tasks.html"]').first().click();
     await expect(page.locator('tbody tr').first()).toBeAttached();
     // Every report page leads back to the home page in the same language.
@@ -292,8 +299,8 @@ test('Overview compares matched outcomes and loads each example only on demand',
     }
   }
   await expect(chart.locator('table')).toHaveCount(1);
-  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Freefall','Glide']);
-  await expect(chart.locator('tbody [scope=row]')).toHaveCount(7);
+  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Freefall','Glide','Lexmount CUA']);
+  await expect(chart.locator('tbody [scope=row]')).toHaveCount(8);
   for (const button of await chart.locator("[data-sample]").all()) {
     expect(await button.evaluate(el => el.getBoundingClientRect().left >= el.closest("td").getBoundingClientRect().left)).toBe(true);
   }
@@ -301,11 +308,13 @@ test('Overview compares matched outcomes and loads each example only on demand',
   for (const row of await chart.locator('.score-row:not([data-benchmark="full-duplex-audio"])').all()) {
     await expect(row).not.toContainText(/\d+\s*\/\s*\d+/);
   }
-  await expect(chart.locator('[data-benchmark="miniwob"] .score-line')).toHaveText(['86.9%','61.5%','80.8%']);
-  await expect(chart.locator('[data-benchmark="macosworld"] .score-line')).toHaveText(['74.7%','29.0%',/No data|暂无数据/]);
-  await expect(chart.locator('[data-benchmark="osworld"] .score-line')).toHaveText(['10.7%','0.6%',/No data|暂无数据/]);
-  await expect(chart.locator('[data-benchmark="cekura"] .score-line')).toHaveText(['88.1%','42.9%','94.0%']);
-  await expect(chart.locator('[data-benchmark="full-duplex-bench"] .score-line')).toHaveText(['95.4%','22.5%','84.7%']);
+  const na = /No data|暂无数据/;
+  await expect(chart.locator('[data-benchmark="miniwob"] .score-line')).toHaveText(['86.9%','61.5%','80.8%',na]);
+  await expect(chart.locator('[data-benchmark="macosworld"] .score-line')).toHaveText(['74.7%','29.0%',na,na]);
+  await expect(chart.locator('[data-benchmark="macarena"] .score-line')).toHaveText([na,na,na,'93.9%']);
+  await expect(chart.locator('[data-benchmark="osworld"] .score-line')).toHaveText(['10.7%','0.6%',na,na]);
+  await expect(chart.locator('[data-benchmark="cekura"] .score-line')).toHaveText(['88.1%','42.9%','94.0%',na]);
+  await expect(chart.locator('[data-benchmark="full-duplex-bench"] .score-line')).toHaveText(['95.4%','22.5%','84.7%',na]);
   const audio=chart.locator('[data-benchmark="full-duplex-audio"]');
   await expect(audio.locator('[data-product="skydive"] .score-track')).toHaveCount(0);
   await expect(audio.locator('[data-product="freefall"]')).toContainText("72.8%");
@@ -374,7 +383,7 @@ test('Home switches charts without changing scores, samples or missing data',asy
   await controls.last().click();
   await expect(controls.last()).toHaveAttribute('aria-pressed','true');
   await expect(overview.locator('.score-radar')).toHaveCount(0);
-  await expect(overview.locator('.score-track')).toHaveCount(16);
+  await expect(overview.locator('.score-track')).toHaveCount(17);
   const audio = overview.locator('[data-benchmark="full-duplex-audio"]');
   await expect(audio.locator('[data-leading], .score-track')).toHaveCount(0);
   const silent = audio.locator('[data-product="skydive"]');
@@ -393,7 +402,7 @@ test('Home switches charts without changing scores, samples or missing data',asy
   await expect(check).toContainText('lighthouse');
   await expect(check).toContainText('1002633');
   await expect(check).toContainText('1002610');
-  await expect(overview.locator('.score-na')).toHaveCount(4);
+  await expect(overview.locator('.score-na')).toHaveCount(14);
   await expect(overview.locator('[data-sample]')).toHaveCount(7);
   expect(await overview.locator('.score-line').allTextContents()).toEqual(scores);
   expect(await overview.locator('.score-row p').allTextContents()).toEqual(metrics);
@@ -510,9 +519,9 @@ test('Shared pages point to the public website and the project citation', async 
 test('Game Bench follows the same overview, track, scores and export routes', async ({page}, info) => {
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
-  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '7', '3']);
+  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '8', '7']);
   const game = page.locator('.score-row[data-benchmark="game-bench"]');
-  await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%']);
+  await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%',/No data|暂无数据/]);
   await expect(game.locator('a')).toHaveAttribute('href','?benchmark=game-bench');
   if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
   const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer use', exact: true});
@@ -795,4 +804,25 @@ test('OSWorld retains the previous evidence and ranks only the revised cohort', 
   expect(changed).toHaveLength(52);
   expect(after.filter(row => !row.freefall.input_mode)).toEqual(before.filter(row => !changed.some(r => r.id === row.id)));
   expect(changed.reduce((n,row) => n + row.freefall.guest_confirmations, 0)).toBe(806);
+});
+
+test('MacArena compares four harnesses across five native macOS categories and links to the runner', async ({page}) => {
+  await page.goto('/?benchmark=macarena');
+  await expect(page.locator('.benchmark-heading h1')).toHaveText('MacArena');
+  await expect(page.locator('.benchmark-links a[href$="/scripts/macarena/README.md"]')).toBeVisible();
+  for (const [id, score, passed] of [
+    ['lexmount-cua', '93.9%', '46 / 49'],
+    ['openjiuwen', '85.7%', '42 / 49'],
+    ['deepseek-harness', '67.3%', '33 / 49'],
+    ['nvidia-noca', '2.0%', '1 / 49'],
+  ]) {
+    const row = page.locator(`#results tr[data-provider="${id}"]`);
+    await expect(row.locator('[data-column="metric:overall"]')).toContainText(score);
+    await expect(row.locator('[data-column="metric:overall"]')).toHaveAttribute('title', new RegExp(`^${passed.replace('/', '\\/')}`));
+  }
+  await expect(page.locator('tr[data-provider="lexmount-cua"] a.provider-link')).toHaveCount(0);
+  await expect(page.locator('tr[data-provider="openjiuwen"] a.provider-link')).toHaveAttribute('href', 'https://github.com/openJiuwen-ai/computer-use');
+  await expect(page.locator('.timing')).toContainText('Lexmount CUA $2.56');
+  await expect(page.locator('.timing')).not.toContainText('Ubuntu');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

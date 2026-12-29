@@ -249,6 +249,7 @@ const chinese: Record<string, string> = {
   "Tracks": "评测方向",
   "Download results (JSON)": "下载成绩（JSON）",
   "Run OSWorld": "运行 OSWorld",
+  "Run MacArena": "运行 MacArena",
   "Full credit": "满分率",
   "Run Game Bench": "运行 Game Bench",
   "View website source on GitHub": "在 GitHub 查看网站源码",
