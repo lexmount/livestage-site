@@ -257,6 +257,7 @@ test('Empty track and benchmark parameters return to the home view',async({page}
 test('Playback coverage and interruption latency stay separate',async({page})=>{
   await page.goto('/?benchmark=full-duplex-audio');
   const panel=page.locator('.timing');
+  await panel.locator(':scope > summary').click();
   await expect(panel).toContainText('291/400 (72.8%)');
   await expect(panel).toContainText('328/400');
   await expect(panel).toContainText('0/400');
@@ -264,7 +265,7 @@ test('Playback coverage and interruption latency stay separate',async({page})=>{
   const latency=page.locator('[data-column="metric:time-silence"]');
   await expect(page.locator('tr[data-provider="skydive"]').locator(latency)).toContainText(/not applicable|不适用/i);
   await expect(page.locator('tr[data-provider="freefall"]').locator(latency)).toContainText('0.62 sP95 1.22 s · n=291');
-  await panel.locator('summary').click();
+  await panel.locator('.speech-check summary').click();
   await expect(panel.locator('details[open]')).toContainText('lighthouse');
   await expect(panel).toContainText('250/400 (62.5%)');
 });
@@ -273,7 +274,9 @@ test('Gemini voice runs show measured usage without OpenAI reference prices',asy
   for(const id of ['full-duplex-bench','cekura','macosworld']){
     await page.goto('/?benchmark='+id);
     const panel=page.locator('.timing');
-    await expect(panel).toBeVisible();
+    await expect(panel.locator('p').first()).toBeHidden();
+    await panel.locator(':scope > summary').click();
+    await expect(panel.locator('p').first()).toBeVisible();
     await expect(panel).not.toContainText('$');
     if(id!=='macosworld') await expect(panel).toContainText(/tool calls|工具调用/);
   }
@@ -828,7 +831,14 @@ test('MacArena compares four harnesses across five native macOS categories and l
   }
   await expect(page.locator('tr[data-provider="lexmount-cua"] a.provider-link')).toHaveCount(0);
   await expect(page.locator('tr[data-provider="openjiuwen"] a.provider-link')).toHaveAttribute('href', 'https://github.com/openJiuwen-ai/computer-use');
-  await expect(page.locator('.timing')).toContainText('Lexmount CUA $2.56');
+  const notes = page.locator('#results + details.timing');
+  await expect(notes).toBeVisible();
+  await expect(page.locator('.timing + #charts')).toBeVisible();
+  await expect(notes.locator('li')).toHaveCount(4);
+  await expect(notes.locator('li').first()).toBeHidden();
+  await notes.locator('summary').first().click();
+  await expect(notes.getByRole('listitem').filter({hasText:'Lexmount CUA'})).toContainText('$2.56');
+  await expect(notes.getByRole('listitem').filter({hasText:'NVIDIA NOCA'})).toContainText('$2.15');
   await expect(page.locator('.timing')).not.toContainText('Ubuntu');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });

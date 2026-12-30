@@ -426,6 +426,9 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
                 <EvaluationOrigin resultId={snapshot?.id} providerId={provider.id} t={t}/>
               </MethodCell>}
             />
+            {snapshot?.performance && <Timing key={snapshot.id} observation={snapshot.observation}
+              data={snapshot.performance} language={language}
+              names={Object.fromEntries(benchmark.providers.map(p => [p.id, p.name]))}/>}
             <Insights key={`${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} />
             <MethodDetails language={language} resultId={snapshot?.id} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
     </>;
@@ -560,9 +563,6 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         {!entries && !error && <div className="loading-panel" role="status">{t("Loading…")}</div>}
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}
-        {benchmark && !overviewTrack && snapshot?.performance &&
-          <Timing observation={snapshot.observation} data={snapshot.performance} language={language}
-            names={Object.fromEntries(benchmark.providers.map(p => [p.id, p.name]))}/>}
         {catalog && articles.length>0 && <EvaluationReports key={`reports:${overviewTrack || selection.benchmark}`} reports={articles} t={t} language={language} />}
         {showExample && details && <ExampleDialog key={`example:${details.id}`} title={details.name} description={details.description} benchmarks={[details]} onClose={() => setShowExample(false)} t={t} />}
       </main>
