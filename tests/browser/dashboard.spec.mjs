@@ -47,7 +47,8 @@ test('Open every study in the selected language', async ({page}, info)=>{
       expect(new Set(boxes.map(box=>box.y)).size).toBe(1);
     }
   }
-  await expect(original.locator('.article-topic a')).toHaveCount(2);
+  expect(await original.locator('.article-topic a').evaluateAll(links => links.map(link => link.getAttribute('href'))))
+    .toEqual(['?track=browser', '?track=browser-tasks', '?track=interruption']);
   for(const tag of await original.locator('.article-tags a').all())await expect(tag).toBeVisible();
   const links = card => card.locator('.article-tags a').evaluateAll(nodes=>nodes.map(link=>link.getAttribute('href')));
   const first = await links(original);

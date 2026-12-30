@@ -12,6 +12,8 @@ LiveStage benchmarks real-time computer-use agents. We test whether they finish 
 
 The [leaderboard](https://livestage.lexmount.io/) compares Skydive and Freefall on browser tasks, macOS apps, remote Ubuntu workflows and voice interactions, and compares Lexmount CUA, openJiuwen, deepseek-harness and NVIDIA NOCA on 49 native MacArena tasks. Glide has results for browser tasks, Game Bench and both interruption tests that score actions. Each study links to reports in English and Chinese. [Earlier diagnostics](https://livestage.lexmount.io/archive) remain available separately.
 
+[Webstone](https://webstone.lexmount.io/) helps you choose search tools, browsers and browser agents for your agent.
+
 [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](NOTICE) · [Cite LiveStage](https://github.com/lexmount/livestage#cite-livestage)
 
 ## Local preview
