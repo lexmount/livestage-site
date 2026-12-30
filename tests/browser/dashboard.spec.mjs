@@ -29,7 +29,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   await expect(cards).toHaveCount(1);
   const original = cards.first();
   await expect(original).toHaveAttribute('data-report','freefall-vs-skydive');
-  await expect(original.locator('.article-topic')).toContainText(zh?'电脑任务':'Computer tasks');
+  await expect(original.locator('.article-topic')).toHaveText(zh ? '电脑任务 · 浏览器任务 · 打断处理' : 'Computer Tasks · Browser Tasks · Interruption Handling');
   await expect(original.locator('h3 a')).toHaveAttribute('href',zh?'https://yours.lexmount.cn/artifact-site/s/akkNHIVdQZv_':'https://yours.page/s/XEw5CvmHiuOE');
 
   const actions=page.locator('.getting-started article');
