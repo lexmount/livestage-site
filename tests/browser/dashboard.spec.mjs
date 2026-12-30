@@ -883,3 +883,18 @@ test('Choose up to five table methods, then plot a subset without inventing miss
   await page.locator('.score-row[data-benchmark="full-duplex-audio"] .info-trigger').click();
   await expect(page.getByRole('tooltip')).toContainText(/all clips|全部|所有/);
 });
+
+test('Scoring help survives the scroll that revealed its button and closes when it moves', async ({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.score-row [data-sample]').first()).toBeEnabled();
+  const trigger = page.locator('[data-benchmark="full-duplex-audio"] .info-trigger');
+  await trigger.evaluate(button => {
+    button.scrollIntoView({behavior:'instant',block:'center'});
+    button.click();
+  });
+  // Let the browser deliver the pending scroll before checking visibility.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await page.evaluate(()=>window.scrollBy({top:-80,behavior:'instant'}));
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+});
