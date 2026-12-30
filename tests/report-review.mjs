@@ -100,6 +100,10 @@ test("only result changes require a handoff, even without an article", () => {
     commit();
     for (const note of ["", "<!-- prompt -->", "TBD", "Same grader as v1.", "- [x] Reviewed", "Report review: {}"])
       assert.throws(() => verify("## Comparability\n"+note+"\n## Verification\nTests passed"), /Comparability/);
+    for (const note of ["1. Same grader.", "Accuracy was 94%.", "Cases: 94%", "https://example.org/50/50"])
+      assert.throws(() => verify("## Comparability\n"+note), /Comparability/);
+    for (const note of ["50 个任务", "50 tasks", "Cases: 1,387", "450/450", "50 of 50"])
+      verify("## Comparability\n"+note);
     verify("## Comparability\r\nAll 50 game IDs match v1, including two timeouts. See the run manifest.");
     const changed = structuredClone(metadata);
     Object.values(changed.reports)[0].evidenceSha256 = "a".repeat(64);
