@@ -2,7 +2,7 @@ import {counts as expected} from "../tests/publication-v1.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {loadStudies,validateCatalog} from './prepare-data.mjs';
+import {loadStudies,singleMethod,validateCatalog} from './prepare-data.mjs';
 
 test('Every leaderboard entry retains its measured products and denominators',async()=>{
   const catalog=JSON.parse(await readFile('benchmarks/catalog.json'));
@@ -126,4 +126,14 @@ test("primaryTimingRecord and timingMetrics skip provider entries without timing
   assert.deepEqual(timingMetrics(data).map(m => m.id), ["time-session"]);
   assert.equal(timingValue(data.unclocked, "time-session"), undefined);
   assert.deepEqual(timingValue(data["lexmount-cua"], "time-session"), session);
+});
+
+test('Single-method results match the reviewed edition and evidence', async()=>{
+  const {singleMethod:binding}=JSON.parse(await readFile('reports/metadata.json'));
+  const {snapshot}=await singleMethod('results',binding);
+  assert.equal(snapshot.osworld.summary.overall.total,108);
+  assert.equal(snapshot.typed.passed,109);
+  assert.equal(snapshot.game.score,15.7);
+  await assert.rejects(singleMethod('results',{...binding,evidenceSha256:'0'.repeat(64)}),/Unreviewed/);
+  await assert.rejects(singleMethod('results',{...binding,version:'2.0.0'}));
 });

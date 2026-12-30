@@ -1142,6 +1142,12 @@ test('New comparison limits and typed results stay separate from historical scor
     await page.goto('/?benchmark='+id);
     const limits=page.locator('.comparison-limits');
     await expect(limits).toHaveText(new RegExp(expected));
+    if(['osworld','miniwob','game-bench'].includes(id)){
+      const evidence=limits.locator('a[download]');
+      await expect(evidence).toContainText('1.0.0');
+      const response=await page.request.get(await evidence.getAttribute('href'));
+      expect((await response.json()).version).toBe('1.0.0');
+    }
     if(id==='osworld'){
       await expect(limits.locator('summary')).toContainText('8.65/100');
       await expect(limits.locator('summary')).toContainText('5/108');
