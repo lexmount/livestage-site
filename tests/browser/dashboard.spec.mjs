@@ -795,7 +795,21 @@ test('Chinese pages arrive in Chinese and never show English first', async ({bro
   }
 });
 
-test('The address follows the language and survives reload and Back', async ({browser,baseURL})=>{
+test('Language controls wait for the page scripts before accepting input', async ({page})=>{
+  let resume;
+  const loading=new Promise(resolve=>{resume=resolve});
+  const scripts='**/_next/static/**/*.js*';
+  await page.route(scripts,async route=>{await loading;await route.continue()});
+  try {
+    await page.goto('/',{waitUntil:'commit'});
+    await expect(page.locator('.language-control button[aria-pressed=false]')).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await expect(page.locator('.language-control button[aria-pressed=false]')).toBeEnabled();
+});
+
+test('The address follows the language and survives reload and Back', async ({browser,baseURL},info)=>{
   const context = await browser.newContext({baseURL});
   await context.route(/^https:\/\/(?:cloud|gateway)\.umami\.is\//,route=>route.abort());
   const page = await context.newPage();
@@ -809,7 +823,8 @@ test('The address follows the language and survives reload and Back', async ({br
   await page.locator('.brand').first().evaluate(link=>link.click());
   await expect(page.locator('#overview-title')).toHaveText('评测总览');
   expect(path()).toBe('/zh');
-  await page.locator('.language-control button[lang=en]').evaluate(button=>button.click());
+  if(info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
+  await page.locator('.language-control button[lang=en]').click();
   await expect(page.locator('#overview-title')).toHaveText('Benchmark overview');
   await expect.poll(path).toBe('/');
   await page.reload();

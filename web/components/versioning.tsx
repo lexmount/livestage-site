@@ -7,12 +7,12 @@ import { localizedPath, type Language } from "../lib/i18n";
 import Analytics from "./analytics";
 
 export default function Versioning({ initialLanguage }: { initialLanguage: Language }) {
-  const [language, chooseLanguage] = useLanguage(initialLanguage);
+  const [language, chooseLanguage, languageReady] = useLanguage(initialLanguage);
   const zh = language === "zh";
   const home = localizedPath("/", language);
   return <main className="submission-shell">
     <Analytics page={{url:'/versioning',title:'Result versioning'}} catalog={null} snapshots={[]} />
-    <header className="submission-header"><a className="brand" href={home}>LiveStage</a><div className="language-control" role="group" aria-label="Language / 语言"><button onClick={() => chooseLanguage("en")} aria-pressed={!zh}>EN</button><button onClick={() => chooseLanguage("zh")} aria-pressed={zh}>中文</button></div></header>
+    <header className="submission-header"><a className="brand" href={home}>LiveStage</a><div className="language-control" role="group" aria-label="Language / 语言"><button disabled={!languageReady} onClick={() => chooseLanguage("en")} aria-pressed={!zh}>EN</button><button disabled={!languageReady} onClick={() => chooseLanguage("zh")} aria-pressed={zh}>中文</button></div></header>
     <article className="submission-content">
       <a className="back-link" href={home}>← {zh ? "返回排行榜" : "Back to leaderboard"}</a>
       <h1>{zh ? "结果版本规范" : "Result versioning"}</h1>

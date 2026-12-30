@@ -91,7 +91,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
       trigger?.focus({ preventScroll: true });
     };
   }, [menuOpen]);
-  const [language, chooseLanguage] = useLanguage(initialLanguage);
+  const [language, chooseLanguage, languageReady] = useLanguage(initialLanguage);
   const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
   const [showCategories, setShowCategories] = useState(true);
   const [showExample, setShowExample] = useState(false);
@@ -520,12 +520,12 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         </a>
         <span className="site-updated">{t("Website updated")} <time dateTime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace("T", " ")} UTC</time></span>
       </div></details>
-        <div className="language-control" role="group" aria-label="Language / 语言"><button lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
+        <div className="language-control" role="group" aria-label="Language / 语言"><button disabled={!languageReady} lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button disabled={!languageReady} lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
       </div>
     </aside>
 
     <div className="main-shell" inert={menuOpen}>
-      <div className="benchmark-tabs-bar"><button className="mobile-menu icon-button" aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} />{!track && t("Menu")}</button>
+      <div className="benchmark-tabs-bar"><button disabled={!languageReady} className="mobile-menu icon-button" aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} />{!track && t("Menu")}</button>
           {track && <div className="benchmark-navigation" role="group" aria-label={t("Benchmarks")}>
             {track.overview && <button aria-current={overviewTrack ? 'page' : undefined} onClick={()=>chooseTrack(track.id)}>{t('Overview')}</button>}
             {benchmarkTabs(track.benchmarks).map(bench => {
