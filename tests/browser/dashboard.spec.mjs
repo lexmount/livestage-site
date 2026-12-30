@@ -47,7 +47,8 @@ test('Open every study in the selected language', async ({page}, info)=>{
       expect(new Set(boxes.map(box=>box.y)).size).toBe(1);
     }
   }
-  await expect(original.locator('.article-topic a')).toHaveCount(2);
+  expect(await original.locator('.article-topic a').evaluateAll(links => links.map(link => link.getAttribute('href'))))
+    .toEqual(['?track=browser', '?track=browser-tasks', '?track=interruption']);
   for(const tag of await original.locator('.article-tags a').all())await expect(tag).toBeVisible();
   const links = card => card.locator('.article-tags a').evaluateAll(nodes=>nodes.map(link=>link.getAttribute('href')));
   const first = await links(original);
@@ -98,7 +99,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   expect(seen.size).toBe(articles);
   await expect(page.locator('.overview h1')).toHaveText('LiveStage');
   await expect(page.locator('.overview-hero')).not.toContainText('by Lexmount');
-  await expect(page.locator('.overview-hero p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
   await expect(page.locator('.overview-star')).toHaveAttribute('href', 'https://github.com/lexmount/livestage');
   for(const {id,metrics,decimals,expected} of cases){
     await page.goto('/?benchmark='+id);
@@ -466,7 +467,7 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
-  await expect(page.locator('.overview-hero p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
   const label = zh ? '视频示例' : 'Video example';
   await expect(overview.locator('[data-sample="example"]')).toHaveText(Array(7).fill(label));
   await radar.locator('a[href*="macosworld"]').click();
