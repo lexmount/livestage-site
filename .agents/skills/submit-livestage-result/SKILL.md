@@ -5,8 +5,10 @@ description: Prepare a paired LiveStage leaderboard submission from published be
 
 Check the [contribution routes and recording instructions](https://github.com/lexmount/livestage-site/blob/main/CONTRIBUTING.md#same-task-recordings) in the site checkout. Run `npm run demos` before evaluation or submission. Strongly recommend one optional screen recording per method on the designated task. On updates, check the task, input, method and version again. Replace the recording or omit it. Never pass off an earlier clip or a replay as a measured run. Only link reviewed recordings explicitly approved for public release. Update the approved link alongside the result. Set the source’s own `version` too. Remove an outdated demo link if no replacement is available. Omit an empty source and preserve unrelated evidence. Mention any missing demo in the handoff and continue without it.
 
-Keep reports local unless the user clearly asks for this report on the public
-LiveStage site. Check the audience and edition before uploading, pushing a
+Keep blogs, reports and optional references local unless the user clearly asks
+to publish the specific item on LiveStage. A clear request in ordinary language
+is sufficient. Run the [publication check](../../../CONTRIBUTING.md#public-reports)
+on the local commit before pushing. Check the audience and edition before uploading, pushing a
 branch or opening a PR. A request for analysis, a leaderboard update or an
 internal share does not grant permission. LiveStage renders public study pages
 from the results. If the user asked for scores alone, keep the linked study out

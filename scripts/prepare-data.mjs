@@ -1,3 +1,5 @@
+import {checkBindings} from "./articles.mjs";
+import registry from "../reports/articles.json" with {type:"json"};
 import { execFileSync } from "node:child_process";
 import { studies } from "./studies.mjs";
 import { tagsForMethod } from "../web/lib/method-tags.mjs";
@@ -368,6 +370,7 @@ export async function prepareData({ write = true } = {}) {
   validateCatalog(catalog);
   const metadata = JSON.parse(await readFile(path.join(root, "reports/metadata.json"), "utf8"));
   const files = await loadStudies(resultRoot, catalog, metadata);
+  checkBindings(registry.articles, files);
   validateReferences(metadata.evaluations, files);
   const missing = checkDemos(catalog, files, metadata.evaluations);
   if (write && missing.length) console.warn("Optional same-task demos missing (refresh on updates):\n" + missing.join("\n"));

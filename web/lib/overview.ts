@@ -1,3 +1,4 @@
+import {evaluationSource} from "./evaluation-source";
 import registry from "../../reports/articles.json";
 import reportMetadata from "../../reports/metadata.json";
 import type { Language } from "./i18n.ts";
@@ -61,8 +62,13 @@ type ReportMetadata = {
 };
 const reports: Record<string, ReportMetadata> = reportMetadata.reports;
 
-export const articles = registry.articles.slice().sort((a,b) =>
-  Number(b.official) - Number(a.official) || b.date.localeCompare(a.date));
+type Translation = {title:string; summary:string; url:string};
+type Article = Record<Language,Translation> & {
+  id:string; kind:string; date:string; benchmarks:string[];
+  results?: {resultId:string; version:string; providerIds:string[]}[];
+};
+export const articles: Article[] = registry.articles.slice().sort((a,b) =>
+  b.date.localeCompare(a.date));
 
 export function localizedReport(id: string | undefined, fallback: string, language: Language) {
   if (id && reports[id]?.version) return `/studies/${id}/${language}/index.html`;
@@ -98,14 +104,49 @@ export function evaluationReports(catalog: Catalog, snapshots: ReportReference[]
   }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-/** Written comparisons for the Reports section. A track or benchmark page shows only those that cover it. */
-export function reportCards(catalog: Catalog, language: Language, scope: { trackId?: string; benchmarkId?: string } = {}) {
+type Edition = Pick<Snapshot, "id" | "version" | "benchmarks">;
+
+export function isPublishedEdition(result: Pick<Snapshot,"id"|"version">) {
+  return reports[result.id]?.version === result.version;
+}
+
+export function reportCards(catalog: Catalog, language: Language, scope: {
+  trackId?: string; benchmarkId?: string; result?: Edition; providerId?: string;
+} = {}) {
   const all = trackOverview(catalog).flatMap(track => track.benchmarks);
-  return articles.flatMap(article => {
+  const {result, benchmarkId, providerId} = scope;
+  const measured = result?.benchmarks.find(bench=>bench.id===benchmarkId)?.providers ?? [];
+  if (providerId && !measured.some(p=>p.id===providerId)) return [];
+  const current = result && measured.length && isPublishedEdition(result) ? result : null;
+  const cards = articles.flatMap(article => {
+    if (article.kind !== "blog" && (!current || !article.results?.some(binding =>
+      binding.resultId === current.id && binding.version === current.version &&
+      (!providerId || binding.providerIds.includes(providerId))))) return [];
+    if (providerId && article.kind !== "report") return [];
     const benchmarks = all.filter(bench => article.benchmarks.includes(bench.id));
-    if (!benchmarks.some(bench => scope.benchmarkId ? bench.id === scope.benchmarkId : !scope.trackId || bench.trackId === scope.trackId)) return [];
+    if (!benchmarks.some(bench => benchmarkId ? bench.id === benchmarkId : !scope.trackId || bench.trackId === scope.trackId)) return [];
     const { url, title, summary } = article[language];
     const tracks = catalog.tracks.filter(track => benchmarks.some(bench => bench.trackId === track.id));
-    return [{ id: article.id, official: article.official, href: url, date: article.date, benchmarks, tracks, title, summary }];
+    return [{ id: article.id, blog: article.kind === "blog", href: url, date: article.date, benchmarks, tracks, title, summary }];
   });
+  if (!current || !benchmarkId) return cards;
+  const study = reports[current.id];
+  const benchmarks = all.filter(b=>b.id === benchmarkId && study.benchmarkIds.includes(b.id));
+  if (!benchmarks.length) return [];
+  const tracks = catalog.tracks.filter(track=>track.id === benchmarks[0].trackId);
+  const base = {blog:false, tracks, benchmarks, date:study.publishedAt.slice(0,10)};
+  cards.push({...base, id:current.id, href:localizedReport(current.id,"",language), title:study.title, summary:study.summary});
+  // One public source can support multiple methods. Never infer a binding from a product name.
+  for (const id of providerId ? [providerId] : measured.map(p=>p.id)) {
+    const source = evaluationSource(current.id,id,current.version);
+    if (!source) continue;
+    for (const [index,link] of source.links.entries()) {
+      if (link.demo || cards.some(card=>card.href===link.url)) continue;
+      const names = measured.filter(p=>evaluationSource(current.id,p.id,current.version)?.links
+        .some(other=>!other.demo && other.url===link.url)).map(p=>p.name);
+      cards.push({...base, id:current.id+"/"+id+"/"+index, href:link.url,
+        title:link.label, summary:names.join(" · ")+" · "+source.version});
+    }
+  }
+  return cards.sort((a,b)=>b.date.localeCompare(a.date));
 }

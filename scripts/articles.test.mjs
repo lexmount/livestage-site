@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkArticles } from './articles.mjs';
+import { checkArticles, checkBindings } from './articles.mjs';
 import registry from '../reports/articles.json' with {type:'json'};
 import catalog from '../benchmarks/catalog.json' with {type:'json'};
 
@@ -39,4 +39,26 @@ test("reject malformed registries before matching articles to studies", () => {
   assert.throws(() => check({articles:[{...article,id:"invalid id"}]}), /Invalid or duplicate article/);
   assert.throws(() => check({articles:null}), /articles/);
   assert.throws(() => publications({reports:null},registry,catalog), /metadata/);
+});
+
+
+test('blogs cover benchmarks while reports name actual participants in measured editions',()=>{
+  const blog=registry.articles.find(a=>a.kind==='blog');
+  const validate=article=>checkArticles({articles:[article],retired:[]},catalog);
+  const binding={resultId:'run',version:'v1.0.0',providerIds:['skydive']};
+  const report={...blog,kind:'report',benchmarks:['miniwob'],results:[binding]};
+  const files=[{report:{id:'run',version:'v1.0.0',benchmarks:[{id:'miniwob',providers:[{id:'skydive'}]}]}}];
+  validate(blog);
+  validate(report);
+  checkBindings([report],files);
+  assert.throws(()=>validate({...blog,results:[binding]}),/Blogs/);
+  assert.throws(()=>validate({...report,results:[]}),/Missing results/);
+  assert.throws(()=>validate({...report,results:[binding,binding]}),/Invalid report binding/);
+  assert.throws(()=>checkBindings([{...report,benchmarks:['macarena']}],files),/Wrong benchmark/);
+  assert.throws(()=>checkBindings([{...report,results:[{...binding,providerIds:['glide']}]}],files),/Unmeasured/);
+  assert.throws(()=>checkBindings([report],[]),/Unknown result/);
+  files[0].report.version='v2.0.0';
+  files[0].report.benchmarks[0].providers=[];
+  checkBindings([report],files);
+  assert.equal(binding.version,'v1.0.0');
 });

@@ -7,8 +7,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export function publications(metadata, registry, catalog) {
-  checkArticles(registry, catalog);
+export function publications(metadata, registry, catalog, {base=false} = {}) {
+  // Published entries before the split have no kind or result bindings.
+  if (!base) checkArticles(registry, catalog);
   const reports = metadata?.reports;
   if (!reports || typeof reports !== "object" || Array.isArray(reports)) throw new Error("Invalid report metadata");
   const entries = Object.assign(Object.create(null), reports);
@@ -47,10 +48,23 @@ export function check(base, head, body, {reviewPublications, reportLinks}) {
     const catalog = read(revision, "benchmarks/catalog.json");
     const metadata = read(revision, "reports/metadata.json");
     const articles = read(revision, "reports/articles.json");
-    return {catalog, metadata, articles, entries:publications(metadata, articles, catalog)};
+    return {catalog, metadata, articles, entries:publications(metadata, articles, catalog, {base:revision===base})};
   }
+  const paths = execFileSync("git", ["diff","--no-renames","--name-only",base,head,"--","reports/"],{encoding:"utf8"});
+  if (paths.split("\n").some(path=>path && !["reports/articles.json","reports/metadata.json"].includes(path)))
+    throw new Error("Keep attachments local. Only submit approved publication links.");
   const before = snapshot(base);
   const after = snapshot(head);
+  for (const article of after.articles.articles) {
+    const prior = before.articles.articles.find(old=>old.id===article.id);
+    for (const binding of article.results ?? []) {
+      if (prior?.results?.some(old=>isDeepStrictEqual(old,binding))) continue;
+      const study = after.metadata.reports[binding.resultId];
+      if (!study || binding.version !== study.version ||
+          !study.benchmarkIds.every(id=>article.benchmarks.includes(id)))
+        throw new Error("Link a current result edition for "+article.id);
+    }
+  }
   const links = reportLinks(before.catalog, after.catalog);
   links.push(...referenceChanges(before.metadata, after.metadata));
   // This digest controls the extra comparison pages rendered by secure-export.

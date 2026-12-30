@@ -2,6 +2,7 @@
   "articles": [
     {
       "id": "freefall-vs-skydive",
+      "kind": "blog",
       "official": true,
       "date": "2026-12-24",
       "benchmarks": ["macosworld", "miniwob", "osworld", "cekura", "full-duplex-bench"],
@@ -18,6 +19,16 @@
     },
     {
       "id": "freefall-031",
+      "kind": "report",
+      "results": [
+        {"resultId": "miniwob-standalone", "version": "v1.3.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "cekura-action", "version": "v1.2.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "fdb-action", "version": "v1.2.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "mac-desktop", "version": "v2.2.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "fdb-acoustic", "version": "v1.1.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "game-bench", "version": "v1.2.0", "providerIds": ["skydive", "freefall"]},
+        {"resultId": "osworld-v21", "version": "v1.2.0", "providerIds": ["skydive", "freefall"]}
+      ],
       "official": false,
       "date": "2026-12-27",
       "benchmarks": ["macosworld", "miniwob", "osworld", "cekura", "full-duplex-bench", "game-bench", "full-duplex-audio"],

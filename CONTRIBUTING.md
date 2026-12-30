@@ -51,10 +51,15 @@ These clips show Skydive on the left and Freefall on the right. They were record
 For optional reports or source material, use the list of links under
 `evaluations[resultId][providerId]` in `reports/metadata.json`. Include the
 measured result version. Use one `link` decision for
-`reference/<resultId>/<providerId>`. Comparison articles only need benchmark
-IDs. Keep private attachments out of forks and pull requests.
+`reference/<resultId>/<providerId>`. Keep private attachments out of forks and pull requests.
 
-Keep reports local by default. Publish only when the user clearly asks for that
+Use `reports/articles.json` for bilingual articles. A `blog` in the `kind` field
+needs only the benchmarks it covers. A `report` also needs a `results` list
+with the exact `resultId`, `version` and measured `providerIds` for each benchmark.
+One article can cover several methods. Keep its ID and both original titles.
+A score submission alone never authorizes an article or a source link.
+
+Keep blogs, reports and links local by default. Publish only when the user clearly asks for that
 edition on the public LiveStage site. An evaluation, draft, internal share or
 score update alone grants no permission. Check before uploading or pushing to
 this public repository. The site builds study pages directly from the results.
@@ -66,7 +71,7 @@ report for the same analysis. Correct the same ID for an erratum. Keep earlier
 editions available when a new analysis warrants a separate report.
 
 New publications need `official: true`, benchmark IDs and both languages.
-Official articles appear first. Keep existing dates, language links, benchmark
+The homepage lists blogs newest first. Keep existing dates, language links, benchmark
 coverage and official status. Only an explicit withdrawal request allows an
 article ID in `retired`. Include a separate `retire` decision for it.
 
@@ -87,8 +92,7 @@ no comparison is required. For changed benchmark report links or the shared
 comparison digest, use `link` with ID `benchmark/<benchmark-id>` or `comparison`.
 
 The [PR workflow](.github/workflows/pr-title.yml) pins Webstone Site's report
-and title checks. The build and deployed site run independently. To check a PR
-locally, use that revision in a neighboring checkout and keep the PR text outside
+and title checks. The build and deployed site run independently. Before pushing a submission, use that revision in a neighboring checkout and keep the PR text outside
 the repository.
 
 ```sh

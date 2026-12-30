@@ -53,3 +53,19 @@ test('a score submission does not authorize optional links for a method', async 
   reviewPublications({}, {}, decision({id:'reference/run/agent',action:'link'}), {links});
   assert.deepEqual(referenceChanges({evaluations},{evaluations}),[]);
 });
+
+test('publishing a blog or changing the methods on a report needs its own request',()=>{
+  const blog=registry.articles.find(a=>a.kind==='blog');
+  const report=registry.articles.find(a=>a.kind==='report');
+  const corrected={...report,results:report.results.map(binding=>({...binding,providerIds:binding.providerIds.slice(0,1)}))};
+  const next=publications(metadata,{...registry,articles:[blog,corrected]},catalog);
+  const published={...before};
+  delete published[blog.id];
+  const compared=Object.fromEntries(Object.entries(published)
+    .filter(([,item])=>item.benchmarkIds.some(id=>blog.benchmarks.includes(id)))
+    .map(([id])=>[id,"A different measurement."]));
+  const grant=decision({id:blog.id,action:'add',compared});
+  assert.throws(()=>reviewPublications(published,next,''),/publicRequest/);
+  assert.throws(()=>reviewPublications(published,next,grant),/publicRequest/);
+  reviewPublications(published,next,grant+'\n'+decision({id:report.id,action:'update'}));
+});

@@ -18,10 +18,26 @@ export function checkArticles(registry, catalog, previous = []) {
     assert.equal(typeof official, 'boolean');
     assert(Number.isFinite(Date.parse(date)));
     assert(Array.isArray(benchmarks) && benchmarks.length && benchmarks.every(key => catalog.benchmarks.some(b => b?.id === key)), 'Unknown benchmark for '+id);
+    assert(new Set(benchmarks).size===benchmarks.length, 'Duplicate benchmark for '+id);
+    assert(['blog','report'].includes(article.kind), 'Choose blog or report for '+id);
+    if (article.kind === 'blog') {
+      assert(article.results === undefined, 'Blogs only bind to benchmarks');
+    } else {
+      assert(Array.isArray(article.results) && article.results.length, 'Missing results for '+id);
+      const bound = new Set();
+      for (const {resultId,version,providerIds} of article.results) {
+        assert(typeof resultId === 'string' && resultId && !bound.has(resultId) &&
+          /^v\d+\.\d+\.\d+$/.test(version) && Array.isArray(providerIds) && providerIds.length &&
+          new Set(providerIds).size === providerIds.length &&
+          providerIds.every(provider=>catalog.methods.some(method=>method.providerIds.includes(provider))),
+          'Invalid report binding for '+id);
+        bound.add(resultId);
+      }
+    }
     for (const translation of [article.en, article.zh]) {
       const {url, title, summary} = translation ?? {};
       assert([url, title, summary].every(value => typeof value === "string" && value.trim()) &&
-        URL.canParse(url) && new URL(url).protocol === 'https:', 'Incomplete article '+id);
+        URL.canParse(url) && new URL(url).protocol === 'https:' && !new URL(url).username && !new URL(url).password, 'Incomplete article '+id);
       assert(!links.has(url) || links.get(url) === id, 'Duplicate article link '+url);
       links.set(url, id);
     }
@@ -29,6 +45,24 @@ export function checkArticles(registry, catalog, previous = []) {
   for (const {id, official} of previous) {
     if (official) assert(articles.some(a => a.id === id && a.official) || retired.includes(id),
       'Official report missing or demoted. To remove it explicitly, add its ID to retired: '+id);
+  }
+}
+
+// Preserve old bindings when a newer result replaces the measured edition.
+export function checkBindings(articles, files) {
+  for (const article of articles.filter(a=>a.kind==='report')) {
+    const covered = new Set();
+    for (const {resultId, version, providerIds} of article.results) {
+      const result = files.find(f=>f.report.id===resultId)?.report;
+      assert(result, 'Unknown result '+resultId);
+      for (const bench of result.benchmarks) {
+        assert(article.benchmarks.includes(bench.id), 'Wrong benchmark for '+article.id);
+        covered.add(bench.id);
+        if (result.version===version) assert(providerIds.every(id=>bench.providers.some(p=>p.id===id)),
+          'Unmeasured provider for '+article.id);
+      }
+    }
+    assert(article.benchmarks.every(id=>covered.has(id)), 'Missing benchmark result for '+article.id);
   }
 }
 
