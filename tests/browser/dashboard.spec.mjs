@@ -98,7 +98,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   expect(seen.size).toBe(articles);
   await expect(page.locator('.overview h1')).toHaveText('LiveStage');
   await expect(page.locator('.overview-hero')).not.toContainText('by Lexmount');
-  await expect(page.locator('.overview-hero p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
   await expect(page.locator('.overview-star')).toHaveAttribute('href', 'https://github.com/lexmount/livestage');
   for(const {id,metrics,decimals,expected} of cases){
     await page.goto('/?benchmark='+id);
@@ -466,7 +466,7 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
-  await expect(page.locator('.overview-hero p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
   const label = zh ? '视频示例' : 'Video example';
   await expect(overview.locator('[data-sample="example"]')).toHaveText(Array(7).fill(label));
   await radar.locator('a[href*="macosworld"]').click();
@@ -997,9 +997,9 @@ test('company introduction sits above four responsive product links', async ({pa
     expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[2]).toMatch(/share|分享/i);
     expect(text[3]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
-    if(width>=1024){
-      if(width>=1920)expect(text[4]).toMatch(/browsers and web tools|浏览器和网页工具/);
-    }
+    expect(text[4]).toMatch(language==='zh' ? /智能体/ : /your agent/);
+    expect(text[4]).toMatch(/web tools|网页工具/);
+    if(width>=1920)expect(text[4]).toMatch(/browsers and web tools|浏览器和网页工具/);
     const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);

@@ -125,7 +125,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
             { name: "Moli", logo: "/brand/moli.png", href: "https://github.com/lexmount/moli",
               description: t("Fast, precise, memory-efficient agent-native browser"), compact: t("Fast, precise, low-RAM browser") },
             { name: "Webstone", logo: "/brand/webstone.png", href: "https://webstone.lexmount.io/",
-              description: t("Compare browsers and web tools"), compact: t("Rank browsers & web tools") },
+              description: t("Which browsers and web tools fit your agent?"), compact: t("Pick web tools for your agent") },
           ].map(({ name, logo, href, description, compact }) => (
             <a key={name} href={href} target="_blank" rel="noopener" referrerPolicy="origin">
               <img src={logo} alt="" width={24} height={24} /><b>{name}</b><ArrowUpRight size={14} aria-hidden="true" />
