@@ -557,7 +557,8 @@ test('Browser Tasks owns MiniWoB++ and Web Scraping is only a preview',async({pa
   await expect(browser.locator('.upcoming-badge')).toHaveText(zh ? '即将上线' : 'Coming soon');
   await expect(browser.locator('.nav-upcoming :is(a,button)')).toHaveCount(0);
   await browser.getByRole('link',{name:zh ? /浏览器任务/ : /Browser Tasks/}).click();
-  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveText(['MiniWoB++']);
+  await expect(page.locator('.benchmark-navigation button')).toHaveText([zh ? '总览' : 'Overview', 'MiniWoB++']);
+  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveAttribute('href', /^\?benchmark=miniwob(&|$)/);
   await page.locator('.track-results .overview-benchmark-link').click();
   await expect(page).toHaveURL(/benchmark=miniwob/);
   await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href','?track=browser-tasks');
@@ -939,7 +940,7 @@ test('Choose up to five table methods, then plot a subset without inventing miss
 
 test('Scoring help survives the scroll that revealed its button and closes when it moves', async ({page})=>{
   await page.goto('/');
-  await expect(page.locator('.score-row[data-benchmark=miniwob] [data-sample]').first()).toBeEnabled();
+  await expect(page.locator('.score-row [data-sample]').first()).toBeEnabled();
   const trigger = page.locator('[data-benchmark="full-duplex-audio"] .info-trigger');
   await trigger.evaluate(button => {
     button.scrollIntoView({behavior:'instant',block:'center'});
