@@ -6,6 +6,7 @@ import { rankableMetric, canonicalVersion, benchmarkEntries, bestValueLabel, for
 import Timing, {TimingCell} from "./timing";
 import type {Performance} from "../lib/results";
 import {timingValue} from "../lib/timing";
+import ComparisonLimits from "./comparison-limits";
 import DatasetStats from "./dataset-stats";
 import ExampleDialog from "./example-dialog";
 import { SampleButtons } from "./overview-bars";
@@ -533,6 +534,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
             {overviewTrack && track && <p className="benchmark-description">{t(track.description)}</p>}
 
             {details && <p className="benchmark-description">{t(details.description)}</p>}
+            {details && <ComparisonLimits id={details.id} language={language} />}
             {(details || hasChart || articles.length>0) && <div className="benchmark-links">
               {details && <>
               <a href={taskSet ? `${details.datasetUrl}/tree/${taskSet}` : details.datasetUrl} target="_blank" rel="noreferrer" aria-label={taskSet ? `${t("Task set")} ${taskSet} · ${details.datasetName}` : `${resourceLabel}: ${resourceName}`}>{repository ? <Github /> : !dataset ? <Database /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}{taskSet ? `${t("Task set")} ${taskSet}` : resourceLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>

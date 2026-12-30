@@ -891,3 +891,40 @@ test('Compare a different pair and independently swap table columns', async ({pa
   await expect(chart.locator('[data-series="glide"] circle')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test('New comparison limits and typed results stay separate from historical scores', async ({page}, info)=>{
+  test.setTimeout(45000);
+  const zh=info.project.metadata.language==='zh';
+  for(const [id,expected] of Object.entries({
+    miniwob:'65',osworld:'30',macarena:'30','game-bench':'600',
+    cekura:'10','full-duplex-bench':'6','full-duplex-audio':'250'
+  })){
+    await page.goto('/?benchmark='+id);
+    const limits=page.locator('.comparison-limits');
+    await expect(limits).toHaveText(new RegExp(expected));
+    if(id==='osworld'){
+      await expect(limits.locator('summary')).toContainText('8.65/100');
+      await expect(limits.locator('summary')).toContainText('5/108');
+      await limits.locator('summary').click();
+      await expect(limits).toContainText('17.55');
+      await expect(limits).toContainText('7.53');
+      await expect(limits).toContainText('6.17');
+      await expect(limits.locator('li')).toHaveCount(108);
+      await expect(limits.locator('li').nth(43)).toContainText('044 · 40.00/100 · 1800 s');
+    }
+    if(id==='game-bench'){
+      await expect(limits).toContainText('15.7/100');
+      await expect(limits).toContainText('6/50');
+      await limits.locator('summary').click();
+      await expect(limits.locator('li')).toHaveCount(50);
+      await expect(limits.locator('li').last()).toContainText('100-Piece Jigsaw');
+    }
+    if(id==='miniwob'){
+      await expect(limits).toContainText(zh?'仅文本':'Typed only');
+      await expect(limits).toContainText('109/130');
+      await expect(limits).toContainText('83.85%');
+    }else await expect(limits).not.toContainText('109/130');
+  }
+  await page.goto('/?benchmark=macosworld');
+  await expect(page.locator('.comparison-limits')).toHaveCount(0);
+});

@@ -1,0 +1,979 @@
+{
+  "version": "0.4.0",
+  "planner": "gpt-6.1-terra",
+  "decider": "gpt-6-luna",
+  "trials": [
+    {
+      "task": "001",
+      "group": "selection",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 115.125,
+      "actions": 22,
+      "turns": 30
+    },
+    {
+      "task": "002",
+      "group": "pilot",
+      "score": 1.0,
+      "status": "done",
+      "seconds": 1183.29,
+      "actions": 278,
+      "turns": 159
+    },
+    {
+      "task": "003",
+      "group": "pilot",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 639.49,
+      "actions": 156,
+      "turns": 92
+    },
+    {
+      "task": "004",
+      "group": "pilot",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.297,
+      "actions": 478,
+      "turns": 207
+    },
+    {
+      "task": "005",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.204,
+      "actions": 439,
+      "turns": 276
+    },
+    {
+      "task": "006",
+      "group": "pilot",
+      "score": 0.5555555555555556,
+      "status": "step_limit",
+      "seconds": 1347.425,
+      "actions": 500,
+      "turns": 194
+    },
+    {
+      "task": "007",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 272.416,
+      "actions": 52,
+      "turns": 41
+    },
+    {
+      "task": "008",
+      "group": "unseen",
+      "score": 0.2136,
+      "status": "step_limit",
+      "seconds": 1625.382,
+      "actions": 500,
+      "turns": 213
+    },
+    {
+      "task": "009",
+      "group": "selection",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 1123.719,
+      "actions": 125,
+      "turns": 211
+    },
+    {
+      "task": "010",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 111.188,
+      "actions": 27,
+      "turns": 15
+    },
+    {
+      "task": "011",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 127.295,
+      "actions": 19,
+      "turns": 10
+    },
+    {
+      "task": "012",
+      "group": "unseen",
+      "score": 0.1,
+      "status": "done",
+      "seconds": 1789.97,
+      "actions": 440,
+      "turns": 263
+    },
+    {
+      "task": "013",
+      "group": "selection",
+      "score": 1.0,
+      "status": "done",
+      "seconds": 1796.372,
+      "actions": 473,
+      "turns": 280
+    },
+    {
+      "task": "014",
+      "group": "unseen",
+      "score": 0.7400000000000001,
+      "status": "timeout",
+      "seconds": 1800.196,
+      "actions": 464,
+      "turns": 244
+    },
+    {
+      "task": "015",
+      "group": "selection",
+      "score": 0.29000000000000004,
+      "status": "stopped",
+      "seconds": 363.67,
+      "actions": 167,
+      "turns": 35
+    },
+    {
+      "task": "016",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 103.559,
+      "actions": 22,
+      "turns": 13
+    },
+    {
+      "task": "017",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 34.004,
+      "actions": 6,
+      "turns": 5
+    },
+    {
+      "task": "018",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 13.607,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "019",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 17.536,
+      "actions": 2,
+      "turns": 3
+    },
+    {
+      "task": "020",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 15.16,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "021",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 511.783,
+      "actions": 95,
+      "turns": 86
+    },
+    {
+      "task": "022",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.2,
+      "actions": 345,
+      "turns": 279
+    },
+    {
+      "task": "023",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 1082.444,
+      "actions": 233,
+      "turns": 120
+    },
+    {
+      "task": "024",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 553.386,
+      "actions": 123,
+      "turns": 84
+    },
+    {
+      "task": "025",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "output_limit",
+      "seconds": 526.563,
+      "actions": 158,
+      "turns": 59
+    },
+    {
+      "task": "026",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 996.502,
+      "actions": 114,
+      "turns": 414
+    },
+    {
+      "task": "027",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 787.882,
+      "actions": 184,
+      "turns": 105
+    },
+    {
+      "task": "028",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 255.701,
+      "actions": 54,
+      "turns": 39
+    },
+    {
+      "task": "029",
+      "group": "unseen",
+      "score": 0.010101010101010102,
+      "status": "timeout",
+      "seconds": 1800.202,
+      "actions": 483,
+      "turns": 253
+    },
+    {
+      "task": "030",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 678.527,
+      "actions": 157,
+      "turns": 72
+    },
+    {
+      "task": "031",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "unconfirmed",
+      "seconds": 181.998,
+      "actions": 38,
+      "turns": 25
+    },
+    {
+      "task": "032",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "max_turns",
+      "seconds": 1661.802,
+      "actions": 214,
+      "turns": 500
+    },
+    {
+      "task": "033",
+      "group": "selection",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.175,
+      "actions": 443,
+      "turns": 240
+    },
+    {
+      "task": "034",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 439.308,
+      "actions": 109,
+      "turns": 57
+    },
+    {
+      "task": "035",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 12.512,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "036",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 266.487,
+      "actions": 69,
+      "turns": 28
+    },
+    {
+      "task": "037",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 1178.794,
+      "actions": 264,
+      "turns": 144
+    },
+    {
+      "task": "038",
+      "group": "selection",
+      "score": 0.2655,
+      "status": "stopped",
+      "seconds": 839.528,
+      "actions": 193,
+      "turns": 121
+    },
+    {
+      "task": "039",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 44.449,
+      "actions": 10,
+      "turns": 6
+    },
+    {
+      "task": "040",
+      "group": "unseen",
+      "score": 0.25,
+      "status": "max_turns",
+      "seconds": 1506.115,
+      "actions": 195,
+      "turns": 500
+    },
+    {
+      "task": "041",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 1011.715,
+      "actions": 237,
+      "turns": 120
+    },
+    {
+      "task": "042",
+      "group": "unseen",
+      "score": 0.05,
+      "status": "stopped",
+      "seconds": 584.154,
+      "actions": 179,
+      "turns": 88
+    },
+    {
+      "task": "043",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 514.683,
+      "actions": 121,
+      "turns": 57
+    },
+    {
+      "task": "044",
+      "group": "selection",
+      "score": 0.4,
+      "status": "timeout",
+      "seconds": 1800.211,
+      "actions": 308,
+      "turns": 285
+    },
+    {
+      "task": "045",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "max_turns",
+      "seconds": 840.307,
+      "actions": 19,
+      "turns": 500
+    },
+    {
+      "task": "046",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 183.315,
+      "actions": 30,
+      "turns": 23
+    },
+    {
+      "task": "047",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.254,
+      "actions": 366,
+      "turns": 204
+    },
+    {
+      "task": "048",
+      "group": "selection",
+      "score": 0.08333333333333333,
+      "status": "max_turns",
+      "seconds": 828.631,
+      "actions": 13,
+      "turns": 500
+    },
+    {
+      "task": "049",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 79.276,
+      "actions": 19,
+      "turns": 10
+    },
+    {
+      "task": "050",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 72.444,
+      "actions": 10,
+      "turns": 7
+    },
+    {
+      "task": "051",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 22.893,
+      "actions": 3,
+      "turns": 4
+    },
+    {
+      "task": "052",
+      "group": "selection",
+      "score": 0.0,
+      "status": "max_turns",
+      "seconds": 747.354,
+      "actions": 3,
+      "turns": 500
+    },
+    {
+      "task": "053",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 621.105,
+      "actions": 136,
+      "turns": 62
+    },
+    {
+      "task": "054",
+      "group": "unseen",
+      "score": 0.45,
+      "status": "max_turns",
+      "seconds": 1043.251,
+      "actions": 116,
+      "turns": 500
+    },
+    {
+      "task": "055",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 225.562,
+      "actions": 24,
+      "turns": 31
+    },
+    {
+      "task": "056",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 134.626,
+      "actions": 30,
+      "turns": 14
+    },
+    {
+      "task": "057",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "output_limit",
+      "seconds": 1071.035,
+      "actions": 194,
+      "turns": 106
+    },
+    {
+      "task": "058",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.297,
+      "actions": 384,
+      "turns": 213
+    },
+    {
+      "task": "059",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 165.95,
+      "actions": 50,
+      "turns": 18
+    },
+    {
+      "task": "060",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 479.765,
+      "actions": 189,
+      "turns": 45
+    },
+    {
+      "task": "061",
+      "group": "unseen",
+      "score": 1.0,
+      "status": "done",
+      "seconds": 483.677,
+      "actions": 87,
+      "turns": 50
+    },
+    {
+      "task": "062",
+      "group": "unseen",
+      "score": 0.007751937984496124,
+      "status": "done",
+      "seconds": 1788.678,
+      "actions": 347,
+      "turns": 218
+    },
+    {
+      "task": "063",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 98.359,
+      "actions": 9,
+      "turns": 10
+    },
+    {
+      "task": "064",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 840.648,
+      "actions": 170,
+      "turns": 85
+    },
+    {
+      "task": "065",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 12.31,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "066",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 9.802,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "067",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 1245.817,
+      "actions": 231,
+      "turns": 136
+    },
+    {
+      "task": "068",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "timeout",
+      "seconds": 1800.186,
+      "actions": 205,
+      "turns": 338
+    },
+    {
+      "task": "069",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 640.631,
+      "actions": 96,
+      "turns": 79
+    },
+    {
+      "task": "070",
+      "group": "unseen",
+      "score": 0.55,
+      "status": "stopped",
+      "seconds": 123.778,
+      "actions": 32,
+      "turns": 15
+    },
+    {
+      "task": "071",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 320.598,
+      "actions": 52,
+      "turns": 52
+    },
+    {
+      "task": "072",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 153.058,
+      "actions": 25,
+      "turns": 19
+    },
+    {
+      "task": "073",
+      "group": "unseen",
+      "score": 1.0,
+      "status": "done",
+      "seconds": 580.801,
+      "actions": 117,
+      "turns": 80
+    },
+    {
+      "task": "074",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 384.607,
+      "actions": 76,
+      "turns": 45
+    },
+    {
+      "task": "075",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 25.58,
+      "actions": 7,
+      "turns": 5
+    },
+    {
+      "task": "076",
+      "group": "selection",
+      "score": 0.05,
+      "status": "stopped",
+      "seconds": 135.668,
+      "actions": 30,
+      "turns": 15
+    },
+    {
+      "task": "077",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 12.455,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "078",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "unconfirmed",
+      "seconds": 277.213,
+      "actions": 59,
+      "turns": 35
+    },
+    {
+      "task": "079",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 147.315,
+      "actions": 33,
+      "turns": 17
+    },
+    {
+      "task": "080",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "unconfirmed",
+      "seconds": 108.994,
+      "actions": 30,
+      "turns": 17
+    },
+    {
+      "task": "081",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 623.548,
+      "actions": 23,
+      "turns": 26
+    },
+    {
+      "task": "082",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 344.014,
+      "actions": 58,
+      "turns": 60
+    },
+    {
+      "task": "083",
+      "group": "unseen",
+      "score": 0.05,
+      "status": "stopped",
+      "seconds": 386.639,
+      "actions": 88,
+      "turns": 55
+    },
+    {
+      "task": "084",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "unconfirmed",
+      "seconds": 65.173,
+      "actions": 16,
+      "turns": 8
+    },
+    {
+      "task": "085",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 10.589,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "086",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 1792.834,
+      "actions": 389,
+      "turns": 294
+    },
+    {
+      "task": "087",
+      "group": "unseen",
+      "score": 0.1,
+      "status": "stopped",
+      "seconds": 360.594,
+      "actions": 89,
+      "turns": 44
+    },
+    {
+      "task": "088",
+      "group": "unseen",
+      "score": 0.08,
+      "status": "stopped",
+      "seconds": 42.97,
+      "actions": 10,
+      "turns": 5
+    },
+    {
+      "task": "089",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 237.427,
+      "actions": 52,
+      "turns": 31
+    },
+    {
+      "task": "090",
+      "group": "selection",
+      "score": 0.0175,
+      "status": "stopped",
+      "seconds": 38.255,
+      "actions": 12,
+      "turns": 5
+    },
+    {
+      "task": "091",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 392.573,
+      "actions": 80,
+      "turns": 56
+    },
+    {
+      "task": "092",
+      "group": "unseen",
+      "score": 0.05,
+      "status": "stopped",
+      "seconds": 50.599,
+      "actions": 17,
+      "turns": 6
+    },
+    {
+      "task": "093",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 14.362,
+      "actions": 3,
+      "turns": 2
+    },
+    {
+      "task": "094",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "unverified",
+      "seconds": 1051.223,
+      "actions": 103,
+      "turns": 500
+    },
+    {
+      "task": "095",
+      "group": "selection",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 10.216,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "096",
+      "group": "unseen",
+      "score": 0.02352941176470588,
+      "status": "stopped",
+      "seconds": 536.707,
+      "actions": 125,
+      "turns": 75
+    },
+    {
+      "task": "097",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 325.826,
+      "actions": 81,
+      "turns": 39
+    },
+    {
+      "task": "098",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "step_limit",
+      "seconds": 1774.82,
+      "actions": 498,
+      "turns": 214
+    },
+    {
+      "task": "099",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 27.61,
+      "actions": 7,
+      "turns": 4
+    },
+    {
+      "task": "100",
+      "group": "unseen",
+      "score": 1.0,
+      "status": "done",
+      "seconds": 1412.148,
+      "actions": 115,
+      "turns": 113
+    },
+    {
+      "task": "101",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "max_turns",
+      "seconds": 773.082,
+      "actions": 5,
+      "turns": 500
+    },
+    {
+      "task": "102",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 56.915,
+      "actions": 11,
+      "turns": 6
+    },
+    {
+      "task": "103",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "step_limit",
+      "seconds": 1508.41,
+      "actions": 500,
+      "turns": 185
+    },
+    {
+      "task": "104",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 373.771,
+      "actions": 73,
+      "turns": 46
+    },
+    {
+      "task": "105",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 12.175,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "106",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "stopped",
+      "seconds": 11.2,
+      "actions": 0,
+      "turns": 2
+    },
+    {
+      "task": "107",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "step_limit",
+      "seconds": 1580.294,
+      "actions": 500,
+      "turns": 194
+    },
+    {
+      "task": "108",
+      "group": "unseen",
+      "score": 0.0,
+      "status": "asked",
+      "seconds": 1761.842,
+      "actions": 362,
+      "turns": 243
+    }
+  ]
+}
