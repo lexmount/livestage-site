@@ -98,7 +98,7 @@ test("only result changes require a handoff, even without an article", () => {
     verify("");
     writeFileSync("results/run.json", "{}");
     commit();
-    for (const note of ["", "<!-- prompt -->", "TBD", "- [x] Reviewed", "Report review: {}"])
+    for (const note of ["", "<!-- prompt -->", "TBD", "Same grader as v1.", "- [x] Reviewed", "Report review: {}"])
       assert.throws(() => verify("## Comparability\n"+note+"\n## Verification\nTests passed"), /Comparability/);
     verify("## Comparability\r\nAll 50 game IDs match v1, including two timeouts. See the run manifest.");
     const changed = structuredClone(metadata);

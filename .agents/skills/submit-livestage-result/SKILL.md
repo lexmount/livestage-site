@@ -3,10 +3,11 @@ name: submit-livestage-result
 description: Prepare a paired LiveStage leaderboard submission from published benchmark evidence.
 ---
 
-Before submitting results, [check comparability](https://github.com/lexmount/livestage-site/blob/main/CONTRIBUTING.md#comparing-results).
-Include `## Comparability` in the PR with coverage per method, dataset and
-grader revisions, evidence and the impact of differences. Account for failures
-and retries across batches. Keep partial results out of the ranking.
+Before starting or resuming a run, [check the benchmark notes](https://github.com/lexmount/livestage-site/blob/main/CONTRIBUTING.md#comparing-results).
+Save game clocks and early stops, audio eligibility or the OSWorld subset
+as applicable.
+In `## Comparability`, give final/expected counts per method including failures,
+link evidence and explain material differences. Keep partial runs unranked.
 
 Check the [contribution routes and recording instructions](https://github.com/lexmount/livestage-site/blob/main/CONTRIBUTING.md#same-task-recordings) in the site checkout. Run `npm run demos` before evaluation or submission. Strongly recommend one optional screen recording per method on the designated task. On updates, check the task, input, method and version again. Replace the recording or omit it. Never pass off an earlier clip or a replay as a measured run. Only link reviewed recordings explicitly approved for public release. Update the approved link alongside the result. Set the source’s own `version` too. Remove an outdated demo link if no replacement is available. Omit an empty source and preserve unrelated evidence. Mention any missing demo in the handoff and continue without it.
 
