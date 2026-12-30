@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "LiveStage",
   icons: {icon:"/brand/livestage.svg"},
-  description: "LiveStage tests how agents use apps, play games and respond to interruptions.",
+  description: "Find the right real-time computer-use agent.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

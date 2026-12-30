@@ -2,7 +2,7 @@
 
 # LiveStage · Website
 
-**A stage to compare computer-use agents on real-time interactive tasks.**
+**Find the right real-time computer-use agent.**
 
 [![CI](https://github.com/lexmount/livestage-site/actions/workflows/check.yml/badge.svg)](https://github.com/lexmount/livestage-site/actions/workflows/check.yml)
 [![License](https://img.shields.io/badge/code-Apache--2.0-51735b)](LICENSE)

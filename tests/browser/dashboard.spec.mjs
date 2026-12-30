@@ -99,7 +99,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   expect(seen.size).toBe(articles);
   await expect(page.locator('.overview h1')).toHaveText('LiveStage');
   await expect(page.locator('.overview-hero')).not.toContainText('by Lexmount');
-  await expect(page.locator('.overview-hero strong')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
+  await expect(page.locator('.overview-hero p')).toHaveText(language === 'zh' ? '找到适合你的实时电脑操作智能体。' : 'Find the right real-time computer-use agent.');
   await expect(page.locator('.overview-star')).toHaveAttribute('href', 'https://github.com/lexmount/livestage');
   for(const {id,metrics,decimals,expected} of cases){
     await page.goto('/?benchmark='+id);
@@ -467,7 +467,7 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
-  await expect(page.locator('.overview-hero strong')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
+  await expect(page.locator('.overview-hero p')).toHaveText(zh ? /实时电脑操作智能体/ : /real-time computer-use agent/);
   const label = zh ? '视频示例' : 'Video example';
   await expect(overview.locator('[data-sample="example"]')).toHaveText(Array(7).fill(label));
   await radar.locator('a[href*="macosworld"]').click();
@@ -548,11 +548,18 @@ test('Game Bench follows the same overview, track, scores and export routes', as
   await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%',/No data|暂无数据/,/No data|暂无数据/]);
   await expect(game.locator('a')).toHaveAttribute('href','?benchmark=game-bench');
   if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
+  await expect(page.locator('.nav-group h2')).toHaveText(zh ? ['电脑操作','浏览器操作','语音交互'] : ['Computer use','Browser use','Voice interaction']);
+  const links = page.locator('.nav-group').nth(1).locator('a');
+  await expect(links).toHaveCount(2);
+  for (const [index, id] of ['browser-use','webfetch-api'].entries()) {
+    await expect(links.nth(index)).toHaveAttribute('href', 'https://webstone.lexmount.io/?track='+id+'&lang='+info.project.metadata.language);
+    await expect(links.nth(index)).toHaveAttribute('target','_blank');
+  }
   const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer use', exact: true});
   await expect(group.locator('.nav-track a')).toHaveCount(2);
   await expect(group.locator('a[href="?track=browser"]')).toBeVisible();
   const track = group.locator('a[href="?track=games"]');
-  await expect(track).toContainText(zh ? '玩游戏' : 'Play Games');
+  await expect(track).toContainText(zh ? '游戏操作' : 'Game Playing');
   await track.click();
   await expect(page.locator('.track-results')).toContainText('72.0%');
   await page.locator('.track-results .overview-benchmark-link').click();

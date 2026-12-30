@@ -105,6 +105,11 @@
       "upcoming": []
     },
     {
+      "id": "browser-use",
+      "name": "Browser use",
+      "description": "Browser agents and web scraping"
+    },
+    {
       "id": "interruption",
       "name": "Voice interaction",
       "description": "When to stop or continue",
@@ -121,10 +126,24 @@
     },
     {
       "id": "games",
-      "name": "Play Games",
+      "name": "Game Playing",
       "description": "50 timed browser games",
       "groupId": "browser",
       "overview": {}
+    },
+    {
+      "id": "browser-agents",
+      "name": "Browser Agents",
+      "description": "Webstone rankings",
+      "groupId": "browser-use",
+      "url": "https://webstone.lexmount.io/?track=browser-use"
+    },
+    {
+      "id": "web-scraping",
+      "name": "Web Scraping",
+      "description": "Fetch and extract data",
+      "groupId": "browser-use",
+      "url": "https://webstone.lexmount.io/?track=webfetch-api"
     },
     {
       "id": "interruption",
@@ -825,6 +844,12 @@
       "Pass rates on shared tasks": "共同任务通过率",
       "The radar compares pass rates on shared tasks. The table shows verified speech stops separately.": "雷达图比较双方都有成绩的任务通过率，表格另列停声率。",
       "Computer use": "电脑操作",
+      "Browser use": "浏览器操作",
+      "Browser agents and web scraping": "浏览器智能体与网页采集",
+      "Browser Agents": "浏览器智能体",
+      "Webstone rankings": "Webstone 排行榜",
+      "Web Scraping": "网页数据采集",
+      "Fetch and extract data": "网页抓取与字段提取",
       "Voice interaction": "语音交互",
       "Browser tasks": "浏览器任务",
       "Interruptions": "语音与操作打断",
@@ -873,7 +898,7 @@
       "Planning": "规划决策",
       "Aim and Touch": "精准手感",
       "Game points (100 max)": "游戏得分（满分 100）",
-      "Play Games": "玩游戏",
+      "Game Playing": "游戏操作",
       "Skydive, Freefall and Glide on 50 timed browser games": "Skydive、Freefall 与 Glide 挑战 50 款限时网页游戏",
       "One published run per product, seed 1. Skydive and Freefall used the Chinese page. Glide used the English page.": "每款产品取一次公开成绩，局面编号均为 1。Skydive 和 Freefall 使用中文页面，Glide 使用英文页面。",
       "Clear each game before time runs out": "在规定时间内通关",
