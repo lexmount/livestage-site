@@ -1,4 +1,4 @@
-name: PR title convention
+name: Submission checks
 
 on:
   pull_request:
@@ -25,9 +25,35 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Load shared submission checks
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lexmount/webstone-site
+          ref: 177ae7940f557d2d0091e87f2fd26ade712596af
+          path: .checks
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/report-review.mjs
+            /scripts/check-pr-title.mjs
+            /scripts/check-pr-title.test.mjs
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: node --test scripts/check-pr-title.test.mjs
-      - run: node scripts/check-pr-title.mjs
+      - run: node --test .checks/scripts/check-pr-title.test.mjs
+      - run: node .checks/scripts/check-pr-title.mjs
+      - name: Verify public report requests against the trusted base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$BASE:scripts/review-publications.mjs"; then
+            git show "$BASE:scripts/articles.mjs" > "$RUNNER_TEMP/articles.mjs"
+            git show "$BASE:scripts/review-publications.mjs" > "$RUNNER_TEMP/review-publications.mjs"
+            node "$RUNNER_TEMP/review-publications.mjs" "$BASE" HEAD .checks
+          else
+            git diff --exit-code "$BASE" HEAD -- reports benchmarks results
+          fi
+          node --test tests/report-review.mjs

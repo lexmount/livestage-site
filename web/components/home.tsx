@@ -1,7 +1,9 @@
 "use client";
 
+import { AboutLexmount } from "../shared/about";
+import { PublicationCard } from "../shared/publication";
 import { useEffect, useRef, useState } from "react";
-import { Star, ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Database, FileJson2, Gamepad2, Globe2, MousePointerClick } from "lucide-react";
+import { BookOpenText, Database, FileJson2, Star, ArrowRight, ArrowUpRight, Bot, Clipboard, Gamepad2, Globe2, MousePointerClick } from "lucide-react";
 import { reportCards, trackHref, benchmarkHref, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import { OverviewBars } from "./overview-bars";
 import type { Language } from "../lib/i18n";
@@ -9,68 +11,89 @@ import type { ReportReference } from "../lib/overview";
 import type { Catalog } from "../lib/results";
 
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
-export const TRACK_ICONS: Record<string, typeof Globe2> = { browser: MousePointerClick, games: Gamepad2, interruption: Bot };
+export const TRACK_ICONS: Record<string, typeof Globe2> = { browser: MousePointerClick, games: Gamepad2, "browser-tasks": Globe2, interruption: Bot };
 
-// Same card grid as the reports on Webstone: two rows a page, with aligned titles, dates and tags.
-export function EvaluationReports({reports,t,language="en"}:Pick<Props,"language"|"t"> & {reports:ReturnType<typeof reportCards>}) {
-  const [page, setPage] = useState(0);
-  const grid = useRef<HTMLDivElement>(null);
-  const [columns, setColumns] = useState(3);
-  useEffect(() => {
-    const node = grid.current;
-    if (!node) return;
-    const measure = () => setColumns(Math.max(1, window.getComputedStyle(node).gridTemplateColumns.split(" ").filter(Boolean).length));
-    measure();
-    const observer = new window.ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  const pageCount = Math.ceil(reports.length / (columns * 2));
-  const selectedPage = Math.min(page, pageCount - 1);
-  const visible = reports.slice(selectedPage * columns * 2, (selectedPage + 1) * columns * 2);
-  const rows = [visible.slice(0,columns), visible.slice(columns)].filter(row=>row.length);
-  return <section className="evaluation-articles" id="reports" aria-labelledby="reports-heading">
-    <h2 id="reports-heading">{t("Reports")}</h2>
-    <div className="article-grid" ref={grid} data-single={reports.length===1 || undefined}>
-      {rows.map(row=><div key={row[0].id} className="article-row">{row.map(report=>{
-        const Icon = report.tracks.length>1 ? BookOpenText : TRACK_ICONS[report.tracks[0].id] ?? BookOpenText;
-        // The last word stays with the arrow, so the arrow never wraps onto a line of its own.
-        const end = report.title.match(/(?:[!-~]+|.)$/u)?.[0] ?? "";
-        return <article key={report.id} className="article-card" data-report={report.id}>
-          <div className="article-topic"><Icon size={18} aria-hidden="true"/><span>{report.official ? (language==="zh"?"正式报告":"Official report") : report.tracks.map(track=>t(track.name)).join(" · ")}</span></div>
-          <h3><a href={report.href} hrefLang={language} target="_blank" rel="noreferrer">{report.title.slice(0,report.title.length-end.length)}<span className="article-title-end">{end}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true"/></span><span className="sr-only"> ({t("opens in a new tab")})</span></a></h3>
-          <p>{report.summary}</p>
-          <div className="article-date">{t("Published")} <time dateTime={report.date}>{report.date}</time></div>
-          <details className="article-links">
-            <summary>{language==="zh"?`相关评测（${report.benchmarks.length}）`:`Benchmarks (${report.benchmarks.length})`}</summary>
-          <div className="article-related"><span>{t("Track")}</span>{report.tracks.map(track=><a key={track.id} href={track.overview ? trackHref(track.id) : benchmarkHref(report.benchmarks.find(bench=>bench.trackId===track.id)!.id)}>{t(track.name)} <ArrowRight size={12} aria-hidden="true"/></a>)}</div>
-          <div className="article-tags">
-            <span className="article-related-label">{t("Benchmarks")}</span>
-            {report.benchmarks.map(bench=><a key={bench.id} href={benchmarkHref(bench.id)}>{t(bench.name)} <ArrowRight size={12} aria-hidden="true"/></a>)}
-          </div>
-          </details>
-        </article>;
-      })}</div>)}
+type Cards = ReturnType<typeof reportCards>;
+type Copy = Pick<Props,"language"|"t">;
+
+function Blog({catalog,language="en",t,cards}: Copy & {catalog:Catalog; cards:Cards}) {
+  const [track,setTrack] = useState("");
+  const [benchmark,setBenchmark] = useState("");
+  const tracks = trackOverview(catalog);
+  const selected = tracks.find(item=>item.id===track);
+  const matches = cards.filter(card=>card.benchmarks.some(b=>
+    (!track || b.trackId===track) && (!benchmark || b.id===benchmark)));
+  return <EvaluationReports filter={track+"/"+benchmark} reports={matches} language={language} t={t} blog home>
+    <div className="publication-filters">
+      <div role="group" aria-label={t("Track")}>
+        <button aria-pressed={!track} onClick={()=>{setTrack(""); setBenchmark("");}}>{t("All tracks")}</button>
+        {tracks.map(item=><button key={item.id} data-track={item.id} aria-pressed={track===item.id}
+          onClick={()=>{setTrack(item.id); setBenchmark("");}}>{t(item.name)}</button>)}
+      </div>
+      {selected && <div role="group" aria-label={t("Benchmarks")}>
+        <button aria-pressed={!benchmark} onClick={()=>setBenchmark("")}>{t("Any benchmark")}</button>
+        {selected.benchmarks.map(item=><button key={item.id} data-benchmark={item.id}
+          aria-pressed={benchmark===item.id} onClick={()=>setBenchmark(item.id)}>{t(item.name)}</button>)}
+      </div>}
     </div>
-    {pageCount>1 && <nav className="report-pagination" aria-label={t("Report pages")}>
-      <button disabled={selectedPage===0} onClick={()=>setPage(selectedPage-1)}>{t("Previous")}</button>
-      <span role="status">{selectedPage+1} / {pageCount}</span>
-      <button disabled={selectedPage+1===pageCount} onClick={()=>setPage(selectedPage+1)}>{t("Next")}</button>
+  </EvaluationReports>;
+}
+
+export function EvaluationReports({reports,t,language="en",blog=false,home=false,filter="",children}:Copy & {
+  reports:Cards; blog?:boolean; home?:boolean; filter?:string; children?:React.ReactNode;
+}) {
+  const grid=useRef<HTMLDivElement>(null);
+  const [columns,setColumns]=useState(1);
+  const [page,setPage]=useState(0);
+  useEffect(()=>setPage(0),[filter]);
+  useEffect(()=>{
+    const element=grid.current!;
+    const observer=new ResizeObserver(()=>{
+      setColumns(getComputedStyle(element).gridTemplateColumns.split(" ").length);
+    });
+    observer.observe(element);
+    return ()=>observer.disconnect();
+  },[]);
+  const size=columns*(home?2:1);
+  const pages=Math.ceil(reports.length/size);
+  const current=Math.max(0,Math.min(page,pages-1));
+  const id=blog?"blog":"reports";
+  return <section className="evaluation-articles" id={id} aria-labelledby={id+"-heading"}>
+    <h2 id={id+"-heading"}>{t(blog?"Blog":"Reports")}</h2>
+    {children}
+    {!reports.length && <p>{t("No blog posts match these filters.")}</p>}
+    <div className="article-grid" ref={grid}>
+      {reports.slice(current*size,(current+1)*size).map(report=>{
+        const Icon = report.tracks.length>1 ? BookOpenText : TRACK_ICONS[report.tracks[0].id] ?? BookOpenText;
+        return <PublicationCard key={report.id} id={report.id} t={t} date={report.date}
+          topic={<div className="article-topic"><Icon size={18} aria-hidden="true"/><span>{report.tracks.map((track,index)=><span key={track.id}>
+            {index>0 && " · "}<a href={track.overview ? trackHref(track.id) : benchmarkHref(report.benchmarks.find(bench=>bench.trackId===track.id)!.id)}>{t(track.name)}</a>
+          </span>)}</span></div>}
+          entries={[{ source: report.id, href: report.href, language, title: blog ? report.title : t(report.title), summary: t(report.summary) }]}
+          benchmarks={report.benchmarks.map(bench => ({ name: t(bench.name), href: benchmarkHref(bench.id) }))}
+        />;
+      })}
+    </div>
+    {pages>1 && <nav className="report-pagination" aria-label={t(blog?"Blog":"Reports")}>
+      <button disabled={!current} onClick={()=>setPage(current-1)}>{t("Previous")}</button>
+      <span role="status">{current+1} / {pages}</span>
+      <button disabled={current===pages-1} onClick={()=>setPage(current+1)}>{t("Next")}</button>
     </nav>}
   </section>;
 }
 
 export default function Home({ catalog, snapshots, t, language = "en" }: Props) {
   const tracks = trackOverview(catalog);
+  const blogs = reportCards(catalog,language);
   const count = new Set(tracks.flatMap(track => track.benchmarks.map(benchmark => benchmark.name))).size;
-  const evaluationPrompt = t("Install and use the LiveStage evaluation skill at {skill} to evaluate [the tools or models I want to compare].").replace("{skill}", EVALUATION_SKILL);
-  const submissionPrompt = t("Install the LiveStage submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/livestage-site.").replace("{skill}", SUBMISSION_SKILL);
+  const evaluationPrompt = t("Install and use the LiveStage evaluation skill at {skill} to evaluate [the tools or models I want to compare].").replace("{skill}", EVALUATION_SKILL) + " " + t("Before running, check the site catalog for example.taskId or demoTaskId. A fresh screen recording of that task for each method is strongly recommended but optional. Keep it private unless I approve publication.");
+  const submissionPrompt = t("Install the LiveStage submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/livestage-site.").replace("{skill}", SUBMISSION_SKILL) + " " + t("Keep blogs, reports and source links private unless I explicitly request their publication on LiveStage.") + " " + t("Run npm run demos in the site checkout. Strongly recommend an optional screen recording of the designated task per method. Refresh it with each result update or omit it. Label replays. Only link clips approved for public release.");
 
   return <div className="overview">
     <section className="overview-hero">
       <div>
         <h1>LiveStage</h1>
-        <p><strong>{t("Can an agent work and listen at the same time?")}</strong><br />{t("LiveStage tests how agents use apps, play games and respond to interruptions.")}</p>
+        <p><strong>{t("A stage to compare computer-use agents on real-time interactive tasks.")}</strong></p>
         <div className="overview-actions">
           <a href="#overview-title" className="overview-primary">{t("Compare results")} <ArrowRight size={17} aria-hidden="true" /></a>
           <a className="overview-star" href={WEBSTONE_REPOSITORY_URL} target="_blank" rel="noreferrer"><Star size={16} aria-hidden="true" />{language==="zh"?"在 GitHub 上加星":"Star on GitHub"} <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -79,11 +102,12 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
       <dl className="overview-stats">
         <div><dt>{t("Tracks")}</dt><dd>{tracks.length}</dd></div>
         <div><dt>{t("Benchmarks")}</dt><dd>{count}</dd></div>
-        <div><dt>{language==="zh"?"产品":"Products"}</dt><dd>{new Set(catalog.benchmarks.flatMap(b=>b.overview?.map(r=>r.id)??[])).size}</dd></div>
+        <div><dt>{language==="zh"?"方法":"Methods"}</dt><dd>{new Set(catalog.benchmarks.flatMap(b=>b.overview?.map(r=>r.id)??[])).size}</dd></div>
+        <div><dt>{t("Blogs")}</dt><dd>{blogs.length}</dd></div>
       </dl>
+      <AboutLexmount language={language} sibling={{ name: "Webstone", logo: "/brand/webstone.png", href: "https://webstone.lexmount.io/",
+              description: t("Find the right tools for your agent to browse the web.") }} />
     </section>
-    <OverviewBars snapshots={snapshots} catalog={catalog} t={t} language={language}/>
-    <EvaluationReports reports={reportCards(catalog, language)} t={t} language={language} />
     <section className="getting-started" aria-label={t("Get started")}>
       <article id="run-evaluation" className="getting-started-card">
         <Bot size={23} aria-hidden="true" />
@@ -94,7 +118,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
       <article id="submit-results" className="getting-started-card">
         <FileJson2 size={23} aria-hidden="true" />
         <h2>{t("Submit results")}</h2>
-        <p>{t("Send measured results and public evidence to the leaderboard.")}</p>
+        <p>{t("Submit results and evidence. A recording of the shared task is optional but encouraged.")}</p>
         <div className="getting-started-actions"><AgentPrompt id="submission-prompt" prompt={submissionPrompt} t={t} /><a href={SUBMISSION_URL} target="_blank" rel="noreferrer">livestage-site <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       </article>
       <article className="getting-started-card">
@@ -104,26 +128,8 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
         <div className="getting-started-actions"><a className="dataset-action" href={DATASETS_URL} target="_blank" rel="noreferrer">{t("Get instructions")} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
       </article>
     </section>
-      <div className="brand-note">
-        <section>
-          <h2>{t("About the name")}</h2>
-          <p><b>Live</b> {t("means agents act in real time.")} <b>Stage</b> {t("is where they face the same tasks.")}</p>
-        </section>
-        <section>
-          <h2>{t("About Lexmount")}</h2>
-          <p>{t("We build agent apps and infrastructure, starting with browser and computer use.")}</p>
-        </section>
-        <nav className="related-work" aria-label={t("Related work")}>
-          {[
-            ["Lexmount Browser", "https://browser.lexmount.com/", "Run browser sessions in the cloud."],
-            ["Moli", "https://github.com/lexmount/moli", "An agent-native browser for fast, precise actions with less memory."],
-            ["Webstone", "https://webstone.lexmount.io/", "Evaluation infrastructure for choosing an agent’s browser and web tools."],
-          ].map(([name, href, description]) => <div key={name}>
-            <a href={href} target="_blank" rel="noreferrer">{name}<ArrowUpRight size={13} aria-hidden="true" /></a>
-            <span>{t(description)}</span>
-          </div>)}
-        </nav>
-      </div>
+    <OverviewBars snapshots={snapshots} catalog={catalog} t={t} language={language}/>
+    <Blog catalog={catalog} cards={blogs} t={t} language={language} />
   </div>;
 }
 

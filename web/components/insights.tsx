@@ -27,7 +27,10 @@ export default function Insights({benchmark,t,overview,chartAxes,colors}: Props)
   if (!primary || !benchmark.providers.length || availableAxes.length === 0) return null;
 
   const ordered = overview ? benchmark.providers : sortProviders(benchmark.providers, primary.id, primary.direction);
-  const rows = ordered.map(provider=>({provider,values:axes.map(axis=>axis.value(provider))}));
+  const rows = ordered.map(source=>({
+    provider:source.methodId ? {...source,id:source.methodId} : source,
+    values:axes.map(axis=>axis.value(source)),
+  }));
   const name = (provider: Provider) => provider.name.split(" · ").map(t).join(" · ");
   const palette = colors ?? Object.fromEntries(rows.map(({provider},i)=>[provider.id,methodColor(i,provider.id)]));
 

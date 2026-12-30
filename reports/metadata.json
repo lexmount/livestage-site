@@ -160,6 +160,7 @@
   "evaluations": {
     "game-bench": {
       "skydive": {
+        "version": "v1.2.0",
         "publisher": "Game Bench",
         "origin": "author",
         "links": [
@@ -170,6 +171,7 @@
         ]
       },
       "glide": {
+        "version": "v1.2.0",
         "publisher": "Game Bench",
         "origin": "author",
         "links": [

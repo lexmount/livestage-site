@@ -1,6 +1,8 @@
+<img src="web/public/brand/livestage.svg" width="72" height="72" alt="">
+
 # LiveStage · Website
 
-**Can an agent work and listen at the same time?**
+**A stage to compare computer-use agents on real-time interactive tasks.**
 
 [![CI](https://github.com/lexmount/livestage-site/actions/workflows/check.yml/badge.svg)](https://github.com/lexmount/livestage-site/actions/workflows/check.yml)
 [![License](https://img.shields.io/badge/code-Apache--2.0-51735b)](LICENSE)
@@ -9,6 +11,8 @@
 LiveStage benchmarks real-time computer-use agents. We test whether they finish tasks, stop when you say “wait” and keep going when you say “mm-hm”.
 
 The [leaderboard](https://livestage.lexmount.io/) compares Skydive and Freefall on browser tasks, macOS apps, remote Ubuntu workflows and voice interactions, and compares Lexmount CUA, openJiuwen, deepseek-harness and NVIDIA NOCA on 49 native MacArena tasks. Glide has results for browser tasks, Game Bench and both interruption tests that score actions. Each study links to reports in English and Chinese. [Earlier diagnostics](https://livestage.lexmount.io/archive) remain available separately.
+
+[Webstone](https://webstone.lexmount.io/) · Find the right tools for your agent to browse the web.
 
 [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](NOTICE) · [Cite LiveStage](https://github.com/lexmount/livestage#cite-livestage)
 
@@ -29,11 +33,15 @@ Open http://127.0.0.1:4173. The static export is in `web/out/`.
 
 ## For agents
 
+[Choose a contribution](CONTRIBUTING.md#choose-a-contribution) · [Same-task recordings](CONTRIBUTING.md#same-task-recordings)
+
 [Run an evaluation](https://github.com/lexmount/livestage) or [prepare a result submission](.agents/skills/submit-livestage-result/SKILL.md). The build checks each evidence file’s SHA-256 against the bilingual report metadata before computing the leaderboard. Each MiniWoB++ task contributes one trial per input mode. Each Cekura clip contributes one event.
 
 ## Frontend
 
-The dashboard, charts and static export use [Webstone Site at 9126055](https://github.com/lexmount/webstone-site/tree/912605545dc742a25a5e6014518655988bf795da). LiveStage supplies its own catalog, result adapters, report links and translations.
+The dashboard and charts started from [Webstone Site](https://github.com/lexmount/webstone-site/tree/912605545dc742a25a5e6014518655988bf795da). LiveStage owns its data, links, filters and pagination.
+
+Edit the Lexmount introduction, product order and publication cards in [Webstone Site’s shared directory](https://github.com/lexmount/webstone-site/tree/main/web/shared). After the change merges, run `npm run sync:ui -- ../webstone-site <merged-commit>` from LiveStage Site. Commit `web/shared` and `webstone-ui.rev` together. CI compares the directory with that revision. Local builds use the checked-in files.
 
 
 ## Cloudflare Pages

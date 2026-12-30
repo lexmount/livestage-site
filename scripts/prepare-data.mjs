@@ -1,3 +1,5 @@
+import {checkBindings} from "./articles.mjs";
+import registry from "../reports/articles.json" with {type:"json"};
 import { execFileSync } from "node:child_process";
 import { studies } from "./studies.mjs";
 import { tagsForMethod } from "../web/lib/method-tags.mjs";
@@ -6,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
-import { isSemanticVersion, versionParts } from "../web/lib/result-version.mjs";
+import { compareVersions, isSemanticVersion, versionParts } from "../web/lib/result-version.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const catalogPath = path.join(root, "benchmarks/catalog.json");
@@ -223,6 +225,19 @@ export async function releaseFingerprint(files, sourceRoot = root) {
 
 import assert from "node:assert/strict";
 
+export function validateReferences(evaluations, files) {
+  for (const [id, sources] of Object.entries(evaluations ?? {})) {
+    const result = files.find(file=>file.report.id===id)?.report;
+    for (const [provider, source] of Object.entries(sources)) {
+      if (!result || result.version !== source.version ||
+          !result.benchmarks.some(b=>b.providers.some(p=>p.id===provider)) ||
+          !Array.isArray(source.links) || !source.links.length ||
+          source.links.some(link=>!publicEvidenceUrl(link.url) || typeof link.label!=="string" || !link.label.trim()))
+        throw new Error(`Invalid method reference: ${id}/${provider}`);
+    }
+  }
+}
+
 export async function loadStudies(directory, catalog, metadata) {
   const outputs = [];
   for (const {id} of catalog.benchmarks) {
@@ -331,12 +346,53 @@ export async function loadStudies(directory, catalog, metadata) {
   return outputs;
 }
 
+function demoTask(bench) {
+  if (bench.demoTaskId !== undefined && (typeof bench.demoTaskId !== "string" ||
+      !bench.demoTaskId.trim() || bench.example)) throw new Error("Invalid or competing demo task for " + bench.id);
+  return bench.example?.taskId ?? bench.demoTaskId;
+}
+
+// Ordinary source links and earlier paired teaching clips never count as a participant's demo.
+export function checkDemos(catalog, files, evaluations) {
+  const missing = [];
+  const latest = new Map();
+  for (const {report} of files) {
+    const [result] = report.benchmarks;
+    const previous = latest.get(result.id);
+    if (!previous || compareVersions(report.version,previous.version)>0) latest.set(result.id,report);
+  }
+  for (const {report} of files) {
+    const [result] = report.benchmarks;
+    const task = demoTask(catalog.benchmarks.find(bench=>bench.id===result.id));
+    const absent = [];
+    for (const {id} of result.providers) {
+      const demos = evaluations?.[report.id]?.[id]?.links.filter(link=>link.demo !== undefined) ?? [];
+      if (!demos.length) {
+        absent.push(id);
+        continue;
+      }
+      const [{url,demo}] = demos;
+      if (demos.length !== 1 || !task || !record(demo) || demo.taskId !== task ||
+          demo.version !== report.version || !["measured","replay"].includes(demo.kind) ||
+          !publicEvidenceUrl(url) || new URL(url).search)
+        throw new Error(`Invalid demo for ${report.id}/${id}. Use task ${task ?? "(none designated)"} and version ${report.version}, or omit the demo.`);
+    }
+    if (task && absent.length && latest.get(result.id) === report)
+      missing.push(`${result.id}/${task}: ${absent.join(", ")}`);
+  }
+  return missing;
+}
+
 export async function prepareData({ write = true } = {}) {
   const catalogBytes = await readFile(catalogPath);
   const catalog = JSON.parse(catalogBytes);
   validateCatalog(catalog);
   const metadata = JSON.parse(await readFile(path.join(root, "reports/metadata.json"), "utf8"));
   const files = await loadStudies(resultRoot, catalog, metadata);
+  checkBindings(registry.articles, files);
+  validateReferences(metadata.evaluations, files);
+  const missing = checkDemos(catalog, files, metadata.evaluations);
+  if (write && missing.length) console.warn("Optional same-task demos missing (refresh on updates):\n" + missing.join("\n"));
   const python = process.env.LIVESTAGE_PYTHON ?? path.resolve(root, "../livestage/.venv/controller/bin/python");
   const sources = studies.filter(s=>files.some(f=>f.report.id===s.source)).map(s=>path.join(resultRoot,s.file));
   if (write) await rm(outputRoot, {recursive:true, force:true});
@@ -396,11 +452,16 @@ export async function prepareData({ write = true } = {}) {
     if (sample) info.sample = { ...sample, url: `/${publicClipPath}/${sample.file}` };
     info.evidenceSha256 = report.source.sha256;
     info.observation = report.observation;
-    info.overview=bench.providers.map(({id,name,counts,scores})=>{
-      if (counts["full-credit"]) return {id,name,mean:scores.overall/100,...counts["full-credit"]};
-      if (!report.performance?.[id]?.times?.silence) return {id,name,...counts.overall};
+    const seenMethods = new Set();
+    info.overview=bench.providers.map(({id,counts,scores})=>{
+      const method = catalog.methods.find(item=>item.providerIds.includes(id));
+      if (!method || seenMethods.has(method.id)) throw new Error(`Invalid overview method: ${bench.id}/${id}`);
+      seenMethods.add(method.id);
+      const identity = {id:method.id,name:method.name,providerId:id};
+      if (counts["full-credit"]) return {...identity,mean:scores.overall/100,...counts["full-credit"]};
+      if (!report.performance?.[id]?.times?.silence) return {...identity,...counts.overall};
       const data=report.performance[id];
-      return {id,name,count:data.overlap && data.within1s !== null ? data.times.silence.n : null,total:data.clips,detected:counts.overall.count};
+      return {...identity,count:data.overlap && data.within1s !== null ? data.times.silence.n : null,total:data.clips,detected:counts.overall.count};
     });
   }
   const release = await releaseFingerprint([files,catalog.benchmarks.map(b=>b.sample)]);
@@ -430,6 +491,11 @@ export async function prepareData({ write = true } = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const summary = await prepareData();
-  console.log(`Prepared ${summary.files} result versions with ${summary.benchmarks} benchmark views.`);
+  if (process.argv[2] === "--demos") {
+    const {benchmarks} = JSON.parse(await readFile(catalogPath, "utf8"));
+    for (const bench of benchmarks) console.log(bench.id, demoTask(bench) ?? "(no designated task)");
+  } else {
+    const summary = await prepareData();
+    console.log(`Prepared ${summary.files} result versions with ${summary.benchmarks} benchmark views.`);
+  }
 }

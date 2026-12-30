@@ -24,25 +24,44 @@ test('Open every study in the selected language', async ({page}, info)=>{
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   const seen = new Set();
   const zh = language==='zh';
-  const cards = page.locator('#reports .article-card');
-  await expect(cards).toHaveCount(2);
+  const cards = page.locator('#blog .article-card');
+  await expect(page.locator('#reports')).toHaveCount(0);
+  await expect(cards).toHaveCount(1);
   const original = cards.first();
   await expect(original).toHaveAttribute('data-report','freefall-vs-skydive');
-  await expect(original.locator('.article-topic')).toHaveText(zh?'正式报告':'Official report');
+  await expect(original.locator('.article-topic')).toHaveText(zh ? '电脑任务 · 浏览器任务 · 打断处理' : 'Computer Tasks · Browser Tasks · Interruption Handling');
   await expect(original.locator('h3 a')).toHaveAttribute('href',zh?'https://yours.lexmount.cn/artifact-site/s/akkNHIVdQZv_':'https://yours.page/s/XEw5CvmHiuOE');
-  await expect(cards.last().locator('h3 a')).toHaveAttribute('href','https://yours.lexmount.cn/artifact-site/s/yIKQMdPi634m');
-  await original.locator('summary').click();
-  await expect(original.locator('.article-tags a').first()).toBeVisible();
+
+  const actions=page.locator('.getting-started article');
+  await expect(actions).toHaveCount(3);
+  await expect(actions.locator(':scope > svg')).toHaveCount(3);
+  for(const group of [actions]){
+    const boxes=await group.evaluateAll(nodes=>nodes.map(node=>{
+      const rect=node.getBoundingClientRect();
+      return {x:rect.left,y:rect.top,right:rect.right,bottom:rect.bottom};
+    }));
+    if(info.project.name.startsWith('phone')){
+      expect(boxes[1].y).toBeGreaterThan(boxes[0].bottom);
+    } else {
+      expect(boxes[1].x).toBeGreaterThan(boxes[0].right);
+      expect(new Set(boxes.map(box=>box.y)).size).toBe(1);
+    }
+  }
+  expect(await original.locator('.article-topic a').evaluateAll(links => links.map(link => link.getAttribute('href'))))
+    .toEqual(['?track=browser', '?track=browser-tasks', '?track=interruption']);
+  for(const tag of await original.locator('.article-tags a').all())await expect(tag).toBeVisible();
   const links = card => card.locator('.article-tags a').evaluateAll(nodes=>nodes.map(link=>link.getAttribute('href')));
   const first = await links(original);
-  const benchmarks = await links(cards.last());
+  const benchmarks = Object.values(metadata.reports).filter(r=>r.version).map(r=>"?benchmark="+r.benchmarkIds[0]);
   expect(first).toHaveLength(5);
-  expect(benchmarks).toHaveLength(7);
-  for (const href of [...benchmarks, '?benchmark=macarena']) {
+  expect(benchmarks).toHaveLength(8);
+  for (const href of benchmarks) {
     await page.goto(new URL(href,page.url()).href);
     const link = page.locator('.detailed-results');
     await expect(link).toBeVisible();
-    await expect(cards).toHaveCount(Number(benchmarks.includes(href))+Number(first.includes(href)));
+    await expect(cards).toHaveCount(Number(first.includes(href)));
+    await expect(page.locator('#reports .article-card').first().locator('.article-tags a').first()).toBeVisible();
+    if(first.includes(href))await expect(page.locator('.evaluation-articles h2')).toHaveText(zh?['博客','评测报告']:['Blog','Reports']);
     const source = (await link.getAttribute('href')).split('/')[2];
     const opened = page.waitForEvent('popup');
     await link.click();
@@ -73,14 +92,14 @@ test('Open every study in the selected language', async ({page}, info)=>{
     await expect(page.locator('tbody tr').first()).toBeAttached();
     // Every report page leads back to the home page in the same language.
     await page.locator('.shell-brand').click();
-    await expect(page.locator('#reports .article-card').first()).toBeVisible();
+    await expect(page.locator('#blog .article-card').first()).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(language==='zh'?'/zh':'/');
     await page.close();
   }
   expect(seen.size).toBe(articles);
   await expect(page.locator('.overview h1')).toHaveText('LiveStage');
   await expect(page.locator('.overview-hero')).not.toContainText('by Lexmount');
-  await expect(page.locator('.overview-hero strong')).toHaveText(language === 'zh' ? '智能体操作电脑时，还听得进你说的话吗？' : 'Can an agent work and listen at the same time?');
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
   await expect(page.locator('.overview-star')).toHaveAttribute('href', 'https://github.com/lexmount/livestage');
   for(const {id,metrics,decimals,expected} of cases){
     await page.goto('/?benchmark='+id);
@@ -129,7 +148,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
 
 test('Inspect a task, statistics, charts and exported results',async({page})=>{
   await page.goto('/');
-  await page.locator('.score-row [data-sample]').first().click();
+  await page.locator('.score-row[data-benchmark=miniwob] [data-sample]').first().click();
   await expect(page.locator('dialog[open]')).toContainText('ascending-numbers');
   await page.keyboard.press('Escape');
   await page.locator('.score-row a[href*="benchmark=miniwob"]').click();
@@ -257,6 +276,7 @@ test('Empty track and benchmark parameters return to the home view',async({page}
 test('Playback coverage and interruption latency stay separate',async({page})=>{
   await page.goto('/?benchmark=full-duplex-audio');
   const panel=page.locator('.timing');
+  await panel.locator(':scope > summary').click();
   await expect(panel).toContainText('291/400 (72.8%)');
   await expect(panel).toContainText('328/400');
   await expect(panel).toContainText('0/400');
@@ -264,7 +284,7 @@ test('Playback coverage and interruption latency stay separate',async({page})=>{
   const latency=page.locator('[data-column="metric:time-silence"]');
   await expect(page.locator('tr[data-provider="skydive"]').locator(latency)).toContainText(/not applicable|不适用/i);
   await expect(page.locator('tr[data-provider="freefall"]').locator(latency)).toContainText('0.62 sP95 1.22 s · n=291');
-  await panel.locator('summary').click();
+  await panel.locator('.speech-check summary').click();
   await expect(panel.locator('details[open]')).toContainText('lighthouse');
   await expect(panel).toContainText('250/400 (62.5%)');
 });
@@ -273,7 +293,9 @@ test('Gemini voice runs show measured usage without OpenAI reference prices',asy
   for(const id of ['full-duplex-bench','cekura','macosworld']){
     await page.goto('/?benchmark='+id);
     const panel=page.locator('.timing');
-    await expect(panel).toBeVisible();
+    await expect(panel.locator('p').first()).toBeHidden();
+    await panel.locator(':scope > summary').click();
+    await expect(panel.locator('p').first()).toBeVisible();
     await expect(panel).not.toContainText('$');
     if(id!=='macosworld') await expect(panel).toContainText(/tool calls|工具调用/);
   }
@@ -285,9 +307,9 @@ test('Overview compares matched outcomes and loads each example only on demand',
   page.on('request',r=>{if(r.url().includes('.mp4')) media.push(r.url())});
   await page.goto('/');
   const chart=page.locator('.score-overview');
-  await expect(chart.locator('.score-group')).toHaveCount(3);
+  await expect(chart.locator('.score-group')).toHaveCount(4);
   await expect(page.locator('.track-overview')).toHaveCount(0);
-  await expect(chart.locator('th[scope=rowgroup] a')).toHaveCount(3);
+  await expect(chart.locator('th[scope=rowgroup] a')).toHaveCount(4);
   for (const row of await chart.locator('.score-row').all()) {
     const cells = row.locator('.score-line');
     const values = (await cells.allTextContents()).map(parseFloat);
@@ -321,7 +343,7 @@ test('Overview compares matched outcomes and loads each example only on demand',
   await expect(chart.locator('[data-benchmark="full-duplex-bench"] .score-line')).toHaveText(['95.4%','22.5%','84.7%',na,na]);
   const audio=chart.locator('[data-benchmark="full-duplex-audio"]');
   await expect(audio.locator('[data-product="skydive"] .score-track')).toHaveCount(0);
-  await expect(audio.locator('[data-product="freefall"]')).toContainText("72.8%");
+  await expect(audio.locator('[data-product="lex-freefall"]')).toContainText("72.8%");
   expect(media).toEqual([]);
   for(const {id} of cases){
     const card=chart.locator('[data-benchmark="'+id+'"]');
@@ -395,7 +417,7 @@ test('Home switches charts without changing scores, samples or missing data',asy
   await expect(silent).toContainText(/voice|发声/i, {useInnerText:true});
   await expect(silent).toContainText('0/400');
   await expect(silent).not.toContainText('%');
-  await expect(audio.locator('[data-product="freefall"]')).toContainText('72.8%');
+  await expect(audio.locator('[data-product="lex-freefall"]')).toContainText('72.8%');
   await expect(overview.locator('.audio-context')).toContainText('Skydive');
   await expect(overview.locator('.audio-context')).toContainText('398');
   await expect(overview.locator('.audio-context')).toContainText('291');
@@ -432,22 +454,20 @@ test('The player uses the clip URL supplied by the catalog',async({page})=>{
 test('Home radar follows introduction, compares shared scores and keeps one video label',async({page},info)=>{
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
-  const overview = page.locator('.overview-hero + .score-overview');
+  const overview = page.locator('.score-overview');
   const radar = overview.locator('.score-radar');
   await expect(radar).toBeVisible();
   await expect(radar.locator('a')).toHaveCount(6);
   await expect(radar.locator('a[href*="full-duplex-audio"]')).toHaveCount(0);
-  for (const product of ['skydive','freefall']) {
+  for (const product of ['skydive','lex-freefall']) {
     const points = radar.locator('[data-series="'+product+'"] circle');
     await expect(points).toHaveCount(6);
-    for (const [i,id] of ['miniwob','macosworld','osworld','game-bench','cekura','full-duplex-bench'].entries()) {
+    for (const [i,id] of ['macosworld','osworld','game-bench','miniwob','cekura','full-duplex-bench'].entries()) {
       const rate = await overview.locator(`[data-benchmark="${id}"] [data-product="${product}"] b`).innerText();
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
-  const hero = page.locator('.brand-note');
-  await expect(hero.locator('b')).toHaveText(['Live','Stage']);
-  await expect(hero.getByText(zh ? /实时操作/ : /act in real time/)).toBeVisible();
+  await expect(page.locator('.overview-hero > div:first-child > p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
   const label = zh ? '视频示例' : 'Video example';
   await expect(overview.locator('[data-sample="example"]')).toHaveText(Array(7).fill(label));
   await radar.locator('a[href*="macosworld"]').click();
@@ -476,8 +496,8 @@ test('Home links directly to the comparison and all described tracks', async ({p
   }
   await page.locator('.overview-primary').click();
   await expect(page.locator('#overview-title')).toBeInViewport();
-  for (const id of ['browser', 'games', 'interruption']) {
-    await page.locator(`.score-group a[href*="track=${id}"]`).click();
+  for (const id of ['browser', 'games', 'browser-tasks', 'interruption']) {
+    await page.locator(`.score-group a[href="?track=${id}"]`).click();
     await expect(page.locator('.track-results')).toBeVisible();
     if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
     await expect(page.locator('.topbar .benchmark-description')).toBeVisible();
@@ -495,9 +515,8 @@ test('Pages focus on the benchmark and link to live evaluation instructions', as
     await expect(page.locator('main h1, .benchmark-heading h1, .overview h1').first()).toBeVisible();
     if (path !== '/') await expect(page.locator('a[href*="browser.lexmount.com"], a[href*="github.com/lexmount/moli"], a[href*="webstone.lexmount.io"]')).toHaveCount(0);
     if (path === '/') {
-      await expect(page.locator('.related-work a')).toHaveText(['Lexmount Browser','Moli','Webstone']);
-      await expect(page.locator('.related-work span')).toHaveText([/cloud|云端/, /fast, precise.*memory|速度快.*操作准.*省内存/, /browser and web tools|浏览器和网页工具/]);
-      await expect(page.locator('.brand-note')).toContainText(/agent apps and infrastructure|智能体应用和基础设施/);
+      await expect(page.locator('.overview-about a b')).toHaveText([/Lexmount$/,'Lexmount Browser','Moli','Yours','Webstone']);
+      await expect(page.locator('.overview-about a')).toHaveText([/Lexmount/, /cloud|云端/i, /browser|浏览器/, /share|分享/i, /browse the web|上网工具/]);
       await expect(page.locator('#run-evaluation a')).toHaveAttribute('href', /#prepare-a-new-live-run$/);
     }
     if (path.includes('benchmark=')) await expect(page.locator('.download-link')).toContainText('JSON');
@@ -520,19 +539,45 @@ test('Shared pages point to the public website and the project citation', async 
   await expect(cite).toHaveAttribute('href', 'https://github.com/lexmount/livestage#cite-livestage');
 });
 
+test('Browser Tasks owns MiniWoB++ and Web Scraping is only a preview',async({page},info)=>{
+  const zh = info.project.metadata.language === 'zh';
+  await page.goto('/');
+  await expect(page.locator('.overview-about a[href="https://webstone.lexmount.io/"]')).toHaveCount(1);
+  const nav = page.locator('.grouped-navigation');
+  if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
+  await expect(nav.locator('h2')).toHaveText(zh ? ['电脑操作','浏览器操作','语音交互'] : ['Computer Use','Browser Use','Voice Interaction']);
+  await expect(nav.locator('a[href*="webstone.lexmount.io"]')).toHaveCount(0);
+  await expect(nav.locator('a[href="?track=interruption"]')).toContainText(zh ? '打断处理' : 'Interruption Handling');
+  const browser = nav.locator('.nav-group').nth(1);
+  await expect(browser.locator('a')).toHaveCount(1);
+  await expect(browser.locator('.nav-upcoming')).toContainText(zh ? '网页数据采集' : 'Web Scraping');
+  await expect(browser.locator('.upcoming-badge')).toHaveText(zh ? '即将上线' : 'Coming soon');
+  await expect(browser.locator('.nav-upcoming :is(a,button)')).toHaveCount(0);
+  await browser.getByRole('link',{name:zh ? /浏览器任务/ : /Browser Tasks/}).click();
+  await expect(page.locator('.benchmark-navigation button')).toHaveText([zh ? '总览' : 'Overview', 'MiniWoB++']);
+  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveAttribute('href', /^\?benchmark=miniwob(&|$)/);
+  await page.locator('.track-results .overview-benchmark-link').click();
+  await expect(page).toHaveURL(/benchmark=miniwob/);
+  await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href','?track=browser-tasks');
+  await page.goto('/?track=browser');
+  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveCount(3);
+  await expect(page.locator('.track-results')).not.toContainText('MiniWoB++');
+});
+
 test('Game Bench follows the same overview, track, scores and export routes', async ({page}, info) => {
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
-  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '8', '7']);
+  await expect(page.locator(".overview-stats dt").nth(2)).toHaveText(zh ? "方法" : "Methods");
+  await expect(page.locator('.overview-stats dd')).toHaveText(['4', '8', '7', '1']);
   const game = page.locator('.score-row[data-benchmark="game-bench"]');
   await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%',/No data|暂无数据/,/No data|暂无数据/]);
   await expect(game.locator('a')).toHaveAttribute('href','?benchmark=game-bench');
   if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
-  const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer use', exact: true});
+  const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer Use', exact: true});
   await expect(group.locator('.nav-track a')).toHaveCount(2);
   await expect(group.locator('a[href="?track=browser"]')).toBeVisible();
   const track = group.locator('a[href="?track=games"]');
-  await expect(track).toContainText(zh ? '玩游戏' : 'Play Games');
+  await expect(track).toContainText(zh ? '游戏操作' : 'Game Playing');
   await track.click();
   await expect(page.locator('.track-results')).toContainText('72.0%');
   await page.locator('.track-results .overview-benchmark-link').click();
@@ -852,44 +897,239 @@ test('MacArena compares four harnesses across five native macOS categories and l
   }
   await expect(page.locator('tr[data-provider="lexmount-cua"] a.provider-link')).toHaveCount(0);
   await expect(page.locator('tr[data-provider="openjiuwen"] a.provider-link')).toHaveAttribute('href', 'https://github.com/openJiuwen-ai/computer-use');
-  await expect(page.locator('.timing')).toContainText('Lexmount CUA $2.56');
+  const notes = page.locator('#results + details.timing');
+  await expect(notes).toBeVisible();
+  await expect(page.locator('.timing + #charts')).toBeVisible();
+  await expect(notes.locator('li')).toHaveCount(4);
+  await expect(notes.locator('li').first()).toBeHidden();
+  await notes.locator('summary').first().click();
+  await expect(notes.getByRole('listitem').filter({hasText:'Lexmount CUA'})).toContainText('$2.56');
+  await expect(notes.getByRole('listitem').filter({hasText:'NVIDIA NOCA'})).toContainText('$2.15');
   await expect(page.locator('.timing')).not.toContainText('Ubuntu');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
-test('Compare a different pair and independently swap table columns', async ({page},info)=>{
+test('Choose up to five table methods, then plot a subset without inventing missing scores', async ({page},info)=>{
   await page.goto('/');
   await expect(page.locator('.overview-star')).toHaveText(info.project.metadata.language==='zh'?'在 GitHub 上加星':'Star on GitHub');
   const chart = page.locator('.overview-chart');
   const header = page.locator('.score-table thead [data-product]');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
-  await chart.getByLabel('Glide').check();
-  await chart.getByLabel('Lex-Freefall').uncheck();
-  await expect(chart.locator('[data-series]')).toHaveCount(2);
+  const series = page.locator('.series-picker');
+  await expect(series.getByRole('checkbox')).toHaveCount(5);
+  await expect(series.locator('input:checked')).toHaveCount(2);
+  await series.getByLabel('Glide').check();
   await expect(chart.locator('[data-series="glide"] circle')).toHaveCount(4);
-  await expect(chart.locator('[data-series="freefall"]')).toHaveCount(0);
-  await expect(header).toHaveCount(5);
+  for (const name of ['Lexmount CUA','openJiuwen']) await series.getByLabel(name).check();
+  await expect(chart.locator('[data-series]')).toHaveCount(5);
+  await expect(chart.locator('[data-series="lexmount-cua"] circle')).toHaveCount(1);
+  await expect(chart.locator('[data-series="openjiuwen"] polygon, [data-series="openjiuwen"] line')).toHaveCount(0);
+  await expect(chart.locator('[data-series="skydive"] line')).toHaveCount(5);
   const picker = page.locator('.column-picker');
   await picker.locator('summary').click();
   await expect(picker.getByRole('checkbox')).toHaveCount(7);
+  await expect(picker.getByLabel('NVIDIA NOCA')).toBeDisabled();
   await picker.getByLabel('Skydive').uncheck();
+  await expect(series.getByLabel('Skydive')).toHaveCount(0);
   await picker.getByLabel('NVIDIA NOCA').check();
-  await picker.getByLabel('deepseek-harness').check();
-  await expect(header).toHaveCount(6);
+  await expect(picker.getByLabel('deepseek-harness')).toBeDisabled();
+  await expect(header).toHaveCount(5);
+  await expect(series.getByLabel('NVIDIA NOCA')).not.toBeChecked();
+  await series.getByLabel('NVIDIA NOCA').check();
+  await expect(chart.locator('[data-series="nvidia-noca"] title')).toContainText('2.0%');
+  await picker.locator('summary').click();
   if (info.project.name.startsWith('phone')) {
     const scroll = page.locator('.score-scroll');
+    await scroll.scrollIntoViewIfNeeded();
     await scroll.evaluate(el => { el.scrollLeft = el.scrollWidth; });
     expect(await scroll.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
     await expect(page.locator('.score-row').first().locator('th')).toBeInViewport();
   }
   await expect(page.locator('.score-row[data-benchmark="macarena"] [data-product="nvidia-noca"]')).toHaveText('2.0%');
-  await expect(chart.locator('[data-series="skydive"]')).toHaveCount(1);
+  await expect(chart.locator('[data-series="skydive"]')).toHaveCount(0);
   await page.locator('.chart-switch button').last().click();
-  await expect(header).toHaveCount(6);
+  await expect(header).toHaveCount(5);
   await expect(page.locator('.score-table [data-product="skydive"]')).toHaveCount(0);
   await page.locator('.chart-switch button').first().click();
   await expect(chart.locator('[data-series="glide"] circle')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.locator('.comparison-reset').click();
+  await expect(series.locator('input:checked')).toHaveCount(2);
+  await expect(chart.locator('[data-series="skydive"] circle')).toHaveCount(6);
+  await page.locator('.score-row[data-benchmark="full-duplex-audio"] .info-trigger').click();
+  await expect(page.getByRole('tooltip')).toContainText(/all clips|全部|所有/);
+});
+
+test('Scoring help survives the scroll that revealed its button and closes when it moves', async ({page})=>{
+  await page.goto('/');
+  await expect(page.locator('.score-row [data-sample]').first()).toBeEnabled();
+  const trigger = page.locator('[data-benchmark="full-duplex-audio"] .info-trigger');
+  await trigger.evaluate(button => {
+    button.scrollIntoView({behavior:'instant',block:'center'});
+    button.click();
+  });
+  // Let the browser deliver the pending scroll before checking visibility.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await page.evaluate(()=>window.scrollBy({top:-80,behavior:'instant'}));
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+});
+
+test("Each benchmark explains the task beside the case count", async ({page}, info) => {
+  await page.goto("/");
+  const zh = info.project.metadata.language === "zh";
+  const rows = page.locator(".score-row th p");
+  await expect(rows.first()).toBeVisible();
+  for (const row of await rows.all()) {
+    await expect(row).toHaveText(zh ? /[一-鿿].+ · \d+ 个用例/ : /[a-z].+ · \d+ cases/);
+  }
+  await expect(page.locator('[data-benchmark="miniwob"].score-row th p')).toHaveText(
+    zh ? "网页表单与点击 · 260 个用例" : "Web forms and clicks · 260 cases"
+  );
+});
+
+
+test('company introduction sits above four responsive product links', async ({page},info)=>{
+  const language=info.project.metadata.language;
+  await page.goto(language==='zh'?'/zh':'/');
+  await expect(page.locator("html")).toHaveAttribute("lang",language);
+  const items=page.locator('.overview-about a');
+  const brand=page.locator('.overview-about h2 a');
+  await expect(brand).toHaveCount(1);
+  const intro=page.locator('.overview-about p');
+  await expect(intro).toHaveText(language==='zh'?/浏览器和电脑.*智能体应用.*基础设施/:/apps that use AI agents.*browsers and computers.*infrastructure/);
+  await expect(brand.locator('img')).toHaveCount(0);
+  await expect(items).toHaveCount(5);
+  await expect(page.locator('.overview-about nav a b')).toHaveText(['Lexmount Browser','Moli','Yours','Webstone']);
+  await expect(page.locator('.overview-about nav a img')).toHaveCount(4);
+  await expect.poll(()=>items.locator('img').evaluateAll(images=>images.every(img=>img.naturalWidth>0))).toBe(true);
+  await expect(brand).toHaveAttribute('href','https://lexmount.com/');
+  await expect(items.filter({hasText:'Yours'})).toHaveAttribute('href','https://yours.lexmount.com/artifact-site');
+  for(const width of [320,390,640,768,1024,1280,1536,1680,1920]){
+    await page.setViewportSize({width,height:920});
+    await expect(brand.locator('b')).toHaveText(language==='zh'?'关于 Lexmount':'About Lexmount');
+    const sizes=await items.locator('img').evaluateAll(images=>images.flatMap(img=>[img.offsetWidth,img.offsetHeight]));
+    expect(new Set(sizes).size,'matching square logos at '+width).toBe(1);
+    const products=await page.locator('.overview-about nav a').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));
+    const title=await brand.boundingBox();
+    const copy=await intro.boundingBox();
+    expect(copy.y).toBeGreaterThanOrEqual(title.y+title.height);
+    if(width>=1280)expect(copy.height).toBeLessThanOrEqual(await intro.evaluate(el=>parseFloat(getComputedStyle(el).lineHeight)+1));
+    expect(Math.min(...products)).toBeGreaterThan(copy.y+copy.height);
+    const rows=new Set(products).size;
+    if(width>=1536)expect(rows).toBe(1);
+    else if(width<=768)expect(rows).toBe(4);
+    else expect(rows).toBe(2);
+    const text=await items.allInnerTexts();
+    expect(text[1]).toMatch(/cloud|云端/i);
+    expect(text[3]).toMatch(/share|分享/i);
+    expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
+    const slogan=language==='zh' ? '为你的智能体找到合适的上网工具。' : 'Find the right tools for your agent to browse the web.';
+    await expect(items.filter({hasText:'Webstone'}).locator('span:visible')).toHaveText(slogan);
+    const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
+      const range=document.createRange();
+      const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
+      if(!copy)return true;
+      range.setStartBefore(node.querySelector('b'));
+      range.setEndAfter(copy);
+      const rect=range.getBoundingClientRect();
+      const bounds=node.closest('nav').getBoundingClientRect();
+      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+        node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
+        rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
+    }).map(node=>node.textContent));
+    expect(broken,'viewport '+width).toEqual([]);
+  }
+});
+
+test('filter benchmark rows and radar axes together without losing method choices',async({page})=>{
+  await page.goto('/');
+  const picker=page.locator('.benchmark-picker');
+  const rows=page.locator('.score-row');
+  const series=page.locator('.series-picker');
+  await series.getByLabel('Glide').check();
+  const original=await rows.evaluateAll(items=>items.map(row=>row.dataset.benchmark));
+  await picker.locator('summary').click();
+  await expect(picker.locator('input:checked')).toHaveCount(Math.min(10,await picker.locator('input').count()));
+  await picker.locator('input[value="game-bench"]').uncheck();
+  await expect(rows.locator('a[href*="game-bench"]')).toHaveCount(0);
+  await expect(page.locator('.score-group')).toHaveCount(3);
+  await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(0);
+  await expect(series.getByLabel('Glide')).toBeChecked();
+  for(const id of original.filter(id=>id!=='game-bench' && id!=='miniwob')){
+    await picker.locator('input[value="'+id+'"]').uncheck();
+  }
+  await expect(picker.locator('input[value="miniwob"]')).toBeDisabled();
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator('.audio-context')).toHaveCount(0);
+  await expect(page.locator('.score-overview .chart-switch button').last()).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.locator('.comparison-reset').click();
+  await expect(rows).toHaveCount(original.length);
+  await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(1);
+  await expect(series.locator('input:checked')).toHaveCount(2);
+});
+
+test('Blog filters reset on track change and reports follow the exact result',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#reports')).toHaveCount(0);
+  const filters=page.locator('.publication-filters');
+  await filters.locator('[data-track="browser"]').click();
+  await filters.locator('[data-benchmark="macarena"]').click();
+  await expect(page.locator('#blog article')).toHaveCount(0);
+  await filters.locator('[data-track="interruption"]').click();
+  await expect(page.locator('#blog article')).toHaveCount(1);
+  await filters.locator('[data-benchmark="cekura"]').press('Enter');
+  await expect(filters.locator('[data-benchmark="cekura"]')).toBeFocused();
+  await expect(page.locator('#blog article')).toHaveCount(1);
+  await page.goto('/?benchmark=game-bench');
+  await expect(page.locator('#blog')).toHaveCount(0);
+  const comparison='https://yours.lexmount.cn/artifact-site/s/yIKQMdPi634m';
+  const evidence='https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P';
+  const shelf=page.locator('#reports');
+  const links=[];
+  do {
+    const cards=shelf.locator('article');
+    await expect(cards.first()).toBeVisible();
+    const tops=await cards.evaluateAll(nodes=>nodes.map(n=>n.offsetTop));
+    expect(new Set(tops).size).toBe(1);
+    links.push(...await cards.locator('h3 a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))));
+    const next=shelf.locator('nav button').last();
+    if(!await next.count()||await next.isDisabled())break;
+    await next.click();
+  }while(links.length<10);
+  expect(links.filter(h=>h===comparison)).toHaveLength(1);
+  expect(links.filter(h=>h===evidence)).toHaveLength(1);
+  expect(links.some(h=>h.includes('/studies/game-bench/'))).toBe(true);
+  for(const id of ['skydive','freefall','glide']){
+    await page.locator('tr[data-provider="'+id+'"] .method-open').click();
+    const dialog=page.locator('dialog[open]');
+    await expect(dialog.locator('.method-reports a[href="'+comparison+'"]')).toHaveCount(id==='glide'?0:1);
+    await expect(dialog.locator('.method-reports a[href="'+evidence+'"]')).toHaveCount(id==='freefall'?0:1);
+    await expect(dialog.locator('.method-reports a[href*="/studies/game-bench/"]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('a different edition of the same result cannot inherit the current report or sources',async({page})=>{
+  await page.route('**/results/dashboard.json*',async route=>{
+    const response=await route.fetch();
+    const data=await response.json();
+    const previous=structuredClone(data.files.find(f=>f.report.id==='game-bench'));
+    previous.report.version='v1.0.0';
+    previous.file='game-bench/game-bench-v1.0.0-report.json';
+    data.files.push(previous);
+    await route.fulfill({response,json:data});
+  });
+  await page.goto('/?benchmark=game-bench&version=v1.0.0');
+  await expect(page.locator('#result-version')).toHaveValue('v1.0.0');
+  await expect(page.locator('.detailed-results,.evaluation-source-label')).toHaveCount(0);
+  await expect(page.locator('#reports')).toHaveCount(0);
+  await page.locator('tr[data-provider="skydive"] .method-open').click();
+  await expect(page.locator('dialog[open] .method-reports')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.locator('#result-version').selectOption('v1.2.0');
+  await expect(page.locator('#reports article').first()).toBeVisible();
 });
 
 test('New comparison limits and typed results stay separate from historical scores', async ({page}, info)=>{

@@ -23,7 +23,7 @@ export default function MethodSelector({providers,hidden,onChange,t,coverage,pro
     {showSearch && <label className="method-search">{t(products?'Find a product':'Find a method')}<input value={query} onChange={event=>setQuery(event.currentTarget.value)} type="search"/></label>}
     {providers.length > 2 && <div className="method-selection-actions"><button onClick={()=>onChange(hidden.filter(id=>!providers.some(provider=>provider.id===id)))}>{t('Select all')}</button><button onClick={()=>onChange([...new Set([...hidden,...providers.map(provider=>provider.id)])])}>{t('Clear')}</button></div>}
     <div className="radar-legend" role="group" aria-label={t(products?'Products to compare':'Methods to compare')}>
-      {matches.map(provider=><label key={provider.id} style={{color:colorMap?.[provider.id]??methodColor(providers.findIndex(item=>item.id===provider.id),provider.id)}}>
+      {matches.map(provider=><label key={provider.id} data-method={provider.id} style={{color:colorMap?.[provider.id]??methodColor(providers.findIndex(item=>item.id===provider.id),provider.id)}}>
         <input type="checkbox" checked={!hidden.includes(provider.id)} onChange={event=>onChange(event.currentTarget.checked?hidden.filter(id=>id!==provider.id):[...hidden,provider.id])}/>
         <span>{displayName(provider)}<MethodTags tags={provider.tags} t={t}/>{coverage?.[provider.id]&&<small> · {coverage[provider.id]}</small>}</span>
       </label>)}

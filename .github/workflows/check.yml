@@ -18,6 +18,17 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+      - name: Verify shared components against Webstone Site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(cat webstone-ui.rev)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          expected=$(gh api "repos/lexmount/webstone-site/contents/web?ref=$revision" --jq '.[] | select(.name=="shared" and .type=="dir") | .sha')
+          if [[ "$(git rev-parse HEAD:web/shared)" != "$expected" ]]; then
+            echo "::error::Shared UI differs from Webstone Site. Run npm run sync:ui with the merged revision."
+            exit 1
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22

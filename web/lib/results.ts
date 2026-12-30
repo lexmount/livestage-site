@@ -9,6 +9,7 @@ export type Category = CategoryDefinition & { total: number };
 export type MethodTag = keyof typeof methodTags;
 export type Provider = {
   settings?: {source?: string; rows: Record<"en" | "zh", [string, string, string]>[]};
+  methodId?: string;
   tags?: MethodTag[];
   id: string; name: string; description: string; mode: string;
   scores: Record<string, number | null>; passed: number | null;
@@ -27,6 +28,7 @@ export type Definition = {
 export type BenchmarkExample = { recording?: { provider: string; reportUrl: string; file: string; sha256: string }; taskId: string; sourceUrl: string; referenceUrl?: string; input: string; steps: string[]; outputLabel: string; output: string; check: string };
 export type Observation = Record<"en"|"zh", string[]>;
 export type BenchmarkInfo = {
+  demoTaskId?: string;
   observation?: Observation;
   criterion?: Record<"en"|"zh", string>;
   recordings?: { url: string; count: number };
@@ -34,10 +36,10 @@ export type BenchmarkInfo = {
   sample?: { task:string; url:string; kind:"paired"; bytes:number; silent?:boolean; note?:Record<"en"|"zh", string>;
     en:[string,string,string]; zh:[string,string,string] };
   axisLabel?: string;
-  overviewLabel?: string;
+  overviewLabel?: Record<"en"|"zh", string>;
   evidenceSha256?: string;
   pending?: string[];
-  overview?: {id:string; name:string; count:number|null; total:number; mean?:number; detected?:number}[];
+  overview?: {providerId:string; id:string; name:string; count:number|null; total:number; mean?:number; detected?:number}[];
   id: string; trackId: string; name: string; datasetName: string; description: string;
   datasetUrl: string; reportUrl: string; providerLabel: string;
   searchGroup?: "scenarios" | "facts"; outputLayer?: "L1" | "L2" | "L3";
@@ -120,7 +122,7 @@ export function resolveBenchmark(catalog: Catalog, result: BenchmarkResult, perf
       const method = catalog.methods.find(item => item.providerIds.includes(provider.id));
       const record = performance?.[provider.id as keyof Performance];
       const times = Object.fromEntries(timing.map(({id})=>[id,timingValue(record,id)?.medianMs ?? null]));
-      return {...provider, scores:{...provider.scores,...times}, tags: tagsForMethod(provider.mode, method?.tags)};
+      return {...provider, methodId:method?.id, scores:{...provider.scores,...times}, tags: tagsForMethod(provider.mode, method?.tags)};
     }),
     providerCount: result.providers.length,
   };

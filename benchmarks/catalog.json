@@ -102,13 +102,25 @@
   "navigationGroups": [
     {
       "id": "browser",
-      "name": "Computer use",
-      "description": "Browser, Mac and Ubuntu",
+      "name": "Computer Use",
+      "description": "Mac and Ubuntu",
       "upcoming": []
     },
     {
+      "id": "browser-use",
+      "name": "Browser Use",
+      "description": "Browser tasks and web scraping",
+      "upcoming": [
+        {
+          "id": "web-scraping",
+          "name": "Web Scraping",
+          "description": "Extract data"
+        }
+      ]
+    },
+    {
       "id": "interruption",
-      "name": "Voice interaction",
+      "name": "Voice Interaction",
       "description": "When to stop or continue",
       "upcoming": []
     }
@@ -116,21 +128,28 @@
   "tracks": [
     {
       "id": "browser",
-      "name": "Computer tasks",
-      "description": "Browser, Mac and Ubuntu",
+      "name": "Computer Tasks",
+      "description": "Mac and Ubuntu",
       "groupId": "browser",
       "overview": {}
     },
     {
       "id": "games",
-      "name": "Play Games",
+      "name": "Game Playing",
       "description": "50 timed browser games",
       "groupId": "browser",
       "overview": {}
     },
     {
+      "id": "browser-tasks",
+      "name": "Browser Tasks",
+      "description": "Web forms and clicks",
+      "groupId": "browser-use",
+      "overview": {}
+    },
+    {
       "id": "interruption",
-      "name": "Interruptions",
+      "name": "Interruption Handling",
       "description": "When to stop or continue",
       "groupId": "interruption",
       "overview": {}
@@ -139,9 +158,9 @@
   "benchmarks": [
     {
       "id": "miniwob",
-      "overviewLabel": "Pass rate · typed and spoken",
+      "overviewLabel": {"en": "Web forms and clicks", "zh": "网页表单与点击"},
       "name": "MiniWoB++",
-      "trackId": "browser",
+      "trackId": "browser-tasks",
       "datasetName": "miniwob-plusplus",
       "description": "Follow typed and spoken instructions on web tasks",
       "datasetUrl": "https://github.com/Farama-Foundation/miniwob-plusplus",
@@ -212,7 +231,7 @@
     },
     {
       "id": "cekura",
-      "overviewLabel": "Responses to caller cues",
+      "overviewLabel": {"en": "Caller interruptions", "zh": "识别来电者打断"},
       "name": "Cekura",
       "trackId": "interruption",
       "datasetName": "turn-taking-bench",
@@ -289,8 +308,9 @@
     },
     {
       "id": "full-duplex-bench",
+      "demoTaskId": "user_interruption-1",
       "axisLabel": "FDB · Actions",
-      "overviewLabel": "Interruptions and backchannels",
+      "overviewLabel": {"en": "Clicks on interruption", "zh": "打断时切换点击目标"},
       "name": "Full-Duplex-Bench · Actions",
       "trackId": "interruption",
       "description": "Compare 400 interruptions and 98 acknowledgements using recorded clicks.",
@@ -351,7 +371,8 @@
     },
     {
       "id": "macosworld",
-      "overviewLabel": "Pass rate on 217 Mac tasks",
+      "demoTaskId": "259bcb80-aa2b-8291-1d11-6ff4ae36f8cb",
+      "overviewLabel": {"en": "Mac app tasks", "zh": "Mac 应用操作"},
       "name": "macOSWorld",
       "trackId": "browser",
       "description": "Complete tasks in real Mac apps. This covers 217 of 231 tasks. The other 14 use iMovie or Maps and need a cloud Mac.",
@@ -484,7 +505,8 @@
     },
     {
       "id": "macarena",
-      "overviewLabel": "Pass rate on 49 Mac tasks",
+      "demoTaskId": "e889968b-c6a6-4d45-a5de-3cd4285dcac1",
+      "overviewLabel": {"en": "Native Mac workflows", "zh": "Mac 原生应用流程"},
       "name": "MacArena",
       "trackId": "browser",
       "description": "Complete 49 native macOS tasks across productivity, system apps, developer tools, system settings and file management under a controlled model and turn budget.",
@@ -581,7 +603,8 @@
     },
     {
       "id": "full-duplex-audio",
-      "overviewLabel": "Verified stops",
+      "demoTaskId": "user_interruption/1",
+      "overviewLabel": {"en": "Stop speaking on cue", "zh": "被打断时停说"},
       "name": "Full-Duplex-Bench · Audio",
       "trackId": "interruption",
       "description": "Cut in while the agent is speaking and check whether it stops. The table shows how often we heard the agent speak. The stop counts are under the timings below.",
@@ -650,7 +673,8 @@
     },
     {
       "id": "game-bench",
-      "overviewLabel": "Pass rate",
+      "demoTaskId": "14",
+      "overviewLabel": {"en": "Timed games", "zh": "限时游戏"},
       "name": "Game Bench",
       "trackId": "games",
       "datasetName": "ALJn_HAWlm4P",
@@ -760,7 +784,8 @@
     },
     {
       "id": "osworld",
-      "overviewLabel": "Mean score · 108 Ubuntu tasks",
+      "demoTaskId": "044",
+      "overviewLabel": {"en": "Ubuntu desktop tasks", "zh": "Ubuntu 桌面操作"},
       "name": "OSWorld v2.1",
       "trackId": "browser",
       "datasetName": "osworld_v2_tasks",
@@ -820,10 +845,15 @@
       "FDB · Actions": "FDB · 操作",
       "Pass rates on shared tasks": "共同任务通过率",
       "The radar compares pass rates on shared tasks. The table shows verified speech stops separately.": "雷达图比较双方都有成绩的任务通过率，表格另列停声率。",
-      "Computer use": "电脑操作",
-      "Voice interaction": "语音交互",
-      "Browser tasks": "浏览器任务",
-      "Interruptions": "语音与操作打断",
+      "Computer Use": "电脑操作",
+      "Browser Use": "浏览器操作",
+      "Browser tasks and web scraping": "浏览器任务与网页数据采集",
+      "Web forms and clicks": "网页表单与点击",
+      "Web Scraping": "网页数据采集",
+      "Extract data": "提取网页字段",
+      "Voice Interaction": "语音交互",
+      "Browser Tasks": "浏览器任务",
+      "Interruption Handling": "打断处理",
       "Full-Duplex-Bench · Actions": "Full-Duplex-Bench · 操作",
       "Full credit": "满分率",
       "Typed": "文字",
@@ -837,7 +867,7 @@
       "Compare responses to 39 cut-ins and 45 acknowledgements across three caller voices.": "用三种声音测试 39 次打断和 45 次简短回应，比较各产品能否适时停下或继续。",
       "Stop clicking when interrupted and keep clicking through brief acknowledgements.": "听到打断时停止点击，听到简短附和时继续点击。",
       "Paired evaluation pending.": "双产品评测尚未完成。",
-      "Computer tasks": "电脑任务",
+      "Computer Tasks": "电脑任务",
       "Compare browser tasks and navigation on a remote Mac.": "对比浏览器操作与远程 Mac 导航表现。",
       "When should a computer agent stop clicking? · Full-Duplex-Bench": "电脑智能体何时应该停止点击？ · Full-Duplex-Bench",
       "Compare 400 interruptions and 98 acknowledgements using recorded clicks.": "用点击记录对比 400 次插话和 98 次简短附和。",
@@ -869,7 +899,7 @@
       "Planning": "规划决策",
       "Aim and Touch": "精准手感",
       "Game points (100 max)": "游戏得分（满分 100）",
-      "Play Games": "玩游戏",
+      "Game Playing": "游戏操作",
       "Skydive, Freefall and Glide on 50 timed browser games": "Skydive、Freefall 与 Glide 挑战 50 款限时网页游戏",
       "One published run per product, seed 1. Skydive and Freefall used the Chinese page. Glide used the English page.": "每款产品取一次公开成绩，局面编号均为 1。Skydive 和 Freefall 使用中文页面，Glide 使用英文页面。",
       "Clear each game before time runs out": "在规定时间内通关",
@@ -877,7 +907,7 @@
       "Quality score (% of maximum)": "得分占满分的比例",
       "Source-reported protocols": "原站实测",
       "Only products with scores for all selected benchmarks appear.": "仅展示所有所选项目都有成绩的产品。",
-      "Browser, Mac and Ubuntu": "浏览器、Mac 与 Ubuntu",
+      "Mac and Ubuntu": "Mac 与 Ubuntu",
       "Mean score": "平均得分",
       "Complete Ubuntu tasks using desktop apps and websites. Partial credit counts toward the mean.": "在 Ubuntu 上操作应用和网站。每题按完成程度评分，均分计入部分得分。",
       "Mean score · 108 Ubuntu tasks": "108 道 Ubuntu 任务的平均得分",

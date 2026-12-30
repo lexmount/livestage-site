@@ -5,9 +5,9 @@ import type { Language } from "../lib/i18n";
 import { localizedReport } from "../lib/overview";
 
 import { useState } from 'react';
-import { ArrowUpRight, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { rankableMetric, bestValueLabel, canonicalVersion, formatMetric, type Catalog, type Snapshot } from '../lib/results';
-import { comparisonAxes, chartable, coverage, orderComparison, trackComparison, type Choices, type ComparisonRow } from '../lib/track-comparison';
+import { comparisonAxes, chartable, coverage, orderComparison, trackComparison, type ComparisonRow } from '../lib/track-comparison';
 import { benchmarkHref } from '../lib/overview';
 import {TimingSummary} from './timing';
 import Insights from './insights';
@@ -22,8 +22,8 @@ import ResultsTable, {type TableColumn} from './results-table';
 type Props = {language:Language; catalog:Catalog; snapshots:Snapshot[]; trackId:string; layer:string; t:(text:string)=>string;};
 
 export default function TrackResults({language,catalog,snapshots,trackId,layer,t}:Props) {
-  const [choices,setChoices]=useState<Choices>({});
-  const comparison = trackComparison(catalog,snapshots,trackId,layer,choices);
+
+  const comparison = trackComparison(catalog,snapshots,trackId,layer);
   const [sort,setSort] = useState<{id:string;direction:'asc'|'desc'}|null>(null);
   const [completeOnly,setCompleteOnly] = useState(false);
   const [selected,setSelected] = useState<string|null>(null);
@@ -51,12 +51,11 @@ export default function TrackResults({language,catalog,snapshots,trackId,layer,t
         const cell=row.results[col.info.id],value=cell?.provider.scores[col.metric.id];
         if(typeof value!=='number')return '—';
         const name=cell.provider.name;
-        const fallback=name===row.name?t('Default'):name;
+
         const config=methodCaption(cell.provider,row.name,trackId,t);
         return <>
           <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMetric(value,col.metric.unit,col.metric.decimals)}`}>{formatMetric(value,col.metric.unit,col.metric.decimals)}</a>
-          {cell.variants.length>1?<button className="config-choice" aria-haspopup="dialog" onClick={()=>setSelected(row.id)} aria-label={`${row.name} · ${t(col.info.name)} · ${t('Configuration')} · ${name}`}><SlidersHorizontal size={12}/>{config || fallback} ({cell.variants.length})</button>
-            :config&&<small className="measured-configuration">{config}</small>}
+          {config&&<small className="measured-configuration">{config}</small>}
           <TimingSummary data={col.snapshot?.performance} product={cell.provider.id} t={t}/>
           <EvaluationOrigin resultId={col.snapshot?.id} providerId={cell.provider.id} t={t}/>
         </>;
@@ -81,6 +80,6 @@ export default function TrackResults({language,catalog,snapshots,trackId,layer,t
       ? <Insights benchmark={{...profile,providers,providerCount:providers.length}} overview chartAxes={comparisonAxes(profile,chartColumns,rows)} colors={colors} t={t}/>
       : <p id="charts" role="status">{t('No products have results for every benchmark.')}</p>)}
     {product&&<ProductDetails language={language} row={product} catalog={catalog} t={t} onClose={()=>setSelected(null)}
-      onChoose={(benchmark,provider)=>setChoices(previous=>({...previous,[benchmark]:{...previous[benchmark],[product.id]:provider}}))}/>}
+    />}
   </>;
 }

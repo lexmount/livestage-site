@@ -55,3 +55,4 @@ web/lib/release.generated.ts
 
 # Browser regression artifacts
 /test-results/
+/.checks/

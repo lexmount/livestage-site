@@ -38,10 +38,21 @@ export function ScoreRadar({axes, products, colors, t}: {
       </g>;
     })}
     {products.map(product => {
-      const lengths = axes.map(bench => radius * rate(bench,product)!);
+      const lengths = axes.map(bench => {
+        const value = rate(bench, product);
+        return value === null ? null : radius * value;
+      });
+      const complete = lengths.every(value => value !== null);
       return <g key={product} data-series={product} style={{color:colors[product]}}>
-        <polygon points={polygon(lengths)} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="2.5" />
+        {complete && <polygon points={polygon(lengths)} fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="2.5" />}
+        {!complete && lengths.map((distance,i) => {
+          const next = lengths[(i+1) % lengths.length];
+          if (distance === null || next === null) return null;
+          const a = point(i,distance), b = point(i+1,next);
+          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="currentColor" strokeWidth="2.5" />;
+        })}
         {lengths.map((distance,i) => {
+          if (distance === null) return null;
           const {x,y} = point(i,distance);
           return <circle key={axes[i].id} cx={x} cy={y} r="4.5" stroke="white" strokeWidth="1.5" fill="currentColor">
             <title>{[t(axes[i].name), axes[i].overview?.find(row => row.id === product)?.name, (distance * 100 / radius).toFixed(1) + "%"].join(" · ")}</title>

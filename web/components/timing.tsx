@@ -37,8 +37,10 @@ export default function Timing({data,language,observation,names}:{observation?:O
   const key=times.session ? "session" : Object.keys(times)[0];
   if (!key) return null;
   const priced=Object.entries(data).filter(([,rec])=>typeof rec?.costUsd==="number" && Number.isFinite(rec.costUsd));
-  return <section className="timing" aria-labelledby="timing-title">
-    <h2 id="timing-title">{zh?"计时与费用说明":"How to read the timings and costs"}</h2>
+  return <details className="timing">
+    <summary>{priced.length || freefall?.inputAudioReferenceUsd !== undefined
+      ? (zh ? "计时与费用" : "Timing and costs")
+      : (zh ? "计时说明" : "Timing notes")}</summary>
     {freefall?.clips && typeof freefall.within1s==="number" && typeof freefall.overlap==="number" && freefall.times?.silence &&
       <p><strong>Freefall</strong>{freefall.detected !== undefined && (zh ? ` · 检出声音 ${freefall.detected}/${freefall.clips}` : ` · Audio detected ${freefall.detected}/${freefall.clips}`)} · {zh?"有效停声":"Matched stops"} {share(freefall.times.silence.n,freefall.clips)} · {zh?"一秒内停声":"Within 1 second"} {share(freefall.within1s,freefall.clips)} · {zh?"确认声音重叠":"Verified overlaps"} {freefall.overlap}/{freefall.clips}</p>}
     {data.skydive?.detected===0 && <p>Skydive · {zh?"未检出语音，停声延迟不适用":"No voice detected. Stop latency does not apply."} (0/{data.skydive.clips})</p>}
@@ -50,14 +52,16 @@ export default function Timing({data,language,observation,names}:{observation?:O
     {observation && <EvidenceNote lines={observation[language]} />}
     {freefall?.usage?.audio_s!==undefined && freefall.usage.frames!==undefined && freefall.usage.tools!==undefined &&
       <p>Freefall · {freefall.usage.audio_s} {zh?"秒输入音频":"s of input audio"} · {freefall.usage.frames} {zh?"帧":"frames"} · {freefall.usage.tools} {zh?"次工具调用":"tool calls"}</p>}
-    {priced.length > 0 ? (
-      <p>{zh ? "各系统完整会话累计标准挂牌 Token 费用（闲时为 5 折）：" : "Cumulative standard list token cost across all graded tasks (off-peak is 50%): "}
-        {priced.map(([id, rec]) => `${names?.[id] ?? id} $${rec.costUsd!.toFixed(2)}${rec.usage?.turns !== undefined && rec.usage?.tools !== undefined ? (zh ? `（${rec.usage.turns} 回合 / ${rec.usage.tools} 次调用）` : ` (${rec.usage.turns} turns / ${rec.usage.tools} tool calls)`) : ""}`).join(" · ")}.</p>
-    ) : (
-      <p>{zh?"各产品都没有逐题账单或完整计费明细，无法核算实际费用。":"No product recorded an itemized bill or a complete billable token breakdown. Cost is unknown."}</p>
-    )}
+    {priced.length > 0 && <>
+      <p>{zh ? "所有计分任务的 Token 总费用按标准价格计算，低峰时段半价。" : "Token totals cover all graded tasks at standard rates. Off-peak rates are half price."}</p>
+      <ul>{priced.map(([id, rec]) => <li key={id}>
+        <strong>{names?.[id] ?? id}</strong> ${rec.costUsd!.toFixed(2)}
+        {rec.usage?.turns !== undefined && rec.usage?.tools !== undefined &&
+          <span> · {rec.usage.turns} {zh ? "回合" : "turns"} · {rec.usage.tools} {zh ? "次工具调用" : "tool calls"}</span>}
+      </li>)}</ul>
+    </>}
     {freefall?.inputAudioReferenceUsd!==undefined && <p>≈ ${freefall.inputAudioReferenceUsd.toFixed(2)} · {zh?"仅估算 Freefall 输入音频。每秒按 10 个 token、每百万 token 32 美元计一次，未考虑静音过滤、上下文复用、图像、文字和输出。":"Freefall input audio alone, priced once at 10 tokens/s and $32 per million tokens. Excludes silence filtering, context reuse, images, text and output."} <a href="https://developers.openai.com/api/docs/models/gpt-realtime-2.1">GPT-Realtime-2.1</a> · <a href="https://developers.openai.com/api/docs/guides/voice-latency-cost?voice-api=realtime">{zh?"音频计量":"Audio tokens"}</a></p>}
-  </section>;
+  </details>;
 }
 
 export function TimingSummary({data,product,t,median=true}:{data?:Performance;product:string;t:(key:string)=>string;median?:boolean}) {

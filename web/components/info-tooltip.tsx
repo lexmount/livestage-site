@@ -10,7 +10,7 @@ export default function InfoTooltip({ label, description, detailsLabel = "detail
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focusSources = useRef(false);
-  const [position, setPosition] = useState<{ left: number; top: number; width: number; maxHeight: number; above: boolean } | null>(null);
+  const [position, setPosition] = useState<{ anchor: DOMRect; left: number; top: number; width: number; maxHeight: number; above: boolean } | null>(null);
 
   function show() {
     clearTimeout(timer.current);
@@ -19,7 +19,7 @@ export default function InfoTooltip({ label, description, detailsLabel = "detail
     const below = window.innerHeight - rect.bottom;
     const above = below < rect.top;
     const maxHeight = Math.max(0, Math.max(below, rect.top) - 20);
-    setPosition({ maxHeight, width, left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: above ? rect.top - 8 : rect.bottom + 8, above });
+    setPosition({ anchor: rect, maxHeight, width, left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: above ? rect.top - 8 : rect.bottom + 8, above });
   }
 
   function hideSoon() {
@@ -35,6 +35,11 @@ export default function InfoTooltip({ label, description, detailsLabel = "detail
     if (focusSources.current) { panel.current?.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true }); focusSources.current = false; }
     const hide = (event?: Event) => {
       if (event?.target instanceof Node && panel.current?.contains(event.target)) return;
+      // A scroll completed before activation can dispatch its event after the click.
+      if (event?.type === "scroll") {
+        const rect = button.current?.getBoundingClientRect();
+        if (rect?.x === position.anchor.x && rect.y === position.anchor.y) return;
+      }
       clearTimeout(timer.current);
       if (panel.current?.contains(document.activeElement)) button.current?.focus({ preventScroll: true });
       setPosition(null);
