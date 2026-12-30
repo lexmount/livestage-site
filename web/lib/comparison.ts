@@ -36,3 +36,14 @@ export function radarAxes(benchmarks: BenchmarkInfo[], series: string[]) {
   const available = scored.filter(b => series.some(id => rate(b,id) !== null));
   return {axes:available.length >= 3 ? available : scored, partial:true};
 }
+
+export const benchmarkLimit = 10;
+
+export function defaultBenchmarks(ids:string[]) {
+  return ids.slice(0,benchmarkLimit);
+}
+
+export function toggleBenchmark(selected:string[], id:string) {
+  if (selected.includes(id)) return selected.length > 1 ? selected.filter(key=>key!==id) : selected;
+  return selected.length < benchmarkLimit ? [...selected,id] : selected;
+}

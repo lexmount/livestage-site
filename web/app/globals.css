@@ -798,7 +798,7 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 .article-card h3 a:hover { text-decoration-color:currentColor; }
 .article-card p { margin:4px 0 0; color:#51665b; font-size:13px; line-height:1.65; }
 .article-date { color:#5f6e65; font-size:12px; }
-.article-links summary,.column-picker summary { cursor:pointer; color:#22654f; font-weight:600; font-size:13px; padding:8px 0; }
+.article-links summary,.comparison-tools > details summary { cursor:pointer; color:#22654f; font-weight:600; font-size:13px; padding:8px 0; }
 .article-related { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding-top:12px; border-top:1px solid #e2eae4; font-size:12px; }
 .article-related > span, .article-related-label { color:#5b6c61; font-size:12px; }
 .article-related-label { flex-basis:100%; }
@@ -822,8 +822,19 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 .score-overview > p { color:#56655c; font-size:13px; line-height:1.5; margin:6px 0 0; }
 .comparison-table,.overview-chart { min-width:0; margin-top:14px; }
 .comparison-tools { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 18px; margin:14px 0 0; padding:10px 0; border-block:1px solid #d6e2da; font-size:13px; }
-.column-picker summary { padding:7px 10px; background:#e7f3ec; border-radius:6px; width:fit-content; }
-.column-picker[open] { flex-basis:100%; }
+.comparison-tools > details summary { padding:7px 10px; background:#e7f3ec; border-radius:6px; width:fit-content; }
+.comparison-tools > details[open] { flex-basis:100%; min-width:0; }
+.benchmark-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:4px 18px; }
+.benchmark-options .comparison-options { display:grid; gap:0; align-content:start; }
+.benchmark-options legend { font-weight:600; }
+.benchmark-options label { min-height:34px; }
+.benchmark-options label:hover { background:#edf6f0; border-radius:5px; }
+.benchmark-picker small { color:#52675c; font-size:13px; }
+@media(max-width:720px) {
+  .comparison-tools { column-gap:8px; }
+  .comparison-tools > details summary { padding:9px 6px; }
+  .benchmark-options .comparison-options { display:flex; }
+}
 .comparison-options,.series-picker { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; min-width:0; }
 .comparison-options legend { padding:10px 0 4px; color:#52675c; }
 .comparison-tools label { display:inline-flex; align-items:center; gap:6px; padding:6px 4px; cursor:pointer; overflow-wrap:anywhere; }

@@ -949,3 +949,31 @@ test('each homepage introduction fits one line without clipping', async ({page},
     expect(broken,'viewport '+width).toEqual([]);
   }
 });
+
+test('filter benchmark rows and radar axes together without losing method choices',async({page})=>{
+  await page.goto('/');
+  const picker=page.locator('.benchmark-picker');
+  const rows=page.locator('.score-row');
+  const series=page.locator('.series-picker');
+  await series.getByLabel('Glide').check();
+  const original=await rows.evaluateAll(items=>items.map(row=>row.dataset.benchmark));
+  await picker.locator('summary').click();
+  await expect(picker.locator('input:checked')).toHaveCount(Math.min(10,await picker.locator('input').count()));
+  await picker.locator('input[value="game-bench"]').uncheck();
+  await expect(rows.locator('a[href*="game-bench"]')).toHaveCount(0);
+  await expect(page.locator('.score-group')).toHaveCount(2);
+  await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(0);
+  await expect(series.getByLabel('Glide')).toBeChecked();
+  for(const id of original.filter(id=>id!=='game-bench' && id!=='miniwob')){
+    await picker.locator('input[value="'+id+'"]').uncheck();
+  }
+  await expect(picker.locator('input[value="miniwob"]')).toBeDisabled();
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator('.audio-context')).toHaveCount(0);
+  await expect(page.locator('.score-overview .chart-switch button').last()).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.locator('.comparison-reset').click();
+  await expect(rows).toHaveCount(original.length);
+  await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(1);
+  await expect(series.locator('input:checked')).toHaveCount(2);
+});

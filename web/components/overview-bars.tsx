@@ -6,7 +6,7 @@ import type { Language } from "../lib/i18n";
 import type { BenchmarkInfo, Catalog } from "../lib/results";
 import { benchmarkHref, trackHref, trackOverview } from "../lib/overview";
 import { ScoreRadar } from "./score-radar";
-import { comparison, rate, radarAxes } from "../lib/comparison";
+import { benchmarkLimit, comparison, defaultBenchmarks, rate, radarAxes, toggleBenchmark } from "../lib/comparison";
 import { methodColor } from "./method-selector";
 import ChartSwitch, { type ChartView } from "./chart-switch";
 import EvidenceNote from "./evidence-note";
@@ -64,9 +64,15 @@ export function OverviewBars({
   const zh = language === "zh";
   const [showTimes,setShowTimes] = useState(false);
   const times = new Map(snapshots.flatMap(s=>s.benchmarks.map(b=>[b.id,s.performance] as const)));
-  const groups = trackOverview(catalog);
+  const tracks = trackOverview(catalog).filter(track=>track.benchmarks.length);
+  const all = tracks.flatMap(track=>track.benchmarks);
+  const first = defaultBenchmarks(all.map(bench=>bench.id));
+  const [selected,setSelected] = useState(first);
+  const groups = tracks.map(track=>({
+    ...track, benchmarks:track.benchmarks.filter(bench=>selected.includes(bench.id)),
+  })).filter(track=>track.benchmarks.length);
   const benchmarks = groups.flatMap(group => group.benchmarks);
-  const {ranked, columns:defaults, initial} = comparison(benchmarks);
+  const {ranked, columns:defaults, initial} = comparison(all);
   const colors = Object.fromEntries(ranked.map(({id}, i) => [id, methodColor(i,id)]));
   const [series, setSeries] = useState(initial);
   const [columns, setColumns] = useState(defaults);
@@ -105,8 +111,28 @@ export function OverviewBars({
         ? "用时取中位数，单位为秒。各项目的计时起点不同，有的还包含提前停下的任务，所以用时短不一定代表更快。"
         : "Times are medians in seconds. Benchmarks start the clock at different points, and some include runs that stopped early, so a shorter time doesn’t always mean a faster agent."}</p>}
       <div className="comparison-tools">
-        <details className="column-picker">
-          <summary>{zh?"选择表格中的方法":"Choose methods"} · {columns.length}/5</summary>
+        <details className="benchmark-picker" name="overview-filter">
+          <summary>{zh?"评测项目":"Benchmarks"} · {selected.length}/{Math.min(all.length,benchmarkLimit)}</summary>
+          <div className="benchmark-options">
+            {tracks.map(track=><fieldset className="comparison-options" key={track.id}>
+              <legend>{t(track.name)}</legend>
+              {track.benchmarks.map(bench=>{
+                const checked = selected.includes(bench.id);
+                return <label key={bench.id}>
+                  <input type="checkbox" value={bench.id} checked={checked}
+                    disabled={checked ? selected.length===1 : selected.length>=benchmarkLimit}
+                    onChange={()=>setSelected(current=>toggleBenchmark(current,bench.id))}/>
+                  {t(bench.name)}
+                </label>;
+              })}
+            </fieldset>)}
+          </div>
+          {all.length>benchmarkLimit && <small>{zh
+            ? `最多选 ${benchmarkLimit} 项，取消一项即可换选。`
+            : `Choose up to ${benchmarkLimit} benchmarks. Deselect one to swap it.`}</small>}
+        </details>
+        <details className="column-picker" name="overview-filter">
+          <summary>{zh?"表格方法":"Methods"} · {columns.length}/5</summary>
           <fieldset className="comparison-options">
             <legend>{zh?"最多选 5 个。取消一个即可换选。":"Choose up to 5. Deselect one to swap it."}</legend>
             {ranked.map(({id,name}) => <label key={id}>
@@ -123,7 +149,7 @@ export function OverviewBars({
               onChange={e=>setSeries(e.target.checked ? [...series,id] : series.filter(key=>key!==id))} />{name}
           </label>)}
         </fieldset>}
-        <button className="comparison-reset" onClick={()=>{setColumns(defaults); setSeries(initial)}}>{zh?"重置":"Reset"}</button>
+        <button className="comparison-reset" onClick={()=>{setSelected(first); setColumns(defaults); setSeries(initial)}}>{zh?"重置":"Reset"}</button>
       </div>
       <div className={radar ? "overview-radar" : undefined}>
         {radar && <div className="overview-chart">
