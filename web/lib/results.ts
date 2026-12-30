@@ -27,6 +27,7 @@ export type Definition = {
 export type BenchmarkExample = { recording?: { provider: string; reportUrl: string; file: string; sha256: string }; taskId: string; sourceUrl: string; referenceUrl?: string; input: string; steps: string[]; outputLabel: string; output: string; check: string };
 export type Observation = Record<"en"|"zh", string[]>;
 export type BenchmarkInfo = {
+  demoTaskId?: string;
   observation?: Observation;
   criterion?: Record<"en"|"zh", string>;
   recordings?: { url: string; count: number };

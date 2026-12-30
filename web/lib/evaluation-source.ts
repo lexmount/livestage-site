@@ -4,7 +4,7 @@ export type EvaluationSource = {
   version: string;
   publisher: string;
   origin: 'author' | 'blog' | 'paper' | 'repository' | 'model-card' | 'archive';
-  links: {label: string; url: string}[];
+  links: {label: string; url: string; demo?: {taskId:string; version:string; kind:"measured"|"replay"}}[];
 };
 const evaluations = metadata.evaluations as Record<string, Record<string, EvaluationSource>>;
 export function evaluationSource(resultId: string | undefined, providerId: string) {

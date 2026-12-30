@@ -287,6 +287,7 @@
     },
     {
       "id": "full-duplex-bench",
+      "demoTaskId": "user_interruption-1",
       "axisLabel": "FDB · Actions",
       "overviewLabel": {"en": "Clicks on interruption", "zh": "打断时切换点击目标"},
       "name": "Full-Duplex-Bench · Actions",
@@ -349,6 +350,7 @@
     },
     {
       "id": "macosworld",
+      "demoTaskId": "259bcb80-aa2b-8291-1d11-6ff4ae36f8cb",
       "overviewLabel": {"en": "Mac app tasks", "zh": "Mac 应用操作"},
       "name": "macOSWorld",
       "trackId": "browser",
@@ -482,6 +484,7 @@
     },
     {
       "id": "macarena",
+      "demoTaskId": "e889968b-c6a6-4d45-a5de-3cd4285dcac1",
       "overviewLabel": {"en": "Native Mac workflows", "zh": "Mac 原生应用流程"},
       "name": "MacArena",
       "trackId": "browser",
@@ -579,6 +582,7 @@
     },
     {
       "id": "full-duplex-audio",
+      "demoTaskId": "user_interruption/1",
       "overviewLabel": {"en": "Stop speaking on cue", "zh": "被打断时停说"},
       "name": "Full-Duplex-Bench · Audio",
       "trackId": "interruption",
@@ -648,6 +652,7 @@
     },
     {
       "id": "game-bench",
+      "demoTaskId": "14",
       "overviewLabel": {"en": "Timed games", "zh": "限时游戏"},
       "name": "Game Bench",
       "trackId": "games",
@@ -758,6 +763,7 @@
     },
     {
       "id": "osworld",
+      "demoTaskId": "044",
       "overviewLabel": {"en": "Ubuntu desktop tasks", "zh": "Ubuntu 桌面操作"},
       "name": "OSWorld v2.1",
       "trackId": "browser",

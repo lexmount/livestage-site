@@ -17,7 +17,7 @@ import {chartable, comparisonColumns} from "../lib/track-comparison";
 import TrackResults from "./track-results";
 import MethodDetails from "./method-details";
 import MethodCell from "./method-label";
-import { EvaluationOrigin } from "./evaluation-source";
+import { DemoLinks, EvaluationOrigin } from "./evaluation-source";
 import ResultsTable, {type TableColumn} from "./results-table";
 import ReleaseCheck from "./release-check";
 import Analytics from "./analytics";
@@ -550,6 +550,9 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
               {hasChart && <a href="#charts">{t("Charts")}<ArrowDown size={13} aria-hidden="true" /></a>}
               {articles.length>0 && (benchmark || overviewTrack) && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
             </div>}
+            {benchmark && snapshot && details && (details.example || details.demoTaskId) &&
+              <DemoLinks result={snapshot} providers={benchmark.providers} zh={language==="zh"}
+                task={details.example?.taskId ?? details.demoTaskId!} />}
 
           </div>
         </div>

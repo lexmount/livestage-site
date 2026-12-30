@@ -31,6 +31,8 @@ Open http://127.0.0.1:4173. The static export is in `web/out/`.
 
 ## For agents
 
+[Choose a contribution](CONTRIBUTING.md#choose-a-contribution) · [Same-task recordings](CONTRIBUTING.md#same-task-recordings)
+
 [Run an evaluation](https://github.com/lexmount/livestage) or [prepare a result submission](.agents/skills/submit-livestage-result/SKILL.md). The build checks each evidence file’s SHA-256 against the bilingual report metadata before computing the leaderboard. Each MiniWoB++ task contributes one trial per input mode. Each Cekura clip contributes one event.
 
 ## Frontend
