@@ -106,7 +106,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
         <div><dt>{t("Blogs")}</dt><dd>{blogs.length}</dd></div>
       </dl>
       <AboutLexmount language={language} sibling={{ name: "Webstone", logo: "/brand/webstone.png", href: "https://webstone.lexmount.io/",
-              description: t("Which browsers and web tools fit your agent?"), compact: t("Pick web tools for your agent") }} />
+              description: t("Find the right tools for your agent to browse the web.") }} />
     </section>
     <section className="getting-started" aria-label={t("Get started")}>
       <article id="run-evaluation" className="getting-started-card">

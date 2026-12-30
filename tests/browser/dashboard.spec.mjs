@@ -516,7 +516,7 @@ test('Pages focus on the benchmark and link to live evaluation instructions', as
     if (path !== '/') await expect(page.locator('a[href*="browser.lexmount.com"], a[href*="github.com/lexmount/moli"], a[href*="webstone.lexmount.io"]')).toHaveCount(0);
     if (path === '/') {
       await expect(page.locator('.overview-about a b')).toHaveText([/Lexmount$/,'Lexmount Browser','Moli','Yours','Webstone']);
-      await expect(page.locator('.overview-about a')).toHaveText([/Lexmount/, /cloud|云端/i, /browser|浏览器/, /share|分享/i, /web tools|网页工具/]);
+      await expect(page.locator('.overview-about a')).toHaveText([/Lexmount/, /cloud|云端/i, /browser|浏览器/, /share|分享/i, /browse the web|上网工具/]);
       await expect(page.locator('#run-evaluation a')).toHaveAttribute('href', /#prepare-a-new-live-run$/);
     }
     if (path.includes('benchmark=')) await expect(page.locator('.download-link')).toContainText('JSON');
@@ -999,9 +999,8 @@ test('company introduction sits above four responsive product links', async ({pa
     expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[3]).toMatch(/share|分享/i);
     expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
-    expect(text[4]).toMatch(language==='zh' ? /智能体/ : /your agent/);
-    expect(text[4]).toMatch(/web tools|网页工具/);
-    if(width>=1920)expect(text[4]).toMatch(/browsers and web tools|浏览器和网页工具/);
+    const slogan=language==='zh' ? '为你的智能体找到合适的上网工具。' : 'Find the right tools for your agent to browse the web.';
+    await expect(items.filter({hasText:'Webstone'}).locator('span:visible')).toHaveText(slogan);
     const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
@@ -1010,7 +1009,8 @@ test('company introduction sits above four responsive product links', async ({pa
       range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
       const bounds=node.closest('nav').getBoundingClientRect();
-      return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
+      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+        node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));
     expect(broken,'viewport '+width).toEqual([]);
