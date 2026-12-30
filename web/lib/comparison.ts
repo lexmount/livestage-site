@@ -19,11 +19,20 @@ export function comparison(benchmarks: BenchmarkInfo[]) {
     const mean = axes.reduce((sum, bench) => sum + rate(bench, id)!, 0) / (axes.length || 1);
     return { id, name, coverage: axes.length, mean };
   }).sort((a,b) => b.coverage - a.coverage || b.mean - a.mean);
-  const eligible = ranked.filter(row => row.coverage >= 3);
+  const columns = ranked.slice(0, 5).map(row => row.id);
+  const eligible = ranked.slice(0, 5).filter(row => row.coverage >= 3);
   // Prefer the highest-ranked pair with enough common scores to draw a polygon.
   for (const [i, first] of eligible.entries()) {
     const second = eligible.slice(i+1).find(other => sharedAxes(benchmarks, [first.id, other.id]).length >= 3);
-    if (second) return { ranked, eligible, initial: [first.id, second.id] };
+    if (second) return { ranked, columns, initial: [first.id, second.id] };
   }
-  return { ranked, eligible, initial: eligible.slice(0,1).map(row => row.id) };
+  return { ranked, columns, initial: columns.slice(0,2) };
+}
+
+export function radarAxes(benchmarks: BenchmarkInfo[], series: string[]) {
+  const common = sharedAxes(benchmarks, series);
+  if (common.length >= 3) return {axes:common, partial:false};
+  const scored = benchmarks.filter(b => !b.overview?.some(r => r.detected !== undefined));
+  const available = scored.filter(b => series.some(id => rate(b,id) !== null));
+  return {axes:available.length >= 3 ? available : scored, partial:true};
 }

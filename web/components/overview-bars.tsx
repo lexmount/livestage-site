@@ -6,12 +6,13 @@ import type { Language } from "../lib/i18n";
 import type { BenchmarkInfo, Catalog } from "../lib/results";
 import { benchmarkHref, trackHref, trackOverview } from "../lib/overview";
 import { ScoreRadar } from "./score-radar";
-import { comparison, rate, sharedAxes } from "../lib/comparison";
+import { comparison, rate, radarAxes } from "../lib/comparison";
 import { methodColor } from "./method-selector";
 import ChartSwitch, { type ChartView } from "./chart-switch";
 import EvidenceNote from "./evidence-note";
 import {TimingSummary} from "./timing";
 import type {ReportReference} from "../lib/overview";
+import InfoTooltip from "./info-tooltip";
 import ExampleDialog from "./example-dialog";
 
 type Local = { language: Language; t: (text: string) => string };
@@ -65,25 +66,28 @@ export function OverviewBars({
   const times = new Map(snapshots.flatMap(s=>s.benchmarks.map(b=>[b.id,s.performance] as const)));
   const groups = trackOverview(catalog);
   const benchmarks = groups.flatMap(group => group.benchmarks);
-  const {ranked, eligible, initial} = comparison(benchmarks);
+  const {ranked, columns:defaults, initial} = comparison(benchmarks);
   const colors = Object.fromEntries(ranked.map(({id}, i) => [id, methodColor(i,id)]));
   const [series, setSeries] = useState(initial);
-  const [columns, setColumns] = useState(() => ranked.slice(0,5).map(row => row.id));
+  const [columns, setColumns] = useState(defaults);
   const products = new Map(ranked.filter(row => columns.includes(row.id)).map(row => [row.id, row.name]));
-  function choices(items: typeof ranked, selected: string[], change: (ids:string[])=>void) {
-    return items.map(({id,name}) => <label key={id} style={{color: colors[id]}}>
-      <input type="checkbox" checked={selected.includes(id)} disabled={selected.length===1 && selected.includes(id)}
-        onChange={e => change(e.target.checked ? [...selected,id] : selected.filter(key=>key!==id))} />
-      {name}
-    </label>);
+  function toggleColumn(id:string) {
+    if (columns.includes(id)) {
+      const remaining = columns.filter(key => key !== id);
+      const kept = series.filter(key => key !== id);
+      setColumns(remaining);
+      setSeries(kept.length ? kept : remaining.slice(0,1));
+    } else if (columns.length < 5) {
+      setColumns([...columns,id]);
+    }
   }
   const audioStudy = benchmarks.find(b => b.overview?.some(row => row.detected !== undefined));
   const playback = audioStudy?.overview;
   const freefall = playback?.find(row => row.id === "freefall");
   const silent = playback?.filter(row => row.detected === 0) ?? [];
-  const axes = sharedAxes(benchmarks, series);
+  const {axes,partial} = radarAxes(benchmarks, series);
   const [view, setView] = useState<ChartView>("radar");
-  const canRadar = eligible.length > 0;
+  const canRadar = axes.length >= 3;
   const radar = canRadar && view === "radar";
   return (
     <section className="score-overview" aria-labelledby="overview-title">
@@ -100,26 +104,35 @@ export function OverviewBars({
       {showTimes && <p role="note">{zh
         ? "用时取中位数，单位为秒。各项目的计时起点不同，有的还包含提前停下的任务，所以用时短不一定代表更快。"
         : "Times are medians in seconds. Benchmarks start the clock at different points, and some include runs that stopped early, so a shorter time doesn’t always mean a faster agent."}</p>}
+      <div className="comparison-tools">
+        <details className="column-picker">
+          <summary>{zh?"选择表格中的方法":"Choose methods"} · {columns.length}/5</summary>
+          <fieldset className="comparison-options">
+            <legend>{zh?"最多选 5 个。取消一个即可换选。":"Choose up to 5. Deselect one to swap it."}</legend>
+            {ranked.map(({id,name}) => <label key={id}>
+              <input type="checkbox" checked={columns.includes(id)} disabled={columns.includes(id) ? columns.length===1 : columns.length===5}
+                onChange={()=>toggleColumn(id)} />{name}
+            </label>)}
+          </fieldset>
+        </details>
+        {radar && <fieldset className="series-picker">
+          <legend className="sr-only">{zh?"雷达图方法":"Radar methods"}</legend>
+          <span>{zh?"雷达图":"On radar"}</span>
+          {Array.from(products, ([id,name]) => <label key={id} style={{color:colors[id]}}>
+            <input type="checkbox" checked={series.includes(id)} disabled={series.length===1 && series.includes(id)}
+              onChange={e=>setSeries(e.target.checked ? [...series,id] : series.filter(key=>key!==id))} />{name}
+          </label>)}
+        </fieldset>}
+        <button className="comparison-reset" onClick={()=>{setColumns(defaults); setSeries(initial)}}>{zh?"重置":"Reset"}</button>
+      </div>
       <div className={radar ? "overview-radar" : undefined}>
         {radar && <div className="overview-chart">
-          <fieldset className="comparison-options">
-            <legend className="sr-only">{zh?"雷达图产品":"Radar products"}</legend>
-            {choices(eligible, series, setSeries)}
-          </fieldset>
-          {axes.length >= 3 && <ScoreRadar axes={axes} products={series} colors={colors} t={t} />}
-          <p role="status">{axes.length < 3
-            ? (zh?"共同项目不足三项，请调整选择。":"Choose products with at least three shared scores.")
-            : (zh ? `共同项目 ${axes.length} 项。至少有三项成绩才能入图，停声测试除外。`
-              : `${axes.length} shared benchmarks. Products need at least three scores, excluding speech stops.`)}</p>
+          <ScoreRadar axes={axes} products={series} colors={colors} t={t} />
+          <p role="status">{partial
+            ? (zh?"只连接相邻的实测成绩，缺测处留空。":"Lines connect adjacent scores. Gaps mean no data.")
+            : (zh ? `共同项目 ${axes.length} 项，不含停声测试。` : `${axes.length} shared benchmarks, excluding speech stops.`)}</p>
         </div>}
         <div className="comparison-table">
-          <details className="column-picker">
-            <summary>{zh?`选择表格列（${columns.length}/${ranked.length}）`:`Table columns (${columns.length}/${ranked.length})`}</summary>
-            <fieldset className="comparison-options">
-              <legend className="sr-only">{zh?"表格产品":"Table products"}</legend>
-              {choices(ranked, columns, setColumns)}
-            </fieldset>
-          </details>
           <div className="score-scroll" role="region" aria-labelledby="overview-title" tabIndex={0}>
         <table className="score-table" aria-labelledby="overview-title">
           <thead>
@@ -139,9 +152,10 @@ export function OverviewBars({
               {group.benchmarks.map(bench => (
                 <tr className="score-row" key={bench.id} data-benchmark={bench.id}>
                   <th scope="row">
-                    <a href={benchmarkHref(bench.id)} title={bench.criterion?.[language]}>
+                    <a href={benchmarkHref(bench.id)}>
                       {t(bench.name).replace(/\s*·\s*\d+\/\d+$/, "")} <ArrowRight size={14} aria-hidden="true" />
                     </a>
+                    {bench.criterion && <InfoTooltip label={t(bench.name)} description={bench.criterion[language]} detailsLabel={t("details")} />}
                     <p>{bench.overview?.[0]?.total && <span className="case-count">{zh ? `${bench.overview[0].total} 个用例` : `${bench.overview[0].total} cases`}</span>}</p>
                   </th>
                   {Array.from(products.keys(), id => {
@@ -160,7 +174,7 @@ export function OverviewBars({
                             {zh ? "不适用" : <><span className="stop-label">Not applicable</span><abbr className="stop-short" title="Not applicable">N/A</abbr></>}
                             <small>{zh ? "发声" : "Voice"} {result.detected}/{result.total}</small>
                           </> : audio && result?.detected !== undefined ? (zh ? "插话时无重叠" : "No overlap")
-                            : (zh ? "暂无数据" : "No data")}</span>
+                            : <><span aria-hidden="true">—</span><span className="sr-only">{zh ? "暂无数据" : "No data"}</span></>}</span>
                         ) : (
                           <>
                             <b>{pct.toFixed(1)}%</b>
@@ -182,6 +196,7 @@ export function OverviewBars({
           </div>
         </div>
       </div>
+      <div className="overview-notes">
       {silent.filter(row=>columns.includes(row.id)).map(row => <details key={row.id} className="speech-check audio-context">
         <summary>{zh ? `为什么停声评测不适用于 ${row.name}？` : `Why is the speech stop test not applicable to ${row.name}?`}</summary>
         <p>{zh
@@ -192,6 +207,7 @@ export function OverviewBars({
           : `We detected Freefall audio in ${freefall.detected} clips. The stop rate above counts ${freefall.count} verified stops across all ${freefall.total} clips.`}</p>}
       </details>)}
       {benchmarks.map(bench => bench.observation && <EvidenceNote key={bench.id} lines={bench.observation[language]} />)}
+      </div>
     </section>
   );
 }

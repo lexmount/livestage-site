@@ -432,7 +432,7 @@ test('The player uses the clip URL supplied by the catalog',async({page})=>{
 test('Home radar follows introduction, compares shared scores and keeps one video label',async({page},info)=>{
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
-  const overview = page.locator('.overview-hero + .score-overview');
+  const overview = page.locator('.score-overview');
   const radar = overview.locator('.score-radar');
   await expect(radar).toBeVisible();
   await expect(radar.locator('a')).toHaveCount(6);
@@ -445,6 +445,7 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
+  await page.locator('.about-stage summary').click();
   const hero = page.locator('.brand-note');
   await expect(hero.locator('b')).toHaveText(['Live','Stage']);
   await expect(hero.getByText(zh ? /实时操作/ : /act in real time/)).toBeVisible();
@@ -832,37 +833,53 @@ test('MacArena compares four harnesses across five native macOS categories and l
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
-test('Compare a different pair and independently swap table columns', async ({page},info)=>{
+test('Choose up to five table methods, then plot a subset without inventing missing scores', async ({page},info)=>{
   await page.goto('/');
   await expect(page.locator('.overview-star')).toHaveText(info.project.metadata.language==='zh'?'在 GitHub 上加星':'Star on GitHub');
   const chart = page.locator('.overview-chart');
   const header = page.locator('.score-table thead [data-product]');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
-  await chart.getByLabel('Glide').check();
-  await chart.getByLabel('Freefall').uncheck();
-  await expect(chart.locator('[data-series]')).toHaveCount(2);
+  const series = page.locator('.series-picker');
+  await expect(series.getByRole('checkbox')).toHaveCount(5);
+  await expect(series.locator('input:checked')).toHaveCount(2);
+  await series.getByLabel('Glide').check();
   await expect(chart.locator('[data-series="glide"] circle')).toHaveCount(4);
-  await expect(chart.locator('[data-series="freefall"]')).toHaveCount(0);
-  await expect(header).toHaveCount(5);
+  for (const name of ['Lexmount CUA','openJiuwen']) await series.getByLabel(name).check();
+  await expect(chart.locator('[data-series]')).toHaveCount(5);
+  await expect(chart.locator('[data-series="lexmount-cua"] circle')).toHaveCount(1);
+  await expect(chart.locator('[data-series="openjiuwen"] polygon, [data-series="openjiuwen"] line')).toHaveCount(0);
+  await expect(chart.locator('[data-series="skydive"] line')).toHaveCount(5);
   const picker = page.locator('.column-picker');
   await picker.locator('summary').click();
   await expect(picker.getByRole('checkbox')).toHaveCount(7);
+  await expect(picker.getByLabel('NVIDIA NOCA')).toBeDisabled();
   await picker.getByLabel('Skydive').uncheck();
+  await expect(series.getByLabel('Skydive')).toHaveCount(0);
   await picker.getByLabel('NVIDIA NOCA').check();
-  await picker.getByLabel('deepseek-harness').check();
-  await expect(header).toHaveCount(6);
+  await expect(picker.getByLabel('deepseek-harness')).toBeDisabled();
+  await expect(header).toHaveCount(5);
+  await expect(series.getByLabel('NVIDIA NOCA')).not.toBeChecked();
+  await series.getByLabel('NVIDIA NOCA').check();
+  await expect(chart.locator('[data-series="nvidia-noca"] title')).toContainText('2.0%');
+  await picker.locator('summary').click();
   if (info.project.name.startsWith('phone')) {
     const scroll = page.locator('.score-scroll');
+    await scroll.scrollIntoViewIfNeeded();
     await scroll.evaluate(el => { el.scrollLeft = el.scrollWidth; });
     expect(await scroll.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
     await expect(page.locator('.score-row').first().locator('th')).toBeInViewport();
   }
   await expect(page.locator('.score-row[data-benchmark="macarena"] [data-product="nvidia-noca"]')).toHaveText('2.0%');
-  await expect(chart.locator('[data-series="skydive"]')).toHaveCount(1);
+  await expect(chart.locator('[data-series="skydive"]')).toHaveCount(0);
   await page.locator('.chart-switch button').last().click();
-  await expect(header).toHaveCount(6);
+  await expect(header).toHaveCount(5);
   await expect(page.locator('.score-table [data-product="skydive"]')).toHaveCount(0);
   await page.locator('.chart-switch button').first().click();
   await expect(chart.locator('[data-series="glide"] circle')).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.locator('.comparison-reset').click();
+  await expect(series.locator('input:checked')).toHaveCount(2);
+  await expect(chart.locator('[data-series="skydive"] circle')).toHaveCount(6);
+  await page.locator('.score-row[data-benchmark="full-duplex-audio"] .info-trigger').click();
+  await expect(page.getByRole('tooltip')).toContainText(/all clips|全部|所有/);
 });

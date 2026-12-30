@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Star, ArrowRight, ArrowUpRight, BookOpenText, Bot, Clipboard, Database, FileJson2, Gamepad2, Globe2, MousePointerClick } from "lucide-react";
+import { useRef, useState } from "react";
+import { Star, ArrowRight, ArrowUpRight, Bot, Clipboard, Gamepad2, Globe2, MousePointerClick } from "lucide-react";
 import { reportCards, trackHref, benchmarkHref, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import { OverviewBars } from "./overview-bars";
 import type { Language } from "../lib/i18n";
@@ -11,36 +11,21 @@ import type { Catalog } from "../lib/results";
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
 export const TRACK_ICONS: Record<string, typeof Globe2> = { browser: MousePointerClick, games: Gamepad2, interruption: Bot };
 
-// Same card grid as the reports on Webstone: two rows a page, with aligned titles, dates and tags.
 export function EvaluationReports({reports,t,language="en"}:Pick<Props,"language"|"t"> & {reports:ReturnType<typeof reportCards>}) {
-  const [page, setPage] = useState(0);
-  const grid = useRef<HTMLDivElement>(null);
-  const [columns, setColumns] = useState(3);
-  useEffect(() => {
-    const node = grid.current;
-    if (!node) return;
-    const measure = () => setColumns(Math.max(1, window.getComputedStyle(node).gridTemplateColumns.split(" ").filter(Boolean).length));
-    measure();
-    const observer = new window.ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-  const pageCount = Math.ceil(reports.length / (columns * 2));
-  const selectedPage = Math.min(page, pageCount - 1);
-  const visible = reports.slice(selectedPage * columns * 2, (selectedPage + 1) * columns * 2);
-  const rows = [visible.slice(0,columns), visible.slice(columns)].filter(row=>row.length);
   return <section className="evaluation-articles" id="reports" aria-labelledby="reports-heading">
     <h2 id="reports-heading">{t("Reports")}</h2>
-    <div className="article-grid" ref={grid} data-single={reports.length===1 || undefined}>
-      {rows.map(row=><div key={row[0].id} className="article-row">{row.map(report=>{
-        const Icon = report.tracks.length>1 ? BookOpenText : TRACK_ICONS[report.tracks[0].id] ?? BookOpenText;
+    <div className="article-grid">
+      {reports.map(report=>{
         // The last word stays with the arrow, so the arrow never wraps onto a line of its own.
         const end = report.title.match(/(?:[!-~]+|.)$/u)?.[0] ?? "";
         return <article key={report.id} className="article-card" data-report={report.id}>
-          <div className="article-topic"><Icon size={18} aria-hidden="true"/><span>{report.official ? (language==="zh"?"正式报告":"Official report") : report.tracks.map(track=>t(track.name)).join(" · ")}</span></div>
+          <div className="article-date"><time dateTime={report.date}>{report.date}</time>
+            {report.official && <span className="article-topic">{language==="zh"?"正式报告":"Official report"}</span>}
+          </div>
+          <div>
           <h3><a href={report.href} hrefLang={language} target="_blank" rel="noreferrer">{report.title.slice(0,report.title.length-end.length)}<span className="article-title-end">{end}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true"/></span><span className="sr-only"> ({t("opens in a new tab")})</span></a></h3>
           <p>{report.summary}</p>
-          <div className="article-date">{t("Published")} <time dateTime={report.date}>{report.date}</time></div>
+          </div>
           <details className="article-links">
             <summary>{language==="zh"?`相关评测（${report.benchmarks.length}）`:`Benchmarks (${report.benchmarks.length})`}</summary>
           <div className="article-related"><span>{t("Track")}</span>{report.tracks.map(track=><a key={track.id} href={track.overview ? trackHref(track.id) : benchmarkHref(report.benchmarks.find(bench=>bench.trackId===track.id)!.id)}>{t(track.name)} <ArrowRight size={12} aria-hidden="true"/></a>)}</div>
@@ -50,13 +35,8 @@ export function EvaluationReports({reports,t,language="en"}:Pick<Props,"language
           </div>
           </details>
         </article>;
-      })}</div>)}
+      })}
     </div>
-    {pageCount>1 && <nav className="report-pagination" aria-label={t("Report pages")}>
-      <button disabled={selectedPage===0} onClick={()=>setPage(selectedPage-1)}>{t("Previous")}</button>
-      <span role="status">{selectedPage+1} / {pageCount}</span>
-      <button disabled={selectedPage+1===pageCount} onClick={()=>setPage(selectedPage+1)}>{t("Next")}</button>
-    </nav>}
   </section>;
 }
 
@@ -81,29 +61,8 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
         <div><dt>{t("Benchmarks")}</dt><dd>{count}</dd></div>
         <div><dt>{language==="zh"?"产品":"Products"}</dt><dd>{new Set(catalog.benchmarks.flatMap(b=>b.overview?.map(r=>r.id)??[])).size}</dd></div>
       </dl>
-    </section>
-    <OverviewBars snapshots={snapshots} catalog={catalog} t={t} language={language}/>
-    <EvaluationReports reports={reportCards(catalog, language)} t={t} language={language} />
-    <section className="getting-started" aria-label={t("Get started")}>
-      <article id="run-evaluation" className="getting-started-card">
-        <Bot size={23} aria-hidden="true" />
-        <h2>{t("Run an evaluation")}</h2>
-        <p>{t("Choose benchmarks, run tools and score results with LiveStage.")}</p>
-        <div className="getting-started-actions"><AgentPrompt id="evaluation-prompt" prompt={evaluationPrompt} t={t} /><a href={EVALUATION_URL} target="_blank" rel="noreferrer">livestage <ArrowUpRight size={14} aria-hidden="true" /></a></div>
-      </article>
-      <article id="submit-results" className="getting-started-card">
-        <FileJson2 size={23} aria-hidden="true" />
-        <h2>{t("Submit results")}</h2>
-        <p>{t("Send measured results and public evidence to the leaderboard.")}</p>
-        <div className="getting-started-actions"><AgentPrompt id="submission-prompt" prompt={submissionPrompt} t={t} /><a href={SUBMISSION_URL} target="_blank" rel="noreferrer">livestage-site <ArrowUpRight size={14} aria-hidden="true" /></a></div>
-      </article>
-      <article className="getting-started-card">
-        <Database size={23} aria-hidden="true" />
-        <h2>{t("Get datasets")}</h2>
-        <p>{t("Download the original tasks and verify the audio files.")}</p>
-        <div className="getting-started-actions"><a className="dataset-action" href={DATASETS_URL} target="_blank" rel="noreferrer">{t("Get instructions")} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
-      </article>
-    </section>
+      <details className="about-stage">
+        <summary>{language==="zh"?"关于 LiveStage 和 Lexmount":"About LiveStage and Lexmount"}</summary>
       <div className="brand-note">
         <section>
           <h2>{t("About the name")}</h2>
@@ -124,6 +83,27 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
           </div>)}
         </nav>
       </div>
+      </details>
+    </section>
+    <section className="getting-started" aria-label={t("Get started")}>
+      <article id="run-evaluation" className="getting-started-card">
+        <h2>{t("Run an evaluation")}</h2>
+        <p>{t("Choose benchmarks, run tools and score results with LiveStage.")}</p>
+        <div className="getting-started-actions"><AgentPrompt id="evaluation-prompt" prompt={evaluationPrompt} t={t} /><a href={EVALUATION_URL} target="_blank" rel="noreferrer">livestage <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      </article>
+      <article id="submit-results" className="getting-started-card">
+        <h2>{t("Submit results")}</h2>
+        <p>{t("Send measured results and public evidence to the leaderboard.")}</p>
+        <div className="getting-started-actions"><AgentPrompt id="submission-prompt" prompt={submissionPrompt} t={t} /><a href={SUBMISSION_URL} target="_blank" rel="noreferrer">livestage-site <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      </article>
+      <article className="getting-started-card">
+        <h2>{t("Get datasets")}</h2>
+        <p>{t("Download the original tasks and verify the audio files.")}</p>
+        <div className="getting-started-actions"><a className="dataset-action" href={DATASETS_URL} target="_blank" rel="noreferrer">{t("Get instructions")} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+      </article>
+    </section>
+    <OverviewBars snapshots={snapshots} catalog={catalog} t={t} language={language}/>
+    <EvaluationReports reports={reportCards(catalog, language)} t={t} language={language} />
   </div>;
 }
 
