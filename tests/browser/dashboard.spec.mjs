@@ -102,7 +102,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
   expect(seen.size).toBe(articles);
   await expect(page.locator('.overview h1')).toHaveText('LiveStage');
   await expect(page.locator('.overview-hero')).not.toContainText('by Lexmount');
-  await expect(page.locator('.overview-hero p')).toHaveText(language === 'zh' ? '找到适合你的实时电脑操作智能体。' : 'Find the right real-time computer-use agent.');
+  await expect(page.locator('.overview-hero p')).toHaveText(language === 'zh' ? '让电脑操作智能体在实时交互任务中同台竞技。' : 'A stage to compare computer-use agents on real-time interactive tasks.');
   await expect(page.locator('.overview-star')).toHaveAttribute('href', 'https://github.com/lexmount/livestage');
   for(const {id,metrics,decimals,expected} of cases){
     await page.goto('/?benchmark='+id);
@@ -151,7 +151,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
 
 test('Inspect a task, statistics, charts and exported results',async({page})=>{
   await page.goto('/');
-  await page.locator('.score-row [data-sample]').first().click();
+  await page.locator('.score-row[data-benchmark=miniwob] [data-sample]').first().click();
   await expect(page.locator('dialog[open]')).toContainText('ascending-numbers');
   await page.keyboard.press('Escape');
   await page.locator('.score-row a[href*="benchmark=miniwob"]').click();
@@ -310,9 +310,9 @@ test('Overview compares matched outcomes and loads each example only on demand',
   page.on('request',r=>{if(r.url().includes('.mp4')) media.push(r.url())});
   await page.goto('/');
   const chart=page.locator('.score-overview');
-  await expect(chart.locator('.score-group')).toHaveCount(3);
+  await expect(chart.locator('.score-group')).toHaveCount(4);
   await expect(page.locator('.track-overview')).toHaveCount(0);
-  await expect(chart.locator('th[scope=rowgroup] a')).toHaveCount(3);
+  await expect(chart.locator('th[scope=rowgroup] a')).toHaveCount(4);
   for (const row of await chart.locator('.score-row').all()) {
     const cells = row.locator('.score-line');
     const values = (await cells.allTextContents()).map(parseFloat);
@@ -465,12 +465,12 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
   for (const product of ['skydive','freefall']) {
     const points = radar.locator('[data-series="'+product+'"] circle');
     await expect(points).toHaveCount(6);
-    for (const [i,id] of ['miniwob','macosworld','osworld','game-bench','cekura','full-duplex-bench'].entries()) {
+    for (const [i,id] of ['macosworld','osworld','game-bench','miniwob','cekura','full-duplex-bench'].entries()) {
       const rate = await overview.locator(`[data-benchmark="${id}"] [data-product="${product}"] b`).innerText();
       await expect(points.nth(i).locator('title')).toContainText(rate);
     }
   }
-  await expect(page.locator('.overview-hero p')).toHaveText(zh ? /实时电脑操作智能体/ : /real-time computer-use agent/);
+  await expect(page.locator('.overview-hero p')).toHaveText(zh ? /同台竞技/ : /real-time interactive tasks/);
   const label = zh ? '视频示例' : 'Video example';
   await expect(overview.locator('[data-sample="example"]')).toHaveText(Array(7).fill(label));
   await radar.locator('a[href*="macosworld"]').click();
@@ -499,8 +499,8 @@ test('Home links directly to the comparison and all described tracks', async ({p
   }
   await page.locator('.overview-primary').click();
   await expect(page.locator('#overview-title')).toBeInViewport();
-  for (const id of ['browser', 'games', 'interruption']) {
-    await page.locator(`.score-group a[href*="track=${id}"]`).click();
+  for (const id of ['browser', 'games', 'browser-tasks', 'interruption']) {
+    await page.locator(`.score-group a[href="?track=${id}"]`).click();
     await expect(page.locator('.track-results')).toBeVisible();
     if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
     await expect(page.locator('.topbar .benchmark-description')).toBeVisible();
@@ -542,23 +542,40 @@ test('Shared pages point to the public website and the project citation', async 
   await expect(cite).toHaveAttribute('href', 'https://github.com/lexmount/livestage#cite-livestage');
 });
 
+test('Browser Tasks owns MiniWoB++ and Web Scraping is only a preview',async({page},info)=>{
+  const zh = info.project.metadata.language === 'zh';
+  await page.goto('/');
+  await expect(page.locator('.overview-about a[href="https://webstone.lexmount.io/"]')).toHaveCount(1);
+  const nav = page.locator('.grouped-navigation');
+  if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
+  await expect(nav.locator('h2')).toHaveText(zh ? ['电脑操作','浏览器操作','语音交互'] : ['Computer Use','Browser Use','Voice Interaction']);
+  await expect(nav.locator('a[href*="webstone.lexmount.io"]')).toHaveCount(0);
+  await expect(nav.locator('a[href="?track=interruption"]')).toContainText(zh ? '打断处理' : 'Interruption Handling');
+  const browser = nav.locator('.nav-group').nth(1);
+  await expect(browser.locator('a')).toHaveCount(1);
+  await expect(browser.locator('.nav-upcoming')).toContainText(zh ? '网页数据采集' : 'Web Scraping');
+  await expect(browser.locator('.upcoming-badge')).toHaveText(zh ? '即将上线' : 'Coming soon');
+  await expect(browser.locator('.nav-upcoming :is(a,button)')).toHaveCount(0);
+  await browser.getByRole('link',{name:zh ? /浏览器任务/ : /Browser Tasks/}).click();
+  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveText(['MiniWoB++']);
+  await page.locator('.track-results .overview-benchmark-link').click();
+  await expect(page).toHaveURL(/benchmark=miniwob/);
+  await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href','?track=browser-tasks');
+  await page.goto('/?track=browser');
+  await expect(page.locator('.track-results .overview-benchmark-link')).toHaveCount(3);
+  await expect(page.locator('.track-results')).not.toContainText('MiniWoB++');
+});
+
 test('Game Bench follows the same overview, track, scores and export routes', async ({page}, info) => {
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
   await expect(page.locator(".overview-stats dt").nth(2)).toHaveText(zh ? "方法" : "Methods");
-  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '8', '7', '1']);
+  await expect(page.locator('.overview-stats dd')).toHaveText(['4', '8', '7', '1']);
   const game = page.locator('.score-row[data-benchmark="game-bench"]');
   await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%',/No data|暂无数据/,/No data|暂无数据/]);
   await expect(game.locator('a')).toHaveAttribute('href','?benchmark=game-bench');
   if (info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
-  await expect(page.locator('.nav-group h2')).toHaveText(zh ? ['电脑操作','浏览器操作','语音交互'] : ['Computer use','Browser use','Voice interaction']);
-  const links = page.locator('.nav-group').nth(1).locator('a');
-  await expect(links).toHaveCount(2);
-  for (const [index, id] of ['browser-use','webfetch-api'].entries()) {
-    await expect(links.nth(index)).toHaveAttribute('href', 'https://webstone.lexmount.io/?track='+id+'&lang='+info.project.metadata.language);
-    await expect(links.nth(index)).toHaveAttribute('target','_blank');
-  }
-  const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer use', exact: true});
+  const group = page.getByRole('region', {name: zh ? '电脑操作' : 'Computer Use', exact: true});
   await expect(group.locator('.nav-track a')).toHaveCount(2);
   await expect(group.locator('a[href="?track=browser"]')).toBeVisible();
   const track = group.locator('a[href="?track=games"]');
@@ -922,7 +939,7 @@ test('Choose up to five table methods, then plot a subset without inventing miss
 
 test('Scoring help survives the scroll that revealed its button and closes when it moves', async ({page})=>{
   await page.goto('/');
-  await expect(page.locator('.score-row [data-sample]').first()).toBeEnabled();
+  await expect(page.locator('.score-row[data-benchmark=miniwob] [data-sample]').first()).toBeEnabled();
   const trigger = page.locator('[data-benchmark="full-duplex-audio"] .info-trigger');
   await trigger.evaluate(button => {
     button.scrollIntoView({behavior:'instant',block:'center'});
@@ -1007,7 +1024,7 @@ test('filter benchmark rows and radar axes together without losing method choice
   await expect(picker.locator('input:checked')).toHaveCount(Math.min(10,await picker.locator('input').count()));
   await picker.locator('input[value="game-bench"]').uncheck();
   await expect(rows.locator('a[href*="game-bench"]')).toHaveCount(0);
-  await expect(page.locator('.score-group')).toHaveCount(2);
+  await expect(page.locator('.score-group')).toHaveCount(3);
   await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(0);
   await expect(series.getByLabel('Glide')).toBeChecked();
   for(const id of original.filter(id=>id!=='game-bench' && id!=='miniwob')){

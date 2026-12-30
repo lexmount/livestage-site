@@ -474,13 +474,9 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
       {menuOpen && <button className="menu-close" aria-label={t("Close navigation")} onClick={() => setMenuOpen(false)}><X size={18} /></button>}
       <nav className="grouped-navigation" aria-label={t("Benchmark navigation")}>{groups.map(group => <section key={group.id} className="nav-group" aria-labelledby={`navigation-${group.id}`}><h2 id={`navigation-${group.id}`}>{t(group.name)}</h2>{group.tracks.map(item => {
         const Icon = TRACK_ICONS[item.id] ?? Layers3;
-        if (item.url) {
-          const url = new URL(item.url);
-          if (url.hostname === "webstone.lexmount.io") url.searchParams.set("lang", language);
-          return <a key={item.id} className="nav-item" href={url.href} target="_blank" rel="noopener noreferrer" aria-label={`${t(item.name)} (${t("opens in a new tab")})`}>
-            <Icon size={17} aria-hidden="true" /><span className="track-name">{t(item.name)}<span>{t(item.description)}</span></span><ArrowUpRight className="track-external" size={14} aria-hidden="true" />
-          </a>;
-        }
+        if (item.url) return <a key={item.id} className="nav-item" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(item.name)} (${t("opens in a new tab")})`}>
+          <Icon size={17} aria-hidden="true" /><span className="track-name">{t(item.name)}<span>{t(item.description)}</span></span><ArrowUpRight className="track-external" size={14} aria-hidden="true" />
+        </a>;
         return <div key={item.id} className="nav-track"><a href={item.overview ? trackHref(item.id) : benchmarkHref(item.benchmarks[0].id)}
           className={`nav-item ${track?.id === item.id ? "active" : ""}`}
           aria-current={track?.id === item.id ? "page" : undefined}

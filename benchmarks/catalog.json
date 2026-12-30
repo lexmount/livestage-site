@@ -100,18 +100,25 @@
   "navigationGroups": [
     {
       "id": "browser",
-      "name": "Computer use",
-      "description": "Browser, Mac and Ubuntu",
+      "name": "Computer Use",
+      "description": "Mac and Ubuntu",
       "upcoming": []
     },
     {
       "id": "browser-use",
-      "name": "Browser use",
-      "description": "Browser agents and web scraping"
+      "name": "Browser Use",
+      "description": "Browser tasks and web scraping",
+      "upcoming": [
+        {
+          "id": "web-scraping",
+          "name": "Web Scraping",
+          "description": "Extract data"
+        }
+      ]
     },
     {
       "id": "interruption",
-      "name": "Voice interaction",
+      "name": "Voice Interaction",
       "description": "When to stop or continue",
       "upcoming": []
     }
@@ -119,8 +126,8 @@
   "tracks": [
     {
       "id": "browser",
-      "name": "Computer tasks",
-      "description": "Browser, Mac and Ubuntu",
+      "name": "Computer Tasks",
+      "description": "Mac and Ubuntu",
       "groupId": "browser",
       "overview": {}
     },
@@ -132,22 +139,15 @@
       "overview": {}
     },
     {
-      "id": "browser-agents",
-      "name": "Browser Agents",
-      "description": "Webstone rankings",
+      "id": "browser-tasks",
+      "name": "Browser Tasks",
+      "description": "Web forms and clicks",
       "groupId": "browser-use",
-      "url": "https://webstone.lexmount.io/?track=browser-use"
-    },
-    {
-      "id": "web-scraping",
-      "name": "Web Scraping",
-      "description": "Fetch and extract data",
-      "groupId": "browser-use",
-      "url": "https://webstone.lexmount.io/?track=webfetch-api"
+      "overview": {}
     },
     {
       "id": "interruption",
-      "name": "Interruptions",
+      "name": "Interruption Handling",
       "description": "When to stop or continue",
       "groupId": "interruption",
       "overview": {}
@@ -158,7 +158,7 @@
       "id": "miniwob",
       "overviewLabel": {"en": "Web forms and clicks", "zh": "网页表单与点击"},
       "name": "MiniWoB++",
-      "trackId": "browser",
+      "trackId": "browser-tasks",
       "datasetName": "miniwob-plusplus",
       "description": "Follow typed and spoken instructions on web tasks",
       "datasetUrl": "https://github.com/Farama-Foundation/miniwob-plusplus",
@@ -843,16 +843,15 @@
       "FDB · Actions": "FDB · 操作",
       "Pass rates on shared tasks": "共同任务通过率",
       "The radar compares pass rates on shared tasks. The table shows verified speech stops separately.": "雷达图比较双方都有成绩的任务通过率，表格另列停声率。",
-      "Computer use": "电脑操作",
-      "Browser use": "浏览器操作",
-      "Browser agents and web scraping": "浏览器智能体与网页采集",
-      "Browser Agents": "浏览器智能体",
-      "Webstone rankings": "Webstone 排行榜",
+      "Computer Use": "电脑操作",
+      "Browser Use": "浏览器操作",
+      "Browser tasks and web scraping": "浏览器任务与网页数据采集",
+      "Web forms and clicks": "网页表单与点击",
       "Web Scraping": "网页数据采集",
-      "Fetch and extract data": "网页抓取与字段提取",
-      "Voice interaction": "语音交互",
-      "Browser tasks": "浏览器任务",
-      "Interruptions": "语音与操作打断",
+      "Extract data": "提取网页字段",
+      "Voice Interaction": "语音交互",
+      "Browser Tasks": "浏览器任务",
+      "Interruption Handling": "打断处理",
       "Full-Duplex-Bench · Actions": "Full-Duplex-Bench · 操作",
       "Full credit": "满分率",
       "Typed": "文字",
@@ -866,7 +865,7 @@
       "Compare responses to 39 cut-ins and 45 acknowledgements across three caller voices.": "用三种声音测试 39 次打断和 45 次简短回应，比较各产品能否适时停下或继续。",
       "Stop clicking when interrupted and keep clicking through brief acknowledgements.": "听到打断时停止点击，听到简短附和时继续点击。",
       "Paired evaluation pending.": "双产品评测尚未完成。",
-      "Computer tasks": "电脑任务",
+      "Computer Tasks": "电脑任务",
       "Compare browser tasks and navigation on a remote Mac.": "对比浏览器操作与远程 Mac 导航表现。",
       "When should a computer agent stop clicking? · Full-Duplex-Bench": "电脑智能体何时应该停止点击？ · Full-Duplex-Bench",
       "Compare 400 interruptions and 98 acknowledgements using recorded clicks.": "用点击记录对比 400 次插话和 98 次简短附和。",
@@ -906,7 +905,7 @@
       "Quality score (% of maximum)": "得分占满分的比例",
       "Source-reported protocols": "原站实测",
       "Only products with scores for all selected benchmarks appear.": "仅展示所有所选项目都有成绩的产品。",
-      "Browser, Mac and Ubuntu": "浏览器、Mac 与 Ubuntu",
+      "Mac and Ubuntu": "Mac 与 Ubuntu",
       "Mean score": "平均得分",
       "Complete Ubuntu tasks using desktop apps and websites. Partial credit counts toward the mean.": "在 Ubuntu 上操作应用和网站。每题按完成程度评分，均分计入部分得分。",
       "Mean score · 108 Ubuntu tasks": "108 道 Ubuntu 任务的平均得分",

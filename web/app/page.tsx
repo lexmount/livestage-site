@@ -1,7 +1,7 @@
 import HomePage from "../components/home-page";
 
 const url = "https://livestage.lexmount.io/";
-const description = "Find the right real-time computer-use agent.";
+const description = "A stage to compare computer-use agents on real-time interactive tasks.";
 export const metadata = {
   alternates: { canonical: url, languages: { en: url, zh: url + "zh" } },
   openGraph: { url, title: "LiveStage", description },

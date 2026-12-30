@@ -67,7 +67,7 @@ test('Visits and report clicks are counted once, and controls add nothing',async
   await page.locator('.language-control button[aria-pressed=false]').click();
   await stays(()=>views().length,1);
 
-  await page.locator('.nav-track a[href*="track=browser"]').click();
+  await page.locator('.nav-track a[href="?track=browser"]').click();
   await expect.poll(()=>views().map(event=>event.url)).toEqual(['/','/?track=browser']);
   await stays(()=>events.length,3);
 });
