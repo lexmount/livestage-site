@@ -232,10 +232,10 @@
       "task": "026",
       "group": "unseen",
       "score": 0.0,
-      "status": "stopped",
-      "seconds": 996.502,
-      "actions": 114,
-      "turns": 414
+      "status": "unconfirmed",
+      "seconds": 255.059,
+      "actions": 54,
+      "turns": 38
     },
     {
       "task": "027",
@@ -368,9 +368,9 @@
       "group": "unseen",
       "score": 0.0,
       "status": "stopped",
-      "seconds": 1011.715,
-      "actions": 237,
-      "turns": 120
+      "seconds": 380.087,
+      "actions": 78,
+      "turns": 51
     },
     {
       "task": "042",
