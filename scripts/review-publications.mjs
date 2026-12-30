@@ -41,6 +41,15 @@ export function referenceChanges(before, after) {
   return links;
 }
 
+// Check the handoff only. Reviewers decide whether the evidence supports a comparison.
+export function requireComparability(body) {
+  const section = (body ?? "").replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    .split(/^##[ \t]+Comparability[ \t]*\r?$/im)[1]?.split(/^#{1,2}[ \t]+/m)[0]
+    .replace(/^[ \t]*(?:[-*] \[[ xX]\]|Report review:).*$/gm, "").trim();
+  if (!section || /^(?:n\/?a|none|tbd|todo|yes|no|[-.]+)$/i.test(section))
+    throw new Error("Add ## Comparability with expected and covered cases, dataset and scoring revisions, evidence and any differences.");
+}
+
 export function check(base, head, body, {reviewPublications, reportLinks}) {
   const read = (revision, path) => JSON.parse(execFileSync("git", ["show", revision + ":" + path],
     {encoding:"utf8", maxBuffer:8*1024*1024}));
@@ -55,6 +64,10 @@ export function check(base, head, body, {reviewPublications, reportLinks}) {
     throw new Error("Keep attachments local. Only submit approved publication links.");
   const before = snapshot(base);
   const after = snapshot(head);
+  const results = execFileSync("git", ["diff", "--no-renames", "--name-only", base, head, "--", "results/"]);
+  if (results.length || before.metadata.comparisonSha256 !== after.metadata.comparisonSha256 ||
+      Object.entries(after.metadata.reports).some(([id, report]) =>
+        before.metadata.reports[id]?.evidenceSha256 !== report.evidenceSha256)) requireComparability(body);
   for (const article of after.articles.articles) {
     const prior = before.articles.articles.find(old=>old.id===article.id);
     for (const binding of article.results ?? []) {

@@ -69,3 +69,45 @@ test('publishing a blog or changing the methods on a report needs its own reques
   assert.throws(()=>reviewPublications(published,next,grant),/publicRequest/);
   reviewPublications(published,next,grant+'\n'+decision({id:report.id,action:'update'}));
 });
+
+import { check } from '../scripts/review-publications.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+test("only result changes require a handoff, even without an article", () => {
+  const original = process.cwd();
+  const dir = mkdtempSync(join(tmpdir(), "study-review-"));
+  const git = (...args) => execFileSync("git", args);
+  const verify = body => check("HEAD^", "HEAD", body, {reviewPublications, reportLinks: () => []});
+  try {
+    process.chdir(dir);
+    git("init", "-q");
+    const commit = () => {
+      git("add", ".");
+      git("-c","user.name=Tester","-c","user.email=test@example.org","commit","-qm","Fixture");
+    };
+    for (const folder of ["benchmarks","results","reports"]) mkdirSync(folder);
+    writeFileSync("benchmarks/catalog.json", JSON.stringify(catalog));
+    writeFileSync("reports/metadata.json", JSON.stringify(metadata));
+    writeFileSync("reports/articles.json", JSON.stringify(registry));
+    commit();
+    writeFileSync("README.md", "Documentation");
+    commit();
+    verify("");
+    writeFileSync("results/run.json", "{}");
+    commit();
+    for (const note of ["", "<!-- prompt -->", "TBD", "- [x] Reviewed", "Report review: {}"])
+      assert.throws(() => verify("## Comparability\n"+note+"\n## Verification\nTests passed"), /Comparability/);
+    verify("## Comparability\r\nAll 50 game IDs match v1, including two timeouts. See the run manifest.");
+    const changed = structuredClone(metadata);
+    Object.values(changed.reports)[0].evidenceSha256 = "a".repeat(64);
+    writeFileSync("reports/metadata.json", JSON.stringify(changed));
+    commit();
+    assert.throws(() => verify(""), /Comparability/);
+  } finally {
+    process.chdir(original);
+    rmSync(dir, {recursive:true,force:true});
+  }
+});
