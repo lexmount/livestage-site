@@ -1,16 +1,13 @@
 "use client";
 
 import type { Language } from "../lib/i18n";
-import { localizedReport } from "../lib/overview";
-
 import { MethodTags } from "./method-label";
 import ResultDialog from "./result-dialog";
 import {canonicalVersion, formatMetric, type Catalog} from '../lib/results';
 import {instanceId} from '../lib/methods';
 import {benchmarkHref} from '../lib/overview';
-import {evaluationSource} from '../lib/evaluation-source';
 import type {ComparisonRow} from '../lib/track-comparison';
-import EvaluationSource from './evaluation-source';
+import {MethodReports} from './evaluation-source';
 
 type Props = {
   language: Language; row: ComparisonRow; catalog: Catalog; t: (text:string)=>string;
@@ -22,10 +19,10 @@ export default function ProductDetails({language,row,catalog,t,onClose}:Props) {
   return <ResultDialog className="method-dialog product-dialog" title={row.name} closeLabel={t("Close details")} onClose={onClose}>
     <div className="method-identity">{t('Product ID')} · <code>{row.productId}</code></div>
     {cells.map(({column,provider:item})=>{
-      const {info,snapshot,metric,benchmark}=column;
+      const {info,snapshot,metric}=column;
       const version=canonicalVersion(snapshot!.version);
       const project=catalog.providerUrls[item.id];
-      const source=evaluationSource(snapshot!.id,item.id);
+
       const counts=item.counts?.[metric.id];
       const value=item.scores[metric.id];
       return <fieldset key={info.id} className="method-history">
@@ -38,8 +35,9 @@ export default function ProductDetails({language,row,catalog,t,onClose}:Props) {
             </label>
             <div>{t('Method ID')} · <code>{row.id}</code></div>
             <div>{t('Test instance ID')} · <code>{instanceId(snapshot!.id,item.id)}</code></div>
-            <div>{project && <><a href={project} target="_blank" rel="noreferrer">{t('project')}</a> · </>}<a href={localizedReport(snapshot?.id,benchmark?.reportUrl??info.reportUrl,language)} target="_blank" rel="noreferrer">{t('Evaluation report')}</a></div>
-            {source&&<EvaluationSource source={source} t={t}/>}
+            {project && <a href={project} target="_blank" rel="noreferrer">{t('project')}</a>}
+            <MethodReports catalog={catalog} result={snapshot!} benchmarkId={info.id}
+              providerId={item.id} language={language} t={t}/>
           </li></ul>
       </fieldset>;
     })}

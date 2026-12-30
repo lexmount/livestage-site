@@ -28,8 +28,12 @@ import { evaluationScopeCopy, taskSetVersions } from "../lib/result-copy";
 import { decisionMetrics, hasPricingInformation } from "../lib/comparisons";
 
 import Home, { EvaluationReports, TRACK_ICONS } from "./home";
-import { type ReportReference, benchmarkTabs, outputLayers, localizedReport, reportCards, benchmarkHref, trackHref, WEBSTONE_REPOSITORY_URL, DATASETS_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
+import { isPublishedEdition, type ReportReference, benchmarkTabs, outputLayers, localizedReport, reportCards, benchmarkHref, trackHref, WEBSTONE_REPOSITORY_URL, DATASETS_URL, EVALUATION_URL, SUBMISSION_URL, FEEDBACK_URL, navigationGroups } from "../lib/overview";
 type Selection = { benchmark: string; version: string; metric: string };
+
+function selectedEdition(records:Snapshot[], entry:Entry|null|undefined) {
+  return entry && records.find(item=>item.id===entry.id && item.version===entry.version);
+}
 
 type HomeData = {catalog: Catalog; reports: ReportReference[]};
 
@@ -166,7 +170,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
           ? selectEntry(resultEntries, requestedVersion, benchmark)
           : latestEntry(resultEntries, benchmark);
         const version = selectedEntry ? canonicalVersion(selectedEntry.version) : requestedVersion ?? "";
-        const selectedSnapshot = records.find(record => record.id === selectedEntry?.id);
+        const selectedSnapshot = selectedEdition(records, selectedEntry);
         const selectedResult = selectedSnapshot?.benchmarks.find(item => item.id === benchmark);
         const selectedBenchmark = selectedResult ? resolveBenchmark(benchmarkCatalog, selectedResult, selectedSnapshot?.performance) : null;
         const selectedMetric = (selectedBenchmark ? decisionMetrics(selectedBenchmark, true, selectedBenchmark.primaryMetric) : []).find(item => item.id === params.get("metric")) ?? selectedBenchmark?.metrics.find(item => item.id === selectedBenchmark.primaryMetric);
@@ -211,7 +215,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
   }, [selection, entries, overviewTrack, overviewLayer]);
 
   const entry = entries ? selectEntry(entries, selection.version, selection.benchmark) : null;
-  const snapshot = snapshots.find(item => item.id === entry?.id) ?? null;
+  const snapshot = selectedEdition(snapshots,entry) ?? null;
   const navigation = catalog ?? home?.catalog;
   const showHome = home && !entries && !loading && !error;
   const t = translator(language, navigation, snapshot);
@@ -228,7 +232,10 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
   const tracks = groups.flatMap(group => group.tracks);
   const track = tracks.find(item => item.id === (overviewTrack || details?.trackId));
   const siblings=track?.benchmarks.filter(item=>item.searchGroup===details?.searchGroup)??[];
-  const articles=catalog && track ? reportCards(catalog,language,{trackId:track.id,benchmarkId:overviewTrack ? undefined : selection.benchmark}) : [];
+  const articles=catalog && track ? reportCards(catalog,language,{trackId:track.id,benchmarkId:overviewTrack ? undefined : selection.benchmark,
+    result:overviewTrack ? undefined : snapshot ?? undefined}) : [];
+  const blogs=articles.filter(a=>a.blog);
+  const reports=articles.filter(a=>!a.blog);
   const hasChart=overviewTrack && catalog
     ? comparisonColumns(catalog,snapshots,overviewTrack,overviewLayer).some(chartable)
     : benchmark && benchmark.providers.length>0 && radarAxes(benchmark).length>0;
@@ -266,7 +273,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
     setMoreMetrics(false);
     const latest = entries ? latestEntry(entries, id) : null;
     const version = latest ? canonicalVersion(latest.version) : "";
-    const selectedSnapshot = snapshots.find(record => record.id === latest?.id);
+    const selectedSnapshot = selectedEdition(snapshots, latest);
     const selectedResult = selectedSnapshot?.benchmarks.find(item => item.id === id);
     const selected = catalog && selectedResult ? resolveBenchmark(catalog, selectedResult, selectedSnapshot?.performance) : null;
     const primary = selected?.metrics.find(item => item.id === selected.primaryMetric);
@@ -283,7 +290,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
     setSelectedProvider(null);
     setShowExample(false);
     const selectedEntry = entries ? selectEntry(entries, version, selection.benchmark) : null;
-    const selectedSnapshot = snapshots.find(record => record.id === selectedEntry?.id);
+    const selectedSnapshot = selectedEdition(snapshots, selectedEntry);
     const selectedResult = selectedSnapshot?.benchmarks.find(item => item.id === selection.benchmark);
     const selected = catalog && selectedResult ? resolveBenchmark(catalog, selectedResult, selectedSnapshot?.performance) : null;
     const selectedMetric = (selected ? decisionMetrics(selected, true, selected.primaryMetric) : []).find(item => item.id === selection.metric) ?? selected?.metrics.find(item => item.id === selected.primaryMetric);
@@ -423,14 +430,14 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
               method={provider=><MethodCell id={provider.id} name={provider.name} project={catalog.providerUrls[provider.id]}
                 t={t} onOpen={()=>setSelectedProvider(provider)}
                 tags={provider.tags}>
-                <EvaluationOrigin resultId={snapshot?.id} providerId={provider.id} t={t}/>
+                <EvaluationOrigin version={snapshot?.version} resultId={snapshot?.id} providerId={provider.id} t={t}/>
               </MethodCell>}
             />
             {snapshot?.performance && <Timing key={snapshot.id} observation={snapshot.observation}
               data={snapshot.performance} language={language}
               names={Object.fromEntries(benchmark.providers.map(p => [p.id, p.name]))}/>}
             <Insights key={`${benchmark.id}-${selection.version}`} benchmark={benchmark} t={t} />
-            <MethodDetails language={language} resultId={snapshot?.id} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
+            <MethodDetails language={language} result={snapshot} provider={selectedProvider} benchmark={benchmark} catalog={catalog} snapshots={snapshots} t={t} onClose={() => setSelectedProvider(null)} />
     </>;
   }
 
@@ -550,9 +557,10 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
               {details.recordings && <a href={details.recordings.url} download>{details.recordings.count} {language === "zh" ? "条录音明细（CSV）" : "recordings (CSV)"}</a>}
               {details.sample ? <SampleButtons key={details.id} bench={details} language={language} t={t}/> : details.example && <button type="button" className="example-open" aria-haspopup="dialog" onClick={() => setShowExample(true)}>{t("See an example")}</button>}
               </>}
-              {benchmark && snapshot && <a className="detailed-results" href={localizedReport(snapshot.id,benchmark.reportUrl,language)} hrefLang={language} target="_blank" rel="noreferrer">{t("Detailed results")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
+              {benchmark && snapshot && isPublishedEdition(snapshot) && <a className="detailed-results" href={localizedReport(snapshot.id,benchmark.reportUrl,language)} hrefLang={language} target="_blank" rel="noreferrer">{t("Detailed results")}<ArrowUpRight size={13} aria-hidden="true" /></a>}
               {hasChart && <a href="#charts">{t("Charts")}<ArrowDown size={13} aria-hidden="true" /></a>}
-              {articles.length>0 && (benchmark || overviewTrack) && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
+              {blogs.length>0 && <a href="#blog">{t("Blog")}<ArrowDown size={13} aria-hidden="true" /></a>}
+              {reports.length>0 && <a href="#reports">{t("Reports")}<ArrowDown size={13} aria-hidden="true" /></a>}
             </div>}
             {benchmark && snapshot && details && (details.example || details.demoTaskId) &&
               <DemoLinks result={snapshot} providers={benchmark.providers} zh={language==="zh"}
@@ -570,7 +578,8 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         {!entries && !error && <div className="loading-panel" role="status">{t("Loading…")}</div>}
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}
-        {catalog && articles.length>0 && <EvaluationReports key={`reports:${overviewTrack || selection.benchmark}`} reports={articles} t={t} language={language} />}
+        {blogs.length>0 && <EvaluationReports blog key={overviewTrack || selection.benchmark} reports={blogs} t={t} language={language} />}
+        {reports.length>0 && <EvaluationReports key={`reports:${selection.benchmark}:${selection.version}`} reports={reports} t={t} language={language} />}
         {showExample && details && <ExampleDialog key={`example:${details.id}`} title={details.name} description={details.description} benchmarks={[details]} onClose={() => setShowExample(false)} t={t} />}
       </main>
     </div>

@@ -24,17 +24,18 @@ test('Open every study in the selected language', async ({page}, info)=>{
   await expect(page.locator('html')).toHaveAttribute('lang',language);
   const seen = new Set();
   const zh = language==='zh';
-  const cards = page.locator('#reports .article-card');
-  await expect(cards).toHaveCount(2);
+  const cards = page.locator('#blog .article-card');
+  await expect(page.locator('#reports')).toHaveCount(0);
+  await expect(cards).toHaveCount(1);
   const original = cards.first();
   await expect(original).toHaveAttribute('data-report','freefall-vs-skydive');
-  await expect(original.locator('.article-topic')).toHaveText(zh?'正式报告':'Official report');
+  await expect(original.locator('.article-topic')).toContainText(zh?'电脑任务':'Computer tasks');
   await expect(original.locator('h3 a')).toHaveAttribute('href',zh?'https://yours.lexmount.cn/artifact-site/s/akkNHIVdQZv_':'https://yours.page/s/XEw5CvmHiuOE');
-  await expect(cards.last().locator('h3 a')).toHaveAttribute('href','https://yours.lexmount.cn/artifact-site/s/yIKQMdPi634m');
+
   const actions=page.locator('.getting-started article');
   await expect(actions).toHaveCount(3);
   await expect(actions.locator(':scope > svg')).toHaveCount(3);
-  for(const group of [actions,cards]){
+  for(const group of [actions]){
     const boxes=await group.evaluateAll(nodes=>nodes.map(node=>{
       const rect=node.getBoundingClientRect();
       return {x:rect.left,y:rect.top,right:rect.right,bottom:rect.bottom};
@@ -54,14 +55,16 @@ test('Open every study in the selected language', async ({page}, info)=>{
   await expect(original.locator('.article-tags a').first()).toBeVisible();
   const links = card => card.locator('.article-tags a').evaluateAll(nodes=>nodes.map(link=>link.getAttribute('href')));
   const first = await links(original);
-  const benchmarks = await links(cards.last());
+  const benchmarks = Object.values(metadata.reports).filter(r=>r.version).map(r=>"?benchmark="+r.benchmarkIds[0]);
   expect(first).toHaveLength(5);
-  expect(benchmarks).toHaveLength(7);
-  for (const href of [...benchmarks, '?benchmark=macarena']) {
+  expect(benchmarks).toHaveLength(8);
+  for (const href of benchmarks) {
     await page.goto(new URL(href,page.url()).href);
     const link = page.locator('.detailed-results');
     await expect(link).toBeVisible();
-    await expect(cards).toHaveCount(Number(benchmarks.includes(href))+Number(first.includes(href)));
+    await expect(cards).toHaveCount(Number(first.includes(href)));
+    await expect(page.locator('#reports .article-card').first()).toBeVisible();
+    if(first.includes(href))await expect(page.locator('.evaluation-articles h2')).toHaveText(zh?['博客','评测报告']:['Blog','Reports']);
     const source = (await link.getAttribute('href')).split('/')[2];
     const opened = page.waitForEvent('popup');
     await link.click();
@@ -92,7 +95,7 @@ test('Open every study in the selected language', async ({page}, info)=>{
     await expect(page.locator('tbody tr').first()).toBeAttached();
     // Every report page leads back to the home page in the same language.
     await page.locator('.shell-brand').click();
-    await expect(page.locator('#reports .article-card').first()).toBeVisible();
+    await expect(page.locator('#blog .article-card').first()).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(language==='zh'?'/zh':'/');
     await page.close();
   }
@@ -542,8 +545,8 @@ test('Shared pages point to the public website and the project citation', async 
 test('Game Bench follows the same overview, track, scores and export routes', async ({page}, info) => {
   const zh = info.project.metadata.language === 'zh';
   await page.goto('/');
-  await expect(page.locator(".overview-stats dt").last()).toHaveText(zh ? "方法" : "Methods");
-  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '8', '7']);
+  await expect(page.locator(".overview-stats dt").nth(2)).toHaveText(zh ? "方法" : "Methods");
+  await expect(page.locator('.overview-stats dd')).toHaveText(['3', '8', '7', '1']);
   const game = page.locator('.score-row[data-benchmark="game-bench"]');
   await expect(game.locator('.score-line')).toHaveText(['72.0%','16.0%','28.0%',/No data|暂无数据/,/No data|暂无数据/]);
   await expect(game.locator('a')).toHaveAttribute('href','?benchmark=game-bench');
@@ -1019,4 +1022,66 @@ test('filter benchmark rows and radar axes together without losing method choice
   await expect(rows).toHaveCount(original.length);
   await expect(page.locator('.score-radar a[href*="game-bench"]')).toHaveCount(1);
   await expect(series.locator('input:checked')).toHaveCount(2);
+});
+
+test('Blog filters reset on track change and reports follow the exact result',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#reports')).toHaveCount(0);
+  const filters=page.locator('.publication-filters');
+  await filters.locator('[data-track="browser"]').click();
+  await filters.locator('[data-benchmark="macarena"]').click();
+  await expect(page.locator('#blog article')).toHaveCount(0);
+  await filters.locator('[data-track="interruption"]').click();
+  await expect(page.locator('#blog article')).toHaveCount(1);
+  await filters.locator('[data-benchmark="cekura"]').press('Enter');
+  await expect(filters.locator('[data-benchmark="cekura"]')).toBeFocused();
+  await expect(page.locator('#blog article')).toHaveCount(1);
+  await page.goto('/?benchmark=game-bench');
+  await expect(page.locator('#blog')).toHaveCount(0);
+  const comparison='https://yours.lexmount.cn/artifact-site/s/yIKQMdPi634m';
+  const evidence='https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P';
+  const shelf=page.locator('#reports');
+  const links=[];
+  do {
+    const cards=shelf.locator('article');
+    await expect(cards.first()).toBeVisible();
+    const tops=await cards.evaluateAll(nodes=>nodes.map(n=>n.offsetTop));
+    expect(new Set(tops).size).toBe(1);
+    links.push(...await cards.locator('h3 a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))));
+    const next=shelf.locator('nav button').last();
+    if(!await next.count()||await next.isDisabled())break;
+    await next.click();
+  }while(links.length<10);
+  expect(links.filter(h=>h===comparison)).toHaveLength(1);
+  expect(links.filter(h=>h===evidence)).toHaveLength(1);
+  expect(links.some(h=>h.includes('/studies/game-bench/'))).toBe(true);
+  for(const id of ['skydive','freefall','glide']){
+    await page.locator('tr[data-provider="'+id+'"] .method-open').click();
+    const dialog=page.locator('dialog[open]');
+    await expect(dialog.locator('.method-reports a[href="'+comparison+'"]')).toHaveCount(id==='glide'?0:1);
+    await expect(dialog.locator('.method-reports a[href="'+evidence+'"]')).toHaveCount(id==='freefall'?0:1);
+    await expect(dialog.locator('.method-reports a[href*="/studies/game-bench/"]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('a different edition of the same result cannot inherit the current report or sources',async({page})=>{
+  await page.route('**/results/dashboard.json*',async route=>{
+    const response=await route.fetch();
+    const data=await response.json();
+    const previous=structuredClone(data.files.find(f=>f.report.id==='game-bench'));
+    previous.report.version='v1.0.0';
+    previous.file='game-bench/game-bench-v1.0.0-report.json';
+    data.files.push(previous);
+    await route.fulfill({response,json:data});
+  });
+  await page.goto('/?benchmark=game-bench&version=v1.0.0');
+  await expect(page.locator('#result-version')).toHaveValue('v1.0.0');
+  await expect(page.locator('.detailed-results,.evaluation-source-label')).toHaveCount(0);
+  await expect(page.locator('#reports')).toHaveCount(0);
+  await page.locator('tr[data-provider="skydive"] .method-open').click();
+  await expect(page.locator('dialog[open] .method-reports')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.locator('#result-version').selectOption('v1.2.0');
+  await expect(page.locator('#reports article').first()).toBeVisible();
 });

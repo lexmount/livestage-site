@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpenText, Database, FileJson2, Star, ArrowRight, ArrowUpRight, Bot, Clipboard, Gamepad2, Globe2, MousePointerClick } from "lucide-react";
 import { reportCards, trackHref, benchmarkHref, DATASETS_URL, EVALUATION_URL, EVALUATION_SKILL, SUBMISSION_SKILL, SUBMISSION_URL, WEBSTONE_REPOSITORY_URL, trackOverview } from "../lib/overview";
 import { OverviewBars } from "./overview-bars";
@@ -11,18 +11,65 @@ import type { Catalog } from "../lib/results";
 type Props = { catalog: Catalog; snapshots: ReportReference[]; language?: Language; t: (value: string) => string };
 export const TRACK_ICONS: Record<string, typeof Globe2> = { browser: MousePointerClick, games: Gamepad2, "browser-agents": Globe2, "web-scraping": Database, interruption: Bot };
 
-export function EvaluationReports({reports,t,language="en"}:Pick<Props,"language"|"t"> & {reports:ReturnType<typeof reportCards>}) {
-  return <section className="evaluation-articles" id="reports" aria-labelledby="reports-heading">
-    <h2 id="reports-heading">{t("Reports")}</h2>
-    <div className="article-grid">
-      {reports.map(report=>{
+type Cards = ReturnType<typeof reportCards>;
+type Copy = Pick<Props,"language"|"t">;
+
+function Blog({catalog,language="en",t,cards}: Copy & {catalog:Catalog; cards:Cards}) {
+  const [track,setTrack] = useState("");
+  const [benchmark,setBenchmark] = useState("");
+  const tracks = trackOverview(catalog);
+  const selected = tracks.find(item=>item.id===track);
+  const matches = cards.filter(card=>card.benchmarks.some(b=>
+    (!track || b.trackId===track) && (!benchmark || b.id===benchmark)));
+  return <EvaluationReports filter={track+"/"+benchmark} reports={matches} language={language} t={t} blog home>
+    <div className="publication-filters">
+      <div role="group" aria-label={t("Track")}>
+        <button aria-pressed={!track} onClick={()=>{setTrack(""); setBenchmark("");}}>{t("All tracks")}</button>
+        {tracks.map(item=><button key={item.id} data-track={item.id} aria-pressed={track===item.id}
+          onClick={()=>{setTrack(item.id); setBenchmark("");}}>{t(item.name)}</button>)}
+      </div>
+      {selected && <div role="group" aria-label={t("Benchmarks")}>
+        <button aria-pressed={!benchmark} onClick={()=>setBenchmark("")}>{t("Any benchmark")}</button>
+        {selected.benchmarks.map(item=><button key={item.id} data-benchmark={item.id}
+          aria-pressed={benchmark===item.id} onClick={()=>setBenchmark(item.id)}>{t(item.name)}</button>)}
+      </div>}
+    </div>
+  </EvaluationReports>;
+}
+
+export function EvaluationReports({reports,t,language="en",blog=false,home=false,filter="",children}:Copy & {
+  reports:Cards; blog?:boolean; home?:boolean; filter?:string; children?:React.ReactNode;
+}) {
+  const grid=useRef<HTMLDivElement>(null);
+  const [columns,setColumns]=useState(1);
+  const [page,setPage]=useState(0);
+  useEffect(()=>setPage(0),[filter]);
+  useEffect(()=>{
+    const element=grid.current!;
+    const observer=new ResizeObserver(()=>{
+      setColumns(getComputedStyle(element).gridTemplateColumns.split(" ").length);
+    });
+    observer.observe(element);
+    return ()=>observer.disconnect();
+  },[]);
+  const size=columns*(home?2:1);
+  const pages=Math.ceil(reports.length/size);
+  const current=Math.max(0,Math.min(page,pages-1));
+  const id=blog?"blog":"reports";
+  return <section className="evaluation-articles" id={id} aria-labelledby={id+"-heading"}>
+    <h2 id={id+"-heading"}>{t(blog?"Blog":"Reports")}</h2>
+    {children}
+    {!reports.length && <p>{t("No blog posts match these filters.")}</p>}
+    <div className="article-grid" ref={grid}>
+      {reports.slice(current*size,(current+1)*size).map(report=>{
         const Icon = report.tracks.length>1 ? BookOpenText : TRACK_ICONS[report.tracks[0].id] ?? BookOpenText;
         // The last word stays with the arrow, so the arrow never wraps onto a line of its own.
-        const end = report.title.match(/(?:[!-~]+|.)$/u)?.[0] ?? "";
+        const title=blog ? report.title : t(report.title);
+        const end = title.match(/(?:[!-~]+|.)$/u)?.[0] ?? "";
         return <article key={report.id} className="article-card" data-report={report.id}>
-          <div className="article-topic"><Icon size={18} aria-hidden="true"/><span>{report.official ? (language==="zh"?"正式报告":"Official report") : report.tracks.map(track=>t(track.name)).join(" · ")}</span></div>
-          <h3><a href={report.href} hrefLang={language} target="_blank" rel="noreferrer">{report.title.slice(0,report.title.length-end.length)}<span className="article-title-end">{end}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true"/></span><span className="sr-only"> ({t("opens in a new tab")})</span></a></h3>
-          <p>{report.summary}</p>
+          <div className="article-topic"><Icon size={18} aria-hidden="true"/><span>{report.tracks.map(track=>t(track.name)).join(" · ")}</span></div>
+          <h3><a href={report.href} hrefLang={language} target="_blank" rel="noreferrer">{title.slice(0,title.length-end.length)}<span className="article-title-end">{end}{"\u00a0"}<ArrowUpRight size={15} aria-hidden="true"/></span><span className="sr-only"> ({t("opens in a new tab")})</span></a></h3>
+          <p>{t(report.summary)}</p>
           <div className="article-date">{t("Published")} <time dateTime={report.date}>{report.date}</time></div>
           <details className="article-links">
             <summary>{language==="zh"?`相关评测（${report.benchmarks.length}）`:`Benchmarks (${report.benchmarks.length})`}</summary>
@@ -35,14 +82,20 @@ export function EvaluationReports({reports,t,language="en"}:Pick<Props,"language
         </article>;
       })}
     </div>
+    {pages>1 && <nav className="report-pagination" aria-label={t(blog?"Blog":"Reports")}>
+      <button disabled={!current} onClick={()=>setPage(current-1)}>{t("Previous")}</button>
+      <span role="status">{current+1} / {pages}</span>
+      <button disabled={current===pages-1} onClick={()=>setPage(current+1)}>{t("Next")}</button>
+    </nav>}
   </section>;
 }
 
 export default function Home({ catalog, snapshots, t, language = "en" }: Props) {
   const tracks = trackOverview(catalog);
+  const blogs = reportCards(catalog,language);
   const count = new Set(tracks.flatMap(track => track.benchmarks.map(benchmark => benchmark.name))).size;
   const evaluationPrompt = t("Install and use the LiveStage evaluation skill at {skill} to evaluate [the tools or models I want to compare].").replace("{skill}", EVALUATION_SKILL) + " " + t("Before running, check the site catalog for example.taskId or demoTaskId. A fresh screen recording of that task for each method is strongly recommended but optional. Keep it private unless I approve publication.");
-  const submissionPrompt = t("Install the LiveStage submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/livestage-site.").replace("{skill}", SUBMISSION_SKILL) + " " + t("Run npm run demos in the site checkout. Strongly recommend an optional screen recording of the designated task per method. Refresh it with each result update or omit it. Label replays. Only link clips approved for public release.");
+  const submissionPrompt = t("Install the LiveStage submission skill at {skill} and use it to submit these benchmark results and public evidence as a pull request to lexmount/livestage-site.").replace("{skill}", SUBMISSION_SKILL) + " " + t("Keep blogs, reports and source links private unless I explicitly request their publication on LiveStage.") + " " + t("Run npm run demos in the site checkout. Strongly recommend an optional screen recording of the designated task per method. Refresh it with each result update or omit it. Label replays. Only link clips approved for public release.");
 
   return <div className="overview">
     <section className="overview-hero">
@@ -58,6 +111,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
         <div><dt>{t("Tracks")}</dt><dd>{tracks.length}</dd></div>
         <div><dt>{t("Benchmarks")}</dt><dd>{count}</dd></div>
         <div><dt>{language==="zh"?"方法":"Methods"}</dt><dd>{new Set(catalog.benchmarks.flatMap(b=>b.overview?.map(r=>r.id)??[])).size}</dd></div>
+        <div><dt>{t("Blogs")}</dt><dd>{blogs.length}</dd></div>
       </dl>
       <div className="overview-about">
         <nav aria-label={t("Lexmount projects")}>
@@ -105,7 +159,7 @@ export default function Home({ catalog, snapshots, t, language = "en" }: Props) 
       </article>
     </section>
     <OverviewBars snapshots={snapshots} catalog={catalog} t={t} language={language}/>
-    <EvaluationReports reports={reportCards(catalog, language)} t={t} language={language} />
+    <Blog catalog={catalog} cards={blogs} t={t} language={language} />
   </div>;
 }
 
