@@ -3,22 +3,3 @@ export function shouldReloadRelease(current: string, served: unknown, previousAt
   const age = now - Number(timestamp);
   return typeof served === "string" && /^[a-f0-9]{64}$/.test(served) && served !== current && !(served === last && age >= 0 && age < 60_000);
 }
-
-export const LEGACY_CACHE_RESET_KEY = "livestage-legacy-cache-reset-v1";
-
-export async function clearLegacyCache(
-  storage: () => Pick<Storage, "getItem" | "setItem">,
-  request: () => Promise<{ status: number; headers: { get(name: string): string | null } }>,
-) {
-  try {
-    const saved = storage();
-    if (saved.getItem(LEGACY_CACHE_RESET_KEY) === "done") return true;
-    const response = await request();
-    if (![200, 204].includes(response.status) || response.headers.get("clear-site-data") !== '"cache"') return false;
-    saved.setItem(LEGACY_CACHE_RESET_KEY, "done");
-    return true;
-  } catch {
-    // Cache migration is optional; storage/network failures must not interrupt release checks.
-    return false;
-  }
-}

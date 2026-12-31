@@ -25,6 +25,7 @@ export default function HomePage({ language }: { language: Language }) {
         const link = document.createElement("link");
         link.rel = "preload";
         link.as = "fetch";
+        link.fetchPriority = "high";
         link.crossOrigin = "anonymous";
         link.href = "/results/dashboard.json?release=${RELEASE}";
         document.head.append(link);

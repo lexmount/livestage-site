@@ -572,7 +572,20 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         </div>
       </header>}
 
-      <main id="main" className="main-content" data-home-preview={showHome || undefined}>
+      <main id="main" className="main-content" data-home-preview={showHome || undefined}
+        onClick={event => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+          if (!link || link.target || link.hasAttribute("download") || link.hash ||
+              link.origin !== window.location.origin || link.pathname !== window.location.pathname ||
+              !/^\?(track|benchmark)=/.test(link.search)) return;
+          event.preventDefault();
+          if (link.href !== window.location.href) {
+            window.history.pushState(null, "", link.href);
+            restoreLocation();
+          }
+          window.scrollTo({top:0, left:0, behavior:"instant"});
+        }}>
         {!entries && !error && <div className="loading-panel" role="status">{t("Loading…")}</div>}
         {error && <div className="empty-state" role="alert"><p>{t(error)}</p><button className="text-button" onClick={() => window.location.reload()}>{t("Retry")}</button></div>}
         {renderResults()}
