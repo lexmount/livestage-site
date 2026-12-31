@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { RELEASE } from "../lib/release.generated";
-import { clearLegacyCache, shouldReloadRelease } from "../lib/release";
+import { shouldReloadRelease } from "../lib/release";
 
 // An HTTP cache policy cannot replace JavaScript in an already-open page.
 export default function ReleaseCheck({language}: {language:string}) {
   const [refresh,setRefresh] = useState(false);
   useEffect(() => {
-    let active = true, pending = false, cacheResetAttempted = false;
+    let active = true, pending = false;
     let request: AbortController | null = null;
     const key = "livestage-release-reload";
     async function check() {
@@ -18,9 +18,6 @@ export default function ReleaseCheck({language}: {language:string}) {
       request = controller;
       const timeout = window.setTimeout(() => controller.abort(), 15_000);
       try {
-        if (!cacheResetAttempted) {
-          cacheResetAttempted = await clearLegacyCache(() => window.localStorage, () => fetch("/cache-reset", { cache: "no-store", signal: controller.signal }));
-        }
         const response = await fetch(`/release.json?check=${Date.now()}`, { cache: "no-store", signal: controller.signal });
         if (!response.ok) return;
         const { release } = await response.json();
