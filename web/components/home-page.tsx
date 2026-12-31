@@ -4,7 +4,6 @@ import type { Language } from "../lib/i18n";
 import type { Catalog, ReportFile } from "../lib/results";
 import reportMetadata from "../../reports/metadata.json";
 import Dashboard from "./dashboard";
-import LanguageRedirect from "./language-redirect";
 
 // Export a navigable home page with aggregate counts only, without past editions or trial rows in HTML.
 export default function HomePage({ language }: { language: Language }) {
@@ -19,7 +18,6 @@ export default function HomePage({ language }: { language: Language }) {
     id: report.id, performance: report.performance, benchmarks: report.benchmarks.map(({id,reportUrl}) => ({id,reportUrl})),
   }));
   return <>
-    <LanguageRedirect language={language} />
     <script dangerouslySetInnerHTML={{__html: `{
       const params = new URLSearchParams(location.search);
       if (params.get("track") || params.get("benchmark")) {

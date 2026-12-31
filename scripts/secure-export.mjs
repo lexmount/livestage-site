@@ -1,25 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { studies } from "./studies.mjs";
-import { parse } from "parse5";
+import { secureExport } from "../web/shared/release/export.mjs";
+export { inlineScriptHashes } from "../web/shared/release/export.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { cp, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
-export function inlineScriptHashes(html) {
-  const stack = [parse(html)];
-  const hashes = [];
-  while (stack.length) {
-    const node = stack.pop();
-    if (node.tagName === "script" && node.namespaceURI === "http://www.w3.org/1999/xhtml" && !node.attrs.some(attr => attr.name === "src")) {
-      const content = (node.childNodes ?? []).map(child => child.value ?? "").join("");
-      if (content.trim()) hashes.push(`'sha256-${createHash("sha256").update(content).digest("base64")}'`);
-    }
-    stack.push(...(node.childNodes ?? []));
-  }
-  return hashes;
-}
 
 async function main() {
   const root = new URL("../web/out/", import.meta.url);
@@ -68,17 +55,8 @@ async function main() {
     assert(html.includes('<html lang="en"'), file);
     await writeFile(new URL(file, root), html.replace('<html lang="en"', '<html lang="zh"'));
   }
-  const files = await readdir(root, { recursive: true });
-  const hashes = new Set();
-  for (const file of files.filter(file => file.endsWith(".html"))) {
-    for (const hash of inlineScriptHashes(await readFile(new URL(file, root), "utf8"))) hashes.add(hash);
-  }
-  const headers = await readFile(new URL("_headers", root), "utf8");
-  const secured = headers.replace("script-src 'self'", `script-src 'self' ${[...hashes].join(" ")}`);
-  if (!hashes.size || secured === headers) throw new Error("Static export script policy could not be generated");
-  if (secured.split("\n").some(line => line.length > 2000)) throw new Error("Pages header exceeds its 2000-character limit");
-  await writeFile(new URL("_headers", root), secured);
-  console.log(`Secured ${hashes.size} inline scripts in the static export.`);
+  // Standalone evidence still needs CSP hashes, but has no Next bootstrap.
+  await secureExport(root, file => file !== "archive.html" && !file.startsWith("studies/"));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

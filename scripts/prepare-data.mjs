@@ -1,9 +1,10 @@
+import { fingerprint as sourceFingerprint } from "../web/shared/release/fingerprint.mjs";
 import {checkBindings} from "./articles.mjs";
 import registry from "../reports/articles.json" with {type:"json"};
 import { execFileSync } from "node:child_process";
 import { studies } from "./studies.mjs";
 import { tagsForMethod } from "../web/lib/method-tags.mjs";
-import { copyFile, readFile, readdir, mkdir, writeFile, lstat, rm } from "node:fs/promises";
+import { copyFile, readFile, mkdir, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -201,25 +202,8 @@ export function validateCatalog(catalog) {
   }
 }
 
-export async function releaseFingerprint(files, sourceRoot = root) {
-  const hash = createHash("sha256");
-  async function add(relative) {
-    hash.update(relative).update("\0").update(await readFile(path.join(sourceRoot, relative))).update("\0");
-  }
-  async function visit(relative) {
-    for (const name of (await readdir(path.join(sourceRoot, relative))).sort()) {
-      if (name === "release.generated.ts" || /\.test\./.test(name)) continue;
-      if (relative === "web/public" && ["benchmarks", "results", "release.json"].includes(name)) continue;
-      const child = path.join(relative, name);
-      if ((await lstat(path.join(sourceRoot, child))).isDirectory()) await visit(child);
-      else await add(child);
-    }
-  }
-  for (const folder of ["web/app", "web/components", "web/lib", "web/public"]) await visit(folder);
-  for (const file of ["benchmarks/catalog.json", "benchmarks/dataset-profiles.json", "reports/metadata.json", "web/next.config.ts", "web/package.json", "package-lock.json"]) await add(file);
-  await add("scripts/prepare-data.mjs");
-  hash.update(JSON.stringify(files));
-  return hash.digest("hex");
+export function releaseFingerprint(files, sourceRoot = root) {
+  return sourceFingerprint(sourceRoot, files, ["scripts/prepare-data.mjs"]);
 }
 
 
