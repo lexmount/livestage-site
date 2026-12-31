@@ -325,7 +325,7 @@ test('Overview compares matched outcomes and loads each example only on demand',
     }
   }
   await expect(chart.locator('table')).toHaveCount(1);
-  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Freefall','Glide','Lexmount CUA','openJiuwen']);
+  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Lex-Freefall','Glide','Lexmount CUA','openJiuwen']);
   await expect(chart.locator('tbody [scope=row]')).toHaveCount(8);
   for (const button of await chart.locator("[data-sample]").all()) {
     expect(await button.evaluate(el => el.getBoundingClientRect().left >= el.closest("td").getBoundingClientRect().left)).toBe(true);
@@ -343,7 +343,7 @@ test('Overview compares matched outcomes and loads each example only on demand',
   await expect(chart.locator('[data-benchmark="full-duplex-bench"] .score-line')).toHaveText(['95.4%','22.5%','84.7%',na,na]);
   const audio=chart.locator('[data-benchmark="full-duplex-audio"]');
   await expect(audio.locator('[data-product="skydive"] .score-track')).toHaveCount(0);
-  await expect(audio.locator('[data-product="freefall"]')).toContainText("72.8%");
+  await expect(audio.locator('[data-product="lex-freefall"]')).toContainText("72.8%");
   expect(media).toEqual([]);
   for(const {id} of cases){
     const card=chart.locator('[data-benchmark="'+id+'"]');
@@ -417,7 +417,7 @@ test('Home switches charts without changing scores, samples or missing data',asy
   await expect(silent).toContainText(/voice|发声/i, {useInnerText:true});
   await expect(silent).toContainText('0/400');
   await expect(silent).not.toContainText('%');
-  await expect(audio.locator('[data-product="freefall"]')).toContainText('72.8%');
+  await expect(audio.locator('[data-product="lex-freefall"]')).toContainText('72.8%');
   await expect(overview.locator('.audio-context')).toContainText('Skydive');
   await expect(overview.locator('.audio-context')).toContainText('398');
   await expect(overview.locator('.audio-context')).toContainText('291');
@@ -459,7 +459,7 @@ test('Home radar follows introduction, compares shared scores and keeps one vide
   await expect(radar).toBeVisible();
   await expect(radar.locator('a')).toHaveCount(6);
   await expect(radar.locator('a[href*="full-duplex-audio"]')).toHaveCount(0);
-  for (const product of ['skydive','freefall']) {
+  for (const product of ['skydive','lex-freefall']) {
     const points = radar.locator('[data-series="'+product+'"] circle');
     await expect(points).toHaveCount(6);
     for (const [i,id] of ['macosworld','osworld','game-bench','miniwob','cekura','full-duplex-bench'].entries()) {
@@ -516,7 +516,7 @@ test('Pages focus on the benchmark and link to live evaluation instructions', as
     if (path !== '/') await expect(page.locator('a[href*="browser.lexmount.com"], a[href*="github.com/lexmount/moli"], a[href*="webstone.lexmount.io"]')).toHaveCount(0);
     if (path === '/') {
       await expect(page.locator('.overview-about a b')).toHaveText([/Lexmount$/,'Lexmount Browser','Moli','Yours','Webstone']);
-      await expect(page.locator('.overview-about a')).toHaveText([/Lexmount/, /cloud|云端/i, /browser|浏览器/, /share|分享/i, /web tools|网页工具/]);
+      await expect(page.locator('.overview-about a')).toHaveText([/Lexmount/, /cloud|云端/i, /browser|浏览器/, /share|分享/i, /browse the web|上网工具/]);
       await expect(page.locator('#run-evaluation a')).toHaveAttribute('href', /#prepare-a-new-live-run$/);
     }
     if (path.includes('benchmark=')) await expect(page.locator('.download-link')).toContainText('JSON');
@@ -795,7 +795,21 @@ test('Chinese pages arrive in Chinese and never show English first', async ({bro
   }
 });
 
-test('The address follows the language and survives reload and Back', async ({browser,baseURL})=>{
+test('Language controls wait for the page scripts before accepting input', async ({page})=>{
+  let resume;
+  const loading=new Promise(resolve=>{resume=resolve});
+  const scripts='**/_next/static/**/*.js*';
+  await page.route(scripts,async route=>{await loading;await route.continue()});
+  try {
+    await page.goto('/',{waitUntil:'commit'});
+    await expect(page.locator('.language-control button[aria-pressed=false]')).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await expect(page.locator('.language-control button[aria-pressed=false]')).toBeEnabled();
+});
+
+test('The address follows the language and survives reload and Back', async ({browser,baseURL},info)=>{
   const context = await browser.newContext({baseURL});
   await context.route(/^https:\/\/(?:cloud|gateway)\.umami\.is\//,route=>route.abort());
   const page = await context.newPage();
@@ -809,7 +823,8 @@ test('The address follows the language and survives reload and Back', async ({br
   await page.locator('.brand').first().evaluate(link=>link.click());
   await expect(page.locator('#overview-title')).toHaveText('评测总览');
   expect(path()).toBe('/zh');
-  await page.locator('.language-control button[lang=en]').evaluate(button=>button.click());
+  if(info.project.name.startsWith('phone')) await page.locator('.mobile-menu').click();
+  await page.locator('.language-control button[lang=en]').click();
   await expect(page.locator('#overview-title')).toHaveText('Benchmark overview');
   await expect.poll(path).toBe('/');
   await page.reload();
@@ -854,6 +869,31 @@ test('OSWorld retains the previous evidence and ranks only the revised cohort', 
   expect(changed).toHaveLength(52);
   expect(after.filter(row => !row.freefall.input_mode)).toEqual(before.filter(row => !changed.some(r => r.id === row.id)));
   expect(changed.reduce((n,row) => n + row.freefall.guest_confirmations, 0)).toBe(806);
+});
+
+test('Run settings follow the result and language', async ({page}, info) => {
+  const zh = info.project.metadata.language === 'zh';
+  for (const [bench, upstream, used] of [
+    ['osworld', 'Claude Haiku 5.5', '16384'],
+    ['cekura', 'Gemini Live 1', 'Gemini 4 Live'],
+  ]) {
+    await page.goto('/');
+    await page.locator('.score-row a[href*="benchmark='+bench+'"]').click();
+    await page.getByRole('button',{name:/^Lex-Freefall ·/}).first().click();
+    const settings = page.locator('dialog[open] .run-settings');
+    const reportId = bench === 'osworld' ? 'osworld-v21' : 'cekura-action';
+    await expect(settings.locator('summary')).toContainText(metadata.reports[reportId].version);
+    await settings.locator('summary').click();
+    await expect(settings).toContainText('0.3.1');
+    await expect(settings).toContainText('Lexmount');
+    await expect(settings).not.toContainText('0.4.0');
+    await expect(settings).toContainText(zh ? '上游默认值' : 'Upstream default');
+    await expect(settings).toContainText(upstream);
+    await expect(settings.locator('strong').filter({hasText:used})).toBeVisible();
+    await expect(settings.locator('a')).toHaveAttribute('href', /88520b21.*config\.py$/);
+    expect(await settings.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+    await page.keyboard.press('Escape');
+  }
 });
 
 test('MacArena compares four harnesses across five native macOS categories and links to the runner', async ({page}) => {
@@ -999,9 +1039,8 @@ test('company introduction sits above four responsive product links', async ({pa
     expect(text[1]).toMatch(/cloud|云端/i);
     expect(text[3]).toMatch(/share|分享/i);
     expect(text[2]).toMatch(/(speed|fast).*(precision|precise).*(memory|RAM)|快.*准.*(内存)/i);
-    expect(text[4]).toMatch(language==='zh' ? /智能体/ : /your agent/);
-    expect(text[4]).toMatch(/web tools|网页工具/);
-    if(width>=1920)expect(text[4]).toMatch(/browsers and web tools|浏览器和网页工具/);
+    const slogan=language==='zh' ? '为你的智能体找到合适的上网工具。' : 'Find the right tools for your agent to browse the web.';
+    await expect(items.filter({hasText:'Webstone'}).locator('span:visible')).toHaveText(slogan);
     const broken=await page.locator(".overview-about nav a").evaluateAll(nodes=>nodes.filter(node=>{
       const range=document.createRange();
       const copy=[...node.querySelectorAll('span')].find(el=>el.getClientRects().length);
@@ -1010,7 +1049,8 @@ test('company introduction sits above four responsive product links', async ({pa
       range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
       const bounds=node.closest('nav').getBoundingClientRect();
-      return rect.height>parseFloat(getComputedStyle(node).lineHeight)+1 ||
+      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+        node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));
     expect(broken,'viewport '+width).toEqual([]);
@@ -1105,4 +1145,47 @@ test('a different edition of the same result cannot inherit the current report o
   await page.keyboard.press('Escape');
   await page.locator('#result-version').selectOption('v1.2.0');
   await expect(page.locator('#reports article').first()).toBeVisible();
+});
+
+test('New comparison limits and typed results stay separate from historical scores', async ({page}, info)=>{
+  test.setTimeout(45000);
+  const zh=info.project.metadata.language==='zh';
+  for(const [id,expected] of Object.entries({
+    miniwob:'65',osworld:'30',macarena:'30','game-bench':'600',
+    cekura:'10','full-duplex-bench':'6','full-duplex-audio':'250'
+  })){
+    await page.goto('/?benchmark='+id);
+    const limits=page.locator('.comparison-limits');
+    await expect(limits).toHaveText(new RegExp(expected));
+    if(['osworld','miniwob','game-bench'].includes(id)){
+      const evidence=limits.locator('a[download]');
+      await expect(evidence).toContainText('1.0.0');
+      const response=await page.request.get(await evidence.getAttribute('href'));
+      expect((await response.json()).version).toBe('1.0.0');
+    }
+    if(id==='osworld'){
+      await expect(limits.locator('summary')).toContainText('8.65/100');
+      await expect(limits.locator('summary')).toContainText('5/108');
+      await limits.locator('summary').click();
+      await expect(limits).toContainText('17.55');
+      await expect(limits).toContainText('7.53');
+      await expect(limits).toContainText('6.17');
+      await expect(limits.locator('li')).toHaveCount(108);
+      await expect(limits.locator('li').nth(43)).toContainText('044 · 40.00/100 · 1800 s');
+    }
+    if(id==='game-bench'){
+      await expect(limits).toContainText('15.7/100');
+      await expect(limits).toContainText('6/50');
+      await limits.locator('summary').click();
+      await expect(limits.locator('li')).toHaveCount(50);
+      await expect(limits.locator('li').last()).toContainText('100-Piece Jigsaw');
+    }
+    if(id==='miniwob'){
+      await expect(limits).toContainText(zh?'仅文本':'Typed only');
+      await expect(limits).toContainText('109/130');
+      await expect(limits).toContainText('83.85%');
+    }else await expect(limits).not.toContainText('109/130');
+  }
+  await page.goto('/?benchmark=macosworld');
+  await expect(page.locator('.comparison-limits')).toHaveCount(0);
 });

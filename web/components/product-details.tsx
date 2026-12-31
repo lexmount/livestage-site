@@ -2,6 +2,7 @@
 
 import type { Language } from "../lib/i18n";
 import { MethodTags } from "./method-label";
+import RunSettings from "./run-settings";
 import ResultDialog from "./result-dialog";
 import {canonicalVersion, formatMetric, type Catalog} from '../lib/results';
 import {instanceId} from '../lib/methods';
@@ -35,6 +36,7 @@ export default function ProductDetails({language,row,catalog,t,onClose}:Props) {
             </label>
             <div>{t('Method ID')} · <code>{row.id}</code></div>
             <div>{t('Test instance ID')} · <code>{instanceId(snapshot!.id,item.id)}</code></div>
+            <RunSettings resultVersion={version} provider={item} language={language}/>
             {project && <a href={project} target="_blank" rel="noreferrer">{t('project')}</a>}
             <MethodReports catalog={catalog} result={snapshot!} benchmarkId={info.id}
               providerId={item.id} language={language} t={t}/>

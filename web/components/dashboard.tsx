@@ -6,6 +6,7 @@ import { rankableMetric, canonicalVersion, benchmarkEntries, bestValueLabel, for
 import Timing, {TimingCell} from "./timing";
 import type {Performance} from "../lib/results";
 import {timingValue} from "../lib/timing";
+import ComparisonLimits from "./comparison-limits";
 import DatasetStats from "./dataset-stats";
 import ExampleDialog from "./example-dialog";
 import { SampleButtons } from "./overview-bars";
@@ -90,7 +91,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
       trigger?.focus({ preventScroll: true });
     };
   }, [menuOpen]);
-  const [language, chooseLanguage] = useLanguage(initialLanguage);
+  const [language, chooseLanguage, languageReady] = useLanguage(initialLanguage);
   const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
   const [showCategories, setShowCategories] = useState(true);
   const [showExample, setShowExample] = useState(false);
@@ -519,12 +520,12 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
         </a>
         <span className="site-updated">{t("Website updated")} <time dateTime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace("T", " ")} UTC</time></span>
       </div></details>
-        <div className="language-control" role="group" aria-label="Language / 语言"><button lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
+        <div className="language-control" role="group" aria-label="Language / 语言"><button disabled={!languageReady} lang="en" aria-pressed={language === "en"} onClick={() => chooseLanguage("en")}>EN</button><button disabled={!languageReady} lang="zh" aria-pressed={language === "zh"} onClick={() => chooseLanguage("zh")}>中文</button></div>
       </div>
     </aside>
 
     <div className="main-shell" inert={menuOpen}>
-      <div className="benchmark-tabs-bar"><button className="mobile-menu icon-button" aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} />{!track && t("Menu")}</button>
+      <div className="benchmark-tabs-bar"><button disabled={!languageReady} className="mobile-menu icon-button" aria-expanded={menuOpen} aria-label={t("Open navigation")} onClick={() => setMenuOpen(true)}><Menu size={20} />{!track && t("Menu")}</button>
           {track && <div className="benchmark-navigation" role="group" aria-label={t("Benchmarks")}>
             {track.overview && <button aria-current={overviewTrack ? 'page' : undefined} onClick={()=>chooseTrack(track.id)}>{t('Overview')}</button>}
             {benchmarkTabs(track.benchmarks).map(bench => {
@@ -543,6 +544,7 @@ export default function Dashboard({home, initialLanguage}: {home?: HomeData; ini
             {overviewTrack && track && <p className="benchmark-description">{t(track.description)}</p>}
 
             {details && <p className="benchmark-description">{t(details.description)}</p>}
+            {details && <ComparisonLimits id={details.id} language={language} />}
             {(details || hasChart || articles.length>0) && <div className="benchmark-links">
               {details && <>
               <a href={taskSet ? `${details.datasetUrl}/tree/${taskSet}` : details.datasetUrl} target="_blank" rel="noreferrer" aria-label={taskSet ? `${t("Task set")} ${taskSet} · ${details.datasetName}` : `${resourceLabel}: ${resourceName}`}>{repository ? <Github /> : !dataset ? <Database /> : <img src="/huggingface.svg" width={16} height={16} alt="" aria-hidden="true" />}{taskSet ? `${t("Task set")} ${taskSet}` : resourceLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>

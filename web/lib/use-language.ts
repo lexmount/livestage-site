@@ -6,10 +6,12 @@ import { LANGUAGE_KEY, linkedLanguage, localizedPath, type Language } from "./i1
 // The page language is fixed when the HTML is built. LanguageRedirect has already opened the other copy when needed.
 export function useLanguage(initial: Language) {
   const [language, setLanguage] = useState<Language>(initial);
+  const [ready, setReady] = useState(false);
   function save(next: Language) {
     try { localStorage.setItem(LANGUAGE_KEY, next); } catch { /* Switching still works without storage. */ }
   }
   useEffect(() => {
+    setReady(true);
     // Opening a Chinese page or a link that names a language is a choice. Remember it for the next page.
     if (initial === "zh" || linkedLanguage(window.location.search)) save(initial);
   }, [initial]);
@@ -30,5 +32,5 @@ export function useLanguage(initial: Language) {
     setLanguage(next);
     save(next);
   }
-  return [language, chooseLanguage] as const;
+  return [language, chooseLanguage, ready] as const;
 }

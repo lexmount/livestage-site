@@ -930,3 +930,12 @@ html:not([data-results]) [data-home-preview] > .loading-panel { display: none; }
 
 .speech-check summary { color:#116448; cursor:pointer; font-weight:600; padding-block:10px; }
 .speech-check p { max-width:85ch; margin:6px 0; line-height:1.55; }
+
+.run-settings { min-width: 0; margin-block: .75rem; }
+.run-settings summary { cursor: pointer; color: #126449; font-weight: 600; }
+.run-settings table { width: 100%; table-layout: fixed; margin-block: .5rem; font-size: .875rem; }
+.run-settings th, .run-settings td {
+  padding: .45rem; text-align: left; vertical-align: top; white-space: normal;
+  overflow-wrap: anywhere; border-bottom: 1px solid #819f943d;
+}
+.run-settings small { line-height: 1.5; }

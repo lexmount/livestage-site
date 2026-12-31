@@ -4,6 +4,7 @@ import type { Language } from "../lib/i18n";
 import { localizedReport } from "../lib/overview";
 
 import { MethodTags } from "./method-label";
+import RunSettings from "./run-settings";
 import ResultDialog from "./result-dialog";
 import { instanceId, methodIdentity, methodResults } from "../lib/methods";
 import { benchmarkHref } from "../lib/overview";
@@ -27,6 +28,7 @@ export default function MethodDetails({ language, provider, benchmark, catalog, 
       {provider.description !== provider.name && <p className="method-description">{t(provider.description)}</p>}
       {identity&&<dl className="method-identity"><div><dt>{t("Method ID")}</dt><dd><code>{identity.id}</code></dd></div><div><dt>{t("Product ID")}</dt><dd><code>{identity.productId}</code></dd></div>
         {resultId&&<div><dt>{t("Test instance ID")}</dt><dd><code>{instanceId(resultId,provider.id)}</code></dd></div>}</dl>}
+      <RunSettings resultVersion={result?.version} provider={provider} language={language}/>
       {catalog && result && <MethodReports catalog={catalog} result={result} providerId={provider.id}
         benchmarkId={benchmark.id} language={language} t={t}/>}
       {history.length>0 && <section className="method-history">

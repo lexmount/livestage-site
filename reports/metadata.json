@@ -1,4 +1,5 @@
 {
+  "singleMethod": {"edition": "lex-freefall-single-1", "version": "1.0.0", "evidenceSha256": "38ed7b90e4b4ffb2c593796d45cd8c2b85ad1b357862a87c03f49101c3414d29"},
   "reports": {
     "miniwob-v1": {
       "title": "Skydive and Freefall on 130 browser tasks",

@@ -89,7 +89,7 @@ export function OverviewBars({
   }
   const audioStudy = benchmarks.find(b => b.overview?.some(row => row.detected !== undefined));
   const playback = audioStudy?.overview;
-  const freefall = playback?.find(row => row.id === "freefall");
+  const freefall = playback?.find(row => row.id === "freefall" || row.id === "lex-freefall");
   const silent = playback?.filter(row => row.detected === 0) ?? [];
   const {axes,partial} = radarAxes(benchmarks, series);
   const [view, setView] = useState<ChartView>("radar");
@@ -228,9 +228,9 @@ export function OverviewBars({
         <p>{zh
           ? `在本次测试模式下，${row.name} 在 ${row.total} 次测试中都没有发声。没有语音可打断，就无法计算停声率和停声时间。用户改口后它能否调整操作，另行评分。`
           : `In the mode we tested, we detected no voice output from ${row.name} in any of the ${row.total} clips. Without speech to interrupt, we can’t measure a stop rate or a stop time. We score changes in the agent’s actions separately.`}</p>
-        {columns.includes("freefall") && freefall && freefall.count !== null && freefall.detected !== undefined && <p>{zh
-          ? `Freefall 有 ${freefall.detected} 条录音检出声音。上表的停声率按全部 ${freefall.total} 条计算，其中 ${freefall.count} 条确认停声。`
-          : `We detected Freefall audio in ${freefall.detected} clips. The stop rate above counts ${freefall.count} verified stops across all ${freefall.total} clips.`}</p>}
+        {freefall && columns.includes(freefall.id) && freefall.count !== null && freefall.detected !== undefined && <p>{zh
+          ? `${freefall.name} 有 ${freefall.detected} 条录音检出声音。上表的停声率按全部 ${freefall.total} 条计算，其中 ${freefall.count} 条确认停声。`
+          : `We detected ${freefall.name} audio in ${freefall.detected} clips. The stop rate above counts ${freefall.count} verified stops across all ${freefall.total} clips.`}</p>}
       </details>)}
       {benchmarks.map(bench => bench.observation && <EvidenceNote key={bench.id} lines={bench.observation[language]} />)}
       </div>

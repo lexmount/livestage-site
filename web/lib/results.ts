@@ -8,6 +8,7 @@ export type CategoryDefinition = { id: string; name: string; criterion: string }
 export type Category = CategoryDefinition & { total: number };
 export type MethodTag = keyof typeof methodTags;
 export type Provider = {
+  settings?: {source?: string; rows: Record<"en" | "zh", [string, string, string]>[]};
   methodId?: string;
   tags?: MethodTag[];
   id: string; name: string; description: string; mode: string;
