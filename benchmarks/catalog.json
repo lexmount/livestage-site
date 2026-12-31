@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productNames": {
     "skydive": "Skydive",
-    "lex-freefall": "Lex-Freefall",
+    "lex-freefall": "Freefall",
     "glide": "Glide",
     "lexmount-cua": "Lexmount CUA",
     "openjiuwen": "openJiuwen",
@@ -24,7 +24,7 @@
     {
       "id": "lex-freefall",
       "productId": "lex-freefall",
-      "name": "Lex-Freefall",
+      "name": "Freefall",
       "providerIds": [
         "lex-freefall",
         "freefall"

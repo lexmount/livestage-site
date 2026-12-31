@@ -9,7 +9,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { rankableMetric, bestValueLabel, canonicalVersion, formatMetric, type Catalog, type Snapshot } from '../lib/results';
 import { comparisonAxes, chartable, coverage, orderComparison, trackComparison, type ComparisonRow } from '../lib/track-comparison';
 import { benchmarkHref } from '../lib/overview';
-import {TimingSummary} from './timing';
 import Insights from './insights';
 import { SampleButtons } from './overview-bars';
 import {methodColor} from './method-selector';
@@ -56,7 +55,6 @@ export default function TrackResults({language,catalog,snapshots,trackId,layer,t
         return <>
           <a href={`${benchmarkHref(col.info.id)}&version=${canonicalVersion(col.snapshot!.version)}&metric=${col.metric.id}`} title={name} aria-label={`${name} · ${formatMetric(value,col.metric.unit,col.metric.decimals)}`}>{formatMetric(value,col.metric.unit,col.metric.decimals)}</a>
           {config&&<small className="measured-configuration">{config}</small>}
-          <TimingSummary data={col.snapshot?.performance} product={cell.provider.id} t={t}/>
           <EvaluationOrigin resultId={col.snapshot?.id} providerId={cell.provider.id} t={t}/>
         </>;
       },

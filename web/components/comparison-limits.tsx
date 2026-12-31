@@ -42,7 +42,7 @@ function DesktopResults({zh}: {zh: boolean}) {
   const trials = osworld.trials;
   const {overall, selection, remaining, unseen, timeouts, stopped} = osworld.summary;
   return <details>
-    <summary>Lex-Freefall {osworld.version} · {zh ? "均分" : "Mean"} {overall.mean.toFixed(2)}/100 · {zh ? "满分" : "Full credit"} {overall.full}/{trials.length}</summary>
+    <summary>Freefall {osworld.version} · {zh ? "均分" : "Mean"} {overall.mean.toFixed(2)}/100 · {zh ? "满分" : "Full credit"} {overall.full}/{trials.length}</summary>
     <Evidence zh={zh}/>
     <p>OpenAI · {osworld.planner} · {osworld.decider} · 4 FPS · {zh ? "每次最多 4,096 个输出 token" : "4,096 output tokens per request"}</p>
     <p>{zh
@@ -66,7 +66,7 @@ export default function ComparisonLimits({id, language}: {id: string; language: 
     <strong>{zh ? "统一评测上限" : "Comparison limits"}</strong> · {limit[language]}
     {id === "osworld" && <DesktopResults zh={zh} />}
     {id === "game-bench" && <details>
-      <summary>Lex-Freefall {game.version} · {game.score}/100 · {zh ? "通关" : "Cleared"} {game.passed}/{game.levels.length}</summary>
+      <summary>Freefall {game.version} · {game.score}/100 · {zh ? "通关" : "Cleared"} {game.passed}/{game.levels.length}</summary>
     <Evidence zh={zh}/>
       {game.planner} · {game.decider} · {zh ? "每关通关得 2 分，其余按完成进度最多得 1 分。" : "Each clear earns 2 points. Partial progress earns up to 1 point."}
       <ol>{game.levels.map(row => <li key={row.game}>
@@ -74,7 +74,7 @@ export default function ComparisonLimits({id, language}: {id: string; language: 
       </li>)}</ol>
     </details>}
     {id === "miniwob" && <details>
-      <summary>Lex-Freefall {typed.version} · {zh ? "仅文本" : "Typed only"} · {passed}/{typed.trials.length} ({(100 * passed / typed.trials.length).toFixed(2)}%)</summary>
+      <summary>Freefall {typed.version} · {zh ? "仅文本" : "Typed only"} · {passed}/{typed.trials.length} ({(100 * passed / typed.trials.length).toFixed(2)}%)</summary>
     <Evidence zh={zh}/>
       {zh ? "文本组按满分题数统计，单独列出。下方历史榜单仍使用原配置。" : "Full-credit tasks in the text arm. The historical leaderboard below keeps its original settings."}
       {" "}{typed.planner} · {typed.decider} · {zh ? "规划最多 60 秒、16 轮" : "Up to 60 s and 16 planning turns"}

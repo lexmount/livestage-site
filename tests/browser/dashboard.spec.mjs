@@ -325,7 +325,7 @@ test('Overview compares matched outcomes and loads each example only on demand',
     }
   }
   await expect(chart.locator('table')).toHaveCount(1);
-  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Lex-Freefall','Glide','Lexmount CUA','openJiuwen']);
+  await expect(chart.locator('thead th[data-product]')).toHaveText(['Skydive','Freefall','Glide','Lexmount CUA','openJiuwen']);
   await expect(chart.locator('tbody [scope=row]')).toHaveCount(8);
   for (const button of await chart.locator("[data-sample]").all()) {
     expect(await button.evaluate(el => el.getBoundingClientRect().left >= el.closest("td").getBoundingClientRect().left)).toBe(true);
@@ -834,6 +834,25 @@ test('The address follows the language and survives reload and Back', async ({br
   await context.close();
 });
 
+test('Track scores link to session and interruption times with their definitions', async ({page}, info) => {
+  const zh = info.project.metadata.language === 'zh';
+  for (const [track, benchmark, clock, label] of [
+    ['browser-tasks','miniwob','typed',zh ? '文字指令会话时长' : 'Text session duration'],
+    ['interruption','cekura','switch',zh ? '动作切换耗时' : 'Time to switch actions'],
+  ]) {
+    await page.goto('/?track='+track);
+    const table = page.locator('#results tbody');
+    await expect(table).toContainText('Freefall');
+    await expect(table).not.toContainText(/Lex-Freefall|P50|\d+\.\d+ s\b/);
+    await table.locator('a[href*="benchmark='+benchmark+'"]').first().click();
+    await expect(page.locator('#results th[data-column="metric:time-'+clock+'"]')).toContainText(label);
+    await expect(page.locator('#results tbody')).toContainText('P95');
+    await page.locator('#results + details.timing > summary').click();
+    await expect(page.locator('#results + details.timing')).toContainText(clock === 'typed'
+      ? (zh ? '计时起点不同' : 'two clocks') : (zh ? '首次点击红色按钮' : 'first click on the red button'));
+  }
+});
+
 test('Only comparable timing columns assign ranks after sorting', async ({page}) => {
   for (const [benchmark, clocks] of [['osworld',['session','first']],['miniwob',['typed','audio']]]) {
     await page.goto('/?benchmark='+benchmark);
@@ -879,7 +898,7 @@ test('Run settings follow the result and language', async ({page}, info) => {
   ]) {
     await page.goto('/');
     await page.locator('.score-row a[href*="benchmark='+bench+'"]').click();
-    await page.getByRole('button',{name:/^Lex-Freefall ·/}).first().click();
+    await page.getByRole('button',{name:/^Freefall ·/}).first().click();
     const settings = page.locator('dialog[open] .run-settings');
     const reportId = bench === 'osworld' ? 'osworld-v21' : 'cekura-action';
     await expect(settings.locator('summary')).toContainText(metadata.reports[reportId].version);
@@ -1012,7 +1031,7 @@ test('company introduction sits above four responsive product links', async ({pa
   const brand=page.locator('.overview-about h2 a');
   await expect(brand).toHaveCount(1);
   const intro=page.locator('.overview-about p');
-  await expect(intro).toHaveText(language==='zh'?/浏览器和电脑.*智能体应用.*基础设施/:/apps that use AI agents.*browsers and computers.*infrastructure/);
+  await expect(intro).toHaveText(language==='zh'?/基础设施.*智能体.*电脑.*更快.*更准.*Token.*更少/:/infrastructure.*agents.*computers.*faster.*accurately.*fewer tokens/);
   await expect(brand.locator('img')).toHaveCount(0);
   await expect(items).toHaveCount(5);
   await expect(page.locator('.overview-about nav a b')).toHaveText(['Lexmount Browser','Moli','Yours','Webstone']);
@@ -1049,7 +1068,7 @@ test('company introduction sits above four responsive product links', async ({pa
       range.setEndAfter(copy);
       const rect=range.getBoundingClientRect();
       const bounds=node.closest('nav').getBoundingClientRect();
-      return (node.querySelector('.compact-copy') && rect.height>parseFloat(getComputedStyle(node).lineHeight)+1) ||
+      return copy.getBoundingClientRect().top < node.querySelector('b').getBoundingClientRect().bottom ||
         node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1 ||
         rect.right>bounds.right+1 || rect.right>innerWidth || rect.width===0;
     }).map(node=>node.textContent));

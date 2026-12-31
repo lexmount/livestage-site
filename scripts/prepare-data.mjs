@@ -326,7 +326,7 @@ export async function loadStudies(directory, catalog, metadata) {
         "Use the pinned LiveStage renderer for this comparison");
       for (const provider of providers) {
         provider.settings = settings[provider.id];
-        if (provider.id === "freefall" && provider.name === "Lex-Freefall") {
+        if (provider.id === "freefall") {
           provider.settings.rows.unshift({
             en:["Configuration","Freefall","Lexmount · historical run"],
             zh:["评测配置","Freefall","Lexmount 调优 · 历史成绩"]

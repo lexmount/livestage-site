@@ -9,7 +9,7 @@ test('Every leaderboard entry retains its measured products and denominators',as
   const metadata=JSON.parse(await readFile('reports/metadata.json'));
   validateCatalog(catalog);
   assert.deepEqual(catalog.methods.map(m=>m.id),["skydive","lex-freefall","glide","lexmount-cua","openjiuwen","deepseek-harness","nvidia-noca"]);
-  assert.deepEqual(catalog.methods.filter(m=>m.providerIds.includes("freefall")).map(m=>m.name),["Lex-Freefall"]);
+  assert.deepEqual(catalog.methods.filter(m=>m.providerIds.includes("freefall")).map(m=>m.name),["Freefall"]);
   const studies=await loadStudies('results',catalog,metadata);
   assert.deepEqual(studies.map(x=>x.report.id),['miniwob-standalone','cekura-action','fdb-action','mac-desktop','fdb-acoustic','game-bench','osworld-v21','macarena']);
   const counts=studies.slice(0,expected.length).map(x=>x.report.benchmarks[0].providers.map(p=>

@@ -1,8 +1,8 @@
 import type { Metric, Performance, ProductTiming } from "./results.ts";
 
 export const intervals: Record<string,string> = {
-  session:"Session length", typed:"Typed task", audio:"Spoken task",
-  first:"First action", switch:"Switch to red", silence:"Time to silence",
+  session:"Session length", typed:"Text session duration", audio:"Voice session duration",
+  first:"First action", switch:"Time to switch actions", silence:"Time to silence",
 };
 
 export function primaryTimingRecord(data?: Performance): ProductTiming | undefined {
