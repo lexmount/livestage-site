@@ -101,22 +101,16 @@ node scripts/review-publications.mjs origin/main HEAD ../webstone-site ../pr-bod
 
 ## Comparing results
 
-Before a first run or refresh, note the intended case count and check the
-relevant item below. Save outcomes as you go, including timeouts and failures.
+Before running or refreshing a result, note the benchmark's expected task
+count and the metric you plan to submit. For Game Bench, count games once.
+For speech stops, distinguish silence from a successful stop. For OSWorld,
+identify the subset and keep partial credit in the mean.
 
-- Game Bench: record the effective per-game clock, seed and early stops.
-  Mention locale or outer time limits if they changed play.
-- Full-Duplex Audio: distinguish speaking from stopping. With no speech,
-  stopping is inapplicable.
-- OSWorld: record the task subset and use partial credit consistently.
-
-For each new or updated method, put the final count against the expected
-count and an evidence link in the PR's `## Comparability` section. Group
-methods with identical coverage. For example,
-“Both methods covered 50/50 tasks across two shifts, including two timeouts.”
-Explain exclusions, retries or scoring changes that could affect the order.
-A different operator, build or dataset label alone needs no investigation.
+In the PR's `## Comparability` section, give the final and expected counts
+per method, link the evidence and explain any exclusions that affect the
+score. Group methods with the same coverage. For example, “Both methods covered 50/50 tasks, including
+two timeouts.” A later success can replace an earlier failure on the same
+task. Count that task once. Include failures that remain in the final set.
 
 The [reviewer and maintainer](docs/references/review-guidelines.md#result-comparability)
-check the comparison. Apply these checks on the next run. Leave older rows
-alone unless there is evidence of a material problem.
+check the final results. Historical rows need no extra paperwork.
